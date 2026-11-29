@@ -5,14 +5,56 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-11-28T10:36:03Z</updated>
+  <updated>2026-11-29T10:36:36Z</updated>
   <author><name>Awesome AI Gateway</name></author>
+  <entry>
+    <title>caozhiyuan/copilot-api v2.10.1</title>
+    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.1" />
+    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.1</id>
+    <updated>2026-11-29T10:36:36Z</updated>
+    <summary>caozhiyuan/copilot-api released v2.10.1.</summary>
+  </entry>
+  <entry>
+    <title>tsouth89/toolport v2.4.4</title>
+    <link href="https://github.com/btsouth/toolport/releases/tag/v2.4.4" />
+    <id>https://github.com/btsouth/toolport/releases/tag/v2.4.4</id>
+    <updated>2026-11-29T05:54:17Z</updated>
+    <summary>tsouth89/toolport released Toolport v2.4.4.</summary>
+  </entry>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.54</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.54" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.54</id>
+    <updated>2026-11-29T01:32:22Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.54.</summary>
+  </entry>
+  <entry>
+    <title>BerriAI/litellm v1.111.1</title>
+    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.111.1" />
+    <id>https://github.com/BerriAI/litellm/releases/tag/v1.111.1</id>
+    <updated>2026-11-29T00:04:20Z</updated>
+    <summary>BerriAI/litellm released v1.111.1.</summary>
+  </entry>
+  <entry>
+    <title>NadirRouter/NadirClaw v0.26.1</title>
+    <link href="https://github.com/NadirRouter/NadirClaw/releases/tag/v0.26.1" />
+    <id>https://github.com/NadirRouter/NadirClaw/releases/tag/v0.26.1</id>
+    <updated>2026-11-28T17:54:41Z</updated>
+    <summary>NadirRouter/NadirClaw released NadirClaw 0.26.1: off Sonnet 4.5 before retirement.</summary>
+  </entry>
+  <entry>
+    <title>LeenHawk/gproxy v4.3.1</title>
+    <link href="https://github.com/LeenHawk/gproxy/releases/tag/v4.3.1" />
+    <id>https://github.com/LeenHawk/gproxy/releases/tag/v4.3.1</id>
+    <updated>2026-11-28T15:57:27Z</updated>
+    <summary>LeenHawk/gproxy released gproxy v4.3.1.</summary>
+  </entry>
   <entry>
     <title>stacklok/toolhive v0.70.1</title>
     <link href="https://github.com/stacklok/toolhive/releases/tag/v0.70.1" />
     <id>https://github.com/stacklok/toolhive/releases/tag/v0.70.1</id>
     <updated>2026-11-28T10:36:03Z</updated>
-    <summary>stacklok/toolhive released Release v0.70.1.</summary>
+    <summary>stacklok/toolhive released v0.70.1.</summary>
   </entry>
   <entry>
     <title>Wei-Shaw/sub2api v0.2.26</title>
@@ -34,20 +76,6 @@
     <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.330</id>
     <updated>2026-11-28T05:53:49Z</updated>
     <summary>BlockRunAI/ClawRouter released v0.12.330.</summary>
-  </entry>
-  <entry>
-    <title>caozhiyuan/copilot-api v2.9.27</title>
-    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.9.27" />
-    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.9.27</id>
-    <updated>2026-11-28T00:53:48Z</updated>
-    <summary>caozhiyuan/copilot-api released v2.9.27.</summary>
-  </entry>
-  <entry>
-    <title>tashfeenahmed/freellmapi v0.16.51</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.51" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.51</id>
-    <updated>2026-11-27T23:21:53Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.51.</summary>
   </entry>
   <entry>
     <title>ENTERPILOT/GoModel v0.2.7</title>
@@ -97,13 +125,6 @@
     <id>https://github.com/oomol-lab/open-connector/releases/tag/v1.11.0</id>
     <updated>2026-11-27T05:25:23Z</updated>
     <summary>oomol-lab/open-connector released v1.11.0.</summary>
-  </entry>
-  <entry>
-    <title>tsouth89/toolport v2.4.3</title>
-    <link href="https://github.com/btsouth/toolport/releases/tag/v2.4.3" />
-    <id>https://github.com/btsouth/toolport/releases/tag/v2.4.3</id>
-    <updated>2026-11-27T03:45:07Z</updated>
-    <summary>tsouth89/toolport released Toolport v2.4.3.</summary>
   </entry>
   <entry>
     <title>archestra-ai/archestra platform-v1.4.40</title>
@@ -176,13 +197,6 @@
     <summary>liaohch3/claude-tap released v0.1.147.</summary>
   </entry>
   <entry>
-    <title>BerriAI/litellm v1.111.0</title>
-    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.111.0" />
-    <id>https://github.com/BerriAI/litellm/releases/tag/v1.111.0</id>
-    <updated>2026-11-25T01:42:50Z</updated>
-    <summary>BerriAI/litellm released v1.111.0.</summary>
-  </entry>
-  <entry>
     <title>etalab-ia/OpenGateLLM 0.9.4</title>
     <link href="https://github.com/etalab-ia/OpenGateLLM/releases/tag/0.9.4" />
     <id>https://github.com/etalab-ia/OpenGateLLM/releases/tag/0.9.4</id>
@@ -202,19 +216,5 @@
     <id>https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.29.4</id>
     <updated>2026-11-24T09:56:00Z</updated>
     <summary>mnfst/manifest released manifest v6.29.4.</summary>
-  </entry>
-  <entry>
-    <title>ai-dynamo/dynamo v1.7.0</title>
-    <link href="https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.0" />
-    <id>https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.0</id>
-    <updated>2026-11-24T07:08:34Z</updated>
-    <summary>ai-dynamo/dynamo released Dynamo v1.7.0.</summary>
-  </entry>
-  <entry>
-    <title>LeenHawk/gproxy v4.3.0</title>
-    <link href="https://github.com/LeenHawk/gproxy/releases/tag/v4.3.0" />
-    <id>https://github.com/LeenHawk/gproxy/releases/tag/v4.3.0</id>
-    <updated>2026-11-24T07:07:33Z</updated>
-    <summary>LeenHawk/gproxy released gproxy v4.3.0.</summary>
   </entry>
 </feed>
