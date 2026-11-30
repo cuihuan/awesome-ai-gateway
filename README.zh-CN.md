@@ -242,7 +242,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 1<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（72 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（73 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -316,6 +316,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [CrowLLM](https://crowllm.com) — 托管网关，一个密钥、一个钱包：OpenAI 风格客户端使用 `https://crowllm.com/v1`，Anthropic 风格客户端使用根域名，Gemini 风格客户端使用 `/v1beta`。公开无需密钥的 JSON 模型列表（[`/v1/models`](https://crowllm.com/v1/models)）与价格表（[`/api/pricing`](https://crowllm.com/api/pricing)，含运营方自述的厂商费率字段），并在付费模型旁列出零价格的 `:free` 模型。**新且未经核实**（运营方提交）；模型保真度、计费、厂商费率对照及零价格模型的来源未经独立测试。（来源核对于 2026-11-30；[文档](https://crowllm.com/llms.txt)）。
 - [ModelFold](https://modelfold.ai) — 托管 API，预付费点数（定价页：1 点 = 0.005 美元）及可选的对话模型月度订阅。文档介绍 OpenAI 兼容端点 `https://modelfold.ai/v1`、面向 Claude Code 的 Anthropic 格式端点 `https://modelfold.ai/anthropic`，以及使用 Responses 接口的 Codex 配置指南，另有独立的图像、视频和音频端点。**新且未经核实**（运营方提交）；模型保真度、计费及其定价页上的“官方价”对照未经独立测试。（来源核对于 2026-11-30；[文档](https://modelfold.ai/docs/)、[定价](https://modelfold.ai/pricing)）。
 - [LLMTR](https://llmtr.com) — 托管 OpenAI 兼容网关（`https://llmtr.com/v1`），以一个密钥提供土耳其托管模型和全球供应商模型，提供无需密钥即可读取的公开 `/v1/models` 目录与预付费余额计费，文档中另有 Responses API 与 Anthropic Messages 页面。计费文档称平台仅在充值时一次性加收 8% 费用，每次请求按目录 token 价格扣费。**新且未经核实**（运营方提交）；模型保真度、计费及土耳其托管说法未经独立测试。（来源核对于 2026-11-30；[文档](https://llmtr.com/docs/en/)、[定价](https://llmtr.com/en/pricing)）。
+- [321AI](https://321ai.cc) — 托管的 OpenAI 与 Anthropic 兼容集市式网关：同一模型由多家独立供货商渠道报价，Key 可固定供货商，也可使用自动选商档位。文档载明文本按 token 计费、部分图像与视频模型按次计费、失败请求不计费，并提供免鉴权的公开价格 JSON。**新且未经核实**（运营方提交）；供货商仅以编号商家显示，所审阅页面也未显示运营主体，公开价格远低于厂商官方价（见中转避雷观察名单），供货商身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://321ai.cc/about)）。
 
 
 </details>
@@ -877,6 +878,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | CrowLLM | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其无需密钥的 /api/pricing 为每个模型给出运营方自述的官方费率；2026-11-30 时部分 GPT 与 Grok 线路的输入价为该数值的 0.5–0.75 倍，Claude 线路为 0.9–1.0 倍，少数线路（如 cf/glm-5.3、deepseek-ai/deepseek-v4.1-flash-1017、tencent/hy4-flash）低于 0.05 倍。所审页面及服务条款未说明这些低价线路和零价格 `:free` 模型的供给机制，也未载明运营主体。 |
 | ModelFold | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其自带价格对照表中，多款主流对话模型的标价约为其所述“官方价”的 0.29–0.46 倍（Claude Fable 5 约 0.46 倍；Claude Sonnet 4.5、Gemini 3 Pro 与 GPT-5.2 约 0.29–0.34 倍），处于或接近约 0.3 倍的毛利下限，且未说明供给机制。其服务条款载明运营方为中国大陆的个人个体经营者，而非公司。依赖前请先核验模型身份（例如运行 scripts/canary_check.py）。 |
 | LLMTR | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。官网称明确标注为土耳其托管的模型在 LLMTR 位于土耳其的自有基础设施上运行，全球供应商的模型可能适用上游供应商的数据处理规则；文档建议发送敏感数据前先查看各模型页面和法律声明。模型身份及计费未经独立验证。 |
+| 321AI | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。这是由多家独立供货商渠道组成的集市：其公开价格 JSON（2026-11-30）显示 Claude Opus 5 的最低输入报价为每百万 token $0.06、各供货商中位价约 $0.84，对照官方价 $5（约 0.01× 与 0.17×；官方价取自 data/models.json，截至 2026-09-14），未说明任何机制，供货商仅以编号商家显示，所审阅页面也未点名运营主体。模型是否为真属未决问题——用前先跑 canary。 |
 
 ## 📊 评测速递
 
