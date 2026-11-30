@@ -11,7 +11,7 @@ structural and editorial changes.
 Full record: [docs/maintenance-2026-11-30.md](docs/maintenance-2026-11-30.md).
 
 - **Every open PR and issue answered.** 45 PRs integrated as real merges with cleaned
-  entries (plus #236 later the same day), three closed with the policy reason, #234
+  entries (plus #236 and #237 later the same day), three closed with the policy reason, #234
   withdrawn by its author and answered, three held with the exact evidence that would
   change the decision; issues #195, #216, #220
   and #146 resolved.

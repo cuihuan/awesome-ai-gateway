@@ -61,7 +61,7 @@ Closed with the policy reason in the reply:
 - #180 — superseded: its `release_tracked_repos` change was already on `main`.
 - #194 Qora API — margin floor: about 30% of provider list price with no stated source of capacity or named operator.
 - #224 Kantro — pooled consumer-subscription capacity resold as API access (criterion 4).
-- #234 Modelseed and modelseed-bench — closed by its author. The relay's catalog includes a route served from per-seat Kiro subscriptions resold as API access, the same reading as #224, so it cannot be listed while that route is offered. The author was invited to resubmit modelseed-bench on its own; the 1.1.0 fixes address both review points (key scoping, hard-coded prices).
+- #234 Modelseed and modelseed-bench — closed by its author. The relay's catalog includes a route served from per-seat Kiro subscriptions resold as API access, the same reading as #224, so it cannot be listed while that route is offered. The author resubmitted modelseed-bench on its own as #237, which was merged the same day after a review of the v1.1.0 code (key scoping fixed, hard-coded prices removed), under Test and audit a gateway and labelled operator-built.
 
 Held, labelled `awaiting-author`, each with the exact evidence that would change the decision:
 
@@ -91,7 +91,7 @@ Held, labelled `awaiting-author`, each with the exact evidence that would change
 ## Testing and anti-cheating tooling
 
 - `scripts/canary_check.py` v2: Anthropic protocol (`--protocol anthropic`), repeated trials (`--trials`), a fake-streaming probe (`--stream`), hidden-prompt and completion-padding token probes, key redaction, an INCONCLUSIVE verdict when no probe ran, and a JSON report (`--json`, hosts only). #213's separator fix is included.
-- README: new section **🧪 Test and audit a gateway** (EN and zh), 38 tools and methods in five groups: load and overhead, availability, protocol fidelity, model and billing integrity, data handling and security. Vendor-run tools are labelled.
+- README: new section **🧪 Test and audit a gateway** (EN and zh), 38 tools and methods in five groups (39 after #237): load and overhead, availability, protocol fidelity, model and billing integrity, data handling and security. Vendor-run tools are labelled.
 - Handbook: new chapter 9, [Testing and auditing a gateway](gateway-testing.md), in both languages.
 - Overhead figures across 12 files now use llm-gateway-bench run 46344329612 (2026-11-30; GoModel's image digest `sha256:f5c32817927d` is the Docker Hub `0.2.7` tag): Kaeso 0.45 ms (request logging off), GoModel 0.74 ms, Portkey OSS 1.74 ms, LiteLLM 10.78 ms (with the master key LiteLLM now requires); Bifrost's last clean figure is 0.71 ms from 2026-10-03. "Lowest overhead" claims were withdrawn.
 - llm-gateway-bench: a failed setup is no longer published as a fidelity verdict (an inconclusive result keeps the last clean row and records `last_attempt`), each gateway's steps are gated on its own start-up, LiteLLM runs with a throwaway master key, Bifrost's readiness check uses `/health`, PRs #1 (GoModel), #4 (TheRouter) and #6 (Kaeso) were merged and #7 closed (pooled account groups). The standing disclosure now names Synthorai, which the leaderboard probes, alongside Runix, which it does not.
@@ -101,7 +101,7 @@ Held, labelled `awaiting-author`, each with the exact evidence that would change
 - What's new: 14 new items (2026-10-14 to 2026-11-30); items before September moved into a collapsed block.
 - Latest evaluations: 10 new rows, including the 2026-11-30 companion-benchmark run, the Dragos canary study, the Artificial Analysis Endpoint Accuracy Index v1.1 and RouterArena's removals.
 - Essential reading: unheaded entries moved under their sub-headings; a new **Testing & evaluating a gateway** sub-heading. Sources already linked in another section are cited there in plain text, because awesome-lint allows each URL once.
-- #236, a fourth post by the same Solo.io author, was merged with an affiliation and licence caveat.
+- #236, a fourth post by the same Solo.io author, was merged with an affiliation and license caveat.
 
 ## Automation
 
