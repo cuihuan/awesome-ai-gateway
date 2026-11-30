@@ -6,7 +6,7 @@
 <title>最佳自托管 / 开源 LLM 网关（2026）：如何选型</title>
 <meta name="description" content="决定自托管 LLM 网关了？一份公平、有数据支撑的开源选型指南——LiteLLM、Bifrost、Portkey Gateway、Helicone、Higress、Kong——按特性、吞吐、可观测或企业需求该怎么选。独立、无厂商返利。" />
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/self-hosted-llm-gateway.zh-CN.html" />
-<meta property="article:modified_time" content="2026-06-24T00:00:00Z" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00Z" />
 <meta name="theme-color" content="#0d1117" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Awesome AI Gateway" />
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24",
+  "dateModified": "2026-11-30",
   "headline": "最佳自托管 / 开源 LLM 网关（2026）：如何选型",
   "description": "独立、有数据支撑的主流开源自托管 LLM 网关选型指南。",
   "url": "https://cuihuan.github.io/awesome-ai-gateway/self-hosted-llm-gateway.zh-CN.html",
@@ -39,7 +39,7 @@
   "@type": "FAQPage",
   "inLanguage": "zh-Hans",
   "mainEntity": [
-    {"@type":"Question","name":"最好的开源 LLM 网关是哪个？","acceptedAnswer":{"@type":"Answer","text":"没有单一最优，取决于你的优先级。LiteLLM 在 provider 覆盖最广、团队治理上是默认之选；Bifrost 在高吞吐下开销最低；可观测优先时选 Helicone；需要企业级 Kubernetes 部署 + 审计 + RBAC 时选 Higress 或 Kong。"}},
+    {"@type":"Question","name":"最好的开源 LLM 网关是哪个？","acceptedAnswer":{"@type":"Answer","text":"没有单一最优，取决于你的优先级。LiteLLM 在 provider 覆盖最广、团队治理上是默认之选；Bifrost 适合高吞吐、低开销场景（2026-10-03 实测每请求增加 0.71 ms）；可观测优先时选 Helicone；需要企业级 Kubernetes 部署 + 审计 + RBAC 时选 Higress 或 Kong。"}},
     {"@type":"Question","name":"LiteLLM 是最好的自托管网关吗？","acceptedAnswer":{"@type":"Answer","text":"LiteLLM 因覆盖广而成为最常见的默认选择——100+ provider、虚拟密钥、预算、负载均衡，是稳妥的第一选择。但若你的优先级是裸吞吐、可观测或企业 K8s 治理，Bifrost、Helicone 或 Higress/Kong 可能更合适。"}},
     {"@type":"Question","name":"哪个自托管 LLM 网关最快？","acceptedAnswer":{"@type":"Answer","text":"Go 原生的网关如 Bifrost 以极低开销和高请求率为设计目标。提交前请务必用你自己的流量形态和模型实测——开销表现高度依赖具体负载。"}},
     {"@type":"Question","name":"自托管还是托管网关，怎么选？","acceptedAnswer":{"@type":"Answer","text":"当数据必须留在自己基础设施内、想要零按 token 加价、或需要集中治理且你能运维一套服务时，选自托管；想要零运维负担和最快接入众多模型时，选托管网关/聚合器。"}}
@@ -96,14 +96,14 @@
 <thead><tr><th>你的优先级</th><th>从哪个起步</th></tr></thead>
 <tbody>
 <tr><td>特性最全、上手最快</td><td>LiteLLM</td></tr>
-<tr><td>最低开销 / 高吞吐</td><td>Bifrost</td></tr>
+<tr><td>低开销 / 高吞吐</td><td>Bifrost</td></tr>
 <tr><td>可观测与成本可见性</td><td>Helicone</td></tr>
 <tr><td>边缘部署 + 护栏</td><td>Portkey Gateway</td></tr>
 <tr><td>企业 Kubernetes + 审计</td><td>Higress / Kong</td></tr>
 </tbody>
 </table>
 
-<div class="note">⚖️ 自托管省掉了网关费，但<b>你选的模型仍主导成本</b>——跨模型 100×+ 的价差，远大于你省下的那点加价。先估算负载 → <a href="cost-calculator.html"><b>成本计算器</b></a>。</div>
+<div class="note">⚖️ 自托管省掉了网关费，但<b>你选的模型仍主导成本</b>——跨模型单任务价差最高约 55×（2026-11-30 成本表），远大于你省下的那点加价。先估算负载 → <a href="cost-calculator.html"><b>成本计算器</b></a>。</div>
 
 <h2>上生产前：验证保真</h2>
 <p>无论是否自托管，代理在配置错误或升级后仍可能出问题——悄悄换模型、假流式、虚报用量。针对你的部署跑 <a href="https://github.com/cuihuan/awesome-ai-gateway#how-to-choose-safely">canary 保真测试</a>，并锁定到一个已知良好的版本。</p>

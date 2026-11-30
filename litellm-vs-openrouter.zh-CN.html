@@ -6,7 +6,7 @@
 <title>LiteLLM vs OpenRouter（2026）：到底该用哪个 AI 网关？</title>
 <meta name="description" content="公平、有数据支撑的对比：LiteLLM（自托管开源代理）vs OpenRouter（托管聚合器）——成本与加价、部署、模型覆盖、数据路径、治理，以及各自适用场景，还可二者叠加。来自独立、无返利的 Awesome AI Gateway 评测。" />
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/litellm-vs-openrouter.zh-CN.html" />
-<meta property="article:modified_time" content="2026-06-24T00:00:00Z" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00Z" />
 <meta name="theme-color" content="#0d1117" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Awesome AI Gateway" />
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24",
+  "dateModified": "2026-11-30",
   "headline": "LiteLLM vs OpenRouter（2026）：到底该用哪个 AI 网关？",
   "description": "公平、有数据支撑的 LiteLLM（自托管开源代理）与 OpenRouter（托管聚合器）对比。",
   "url": "https://cuihuan.github.io/awesome-ai-gateway/litellm-vs-openrouter.zh-CN.html",
@@ -100,7 +100,7 @@
 
 <h2>成本：最容易搞错的地方</h2>
 <p>网关费通常是<em>更小</em>的变量。OpenRouter 加一笔小额充值费（用 BYOK 则 0%）；LiteLLM 软件免费，但你要付托管和扩容成本。低用量时 OpenRouter 通常整体更便宜；高且稳定的用量下，用自有密钥自托管往往更划算。</p>
-<div class="note">⚖️ 真正主导成本的是<b>你选哪个模型</b>，而不是哪个网关。同一个任务在不同模型间能差 <b>100×+</b>——远大于任何网关费。先按你的真实负载估算 → <a href="cost-calculator.html"><b>成本计算器</b></a>。</div>
+<div class="note">⚖️ 真正主导成本的是<b>你选哪个模型</b>，而不是哪个网关。同一个任务在不同模型间最高能差 <b>约 55×</b>（2026-11-30 成本表）——远大于任何网关费。先按你的真实负载估算 → <a href="cost-calculator.html"><b>成本计算器</b></a>。</div>
 
 <h2>其实可以二者一起用</h2>
 <p>这不是二选一。OpenRouter 是 LiteLLM 能接的 100+ provider 之一——所以常见的生产配置是：<b>自托管 LiteLLM</b> 做治理、虚拟密钥和预算，再把 <b>OpenRouter 挂在后面</b>作为长尾模型的兜底/扩展 provider。治理与覆盖兼得。</p>

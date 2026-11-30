@@ -42,7 +42,7 @@ Here's the honest, data-backed map. Scores are ★1–5 from the [scorecard rubr
 ## If your reason is keys-on-your-infra (self-host)
 
 - **[LiteLLM](https://github.com/BerriAI/litellm)** — the default self-hosted proxy: virtual keys, budgets, load balancing, 100+ providers, **$0 markup**. Patch to ≥1.111.0 (30 advisories landed in 2026, five critical; the JWT/SSO email-fallback sign-in fix is only in 1.111.0) and keep the admin panel private. See [LiteLLM alternatives](litellm-alternatives-2026.md) if you want a self-hosted option with a cleaner CVE record.
-- **[Bifrost](https://github.com/maximhq/bifrost)** — Go-native, **0.62 ms** measured added latency per request ([independent harness](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json); the vendor's ~11µs claim did not reproduce there); three 2026 advisories (one critical unauthenticated RCE, fixed 2.1.0; one high SSRF, CVE-2026-55245, fixed 1.5.16); adaptive load balancing and clustering are Enterprise-only. Pick it when throughput matters.
+- **[Bifrost](https://github.com/maximhq/bifrost)** — Go-native, **0.71 ms** measured added latency per request (last clean run, 2026-10-03; [independent harness](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json); the vendor's ~11µs claim did not reproduce there); three 2026 advisories (one critical unauthenticated RCE, fixed 2.1.0; one high SSRF, CVE-2026-55245, fixed 1.5.16); adaptive load balancing and clustering are Enterprise-only. Pick it when throughput matters.
 
 ## If your reason is enterprise governance
 

@@ -63,7 +63,7 @@ HANDBOOK = f"""## Handbook (how gateways work — theory with sources)
 # (already listed under Comparisons), so listing them here would hand AI crawlers
 # duplicate, non-canonical URLs. reduce-llm-api-costs.html is its own canonical.
 GUIDES_AND_TOOLS = f"""## Guides
-- [How to reduce LLM API costs]({SITE}reduce-llm-api-costs.html): the ranked cost levers — model choice (up to ~106× per task), caching, routing and 0%-markup gateways.
+- [How to reduce LLM API costs]({SITE}reduce-llm-api-costs.html): the ranked cost levers — model choice (up to ~55× per task in the 2026-11-30 tables), caching, routing and 0%-markup gateways.
 
 ## Tools (interactive)
 - [Gateway picker]({SITE}gateway-picker.html): answer one question, get a vetted gateway recommendation by need (cost, self-hosting, enterprise, China, MCP/agents).

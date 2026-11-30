@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>如何降低 LLM API 成本（2026）：真正能压低账单的杠杆</title>
-<meta name="description" content="一份务实、有数据支撑的 LLM API 降本指南——按影响力排序：选对模型（100×+ 价差）、砍输出 token、提示缓存、按难度路由、避开网关加价、批处理折扣。附一个基于实时价格数据的免费计算器。独立、无厂商返利。" />
+<meta name="description" content="一份务实、有数据支撑的 LLM API 降本指南——按影响力排序：选对模型（单任务价差最高约 55×）、砍输出 token、提示缓存、按难度路由、避开网关加价、批处理折扣。附一个基于实时价格数据的免费计算器。独立、无厂商返利。" />
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.zh-CN.html" />
-<meta property="article:modified_time" content="2026-06-24T00:00:00Z" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00Z" />
 <link rel="alternate" hreflang="en" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.zh-CN.html" />
 <link rel="alternate" hreflang="x-default" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html" />
@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24",
+  "dateModified": "2026-11-30",
   "headline": "如何降低 LLM API 成本（2026）：真正能压低账单的杠杆",
   "description": "一份务实、有数据支撑的 LLM API 降本指南,按影响力排序。",
   "url": "https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.zh-CN.html",
@@ -42,7 +42,7 @@
   "@type": "FAQPage",
   "inLanguage": "zh-Hans",
   "mainEntity": [
-    {"@type":"Question","name":"最便宜的 LLM API 是哪个？","acceptedAnswer":{"@type":"Answer","text":"它一直在变,所以请信实时价格而非任何静态榜单。跨模型的单任务成本能差 100×+,所以真正的答案是'能过你质量关的最便宜模型',不一定是绝对最便宜的那个。用一个基于当前价格数据、按你自己 token 组合计算的计算器,而不是固定排行榜。"}},
+    {"@type":"Question","name":"最便宜的 LLM API 是哪个？","acceptedAnswer":{"@type":"Answer","text":"它一直在变,所以请信实时价格而非任何静态榜单。跨模型的单任务成本最高能差约 55×(2026-11-30 成本表),所以真正的答案是'能过你质量关的最便宜模型',不一定是绝对最便宜的那个。用一个基于当前价格数据、按你自己 token 组合计算的计算器,而不是固定排行榜。"}},
     {"@type":"Question","name":"输入还是输出 token 更贵？","acceptedAnswer":{"@type":"Answer","text":"输出(completion)token 通常比输入(prompt)token 贵,常常贵好几倍。所以约束输出长度、要求简洁回答,比压缩 prompt 更快地压低账单。"}},
     {"@type":"Question","name":"提示缓存能省钱吗？","acceptedAnswer":{"@type":"Answer","text":"能——当你复用一大段稳定前缀(系统提示、长上下文)时。许多厂商对缓存的输入 token 给出大幅折扣,所以缓存重复上下文能显著降低输入成本。省多少取决于你的复用率。"}},
     {"@type":"Question","name":"AI 网关能降低成本吗？","acceptedAnswer":{"@type":"Answer","text":"间接能。网关把降本杠杆工程化——响应缓存、为简单任务路由到便宜模型、团队级预算与限流——而 BYOK/自托管网关能避开按 token 加价。但你路由到哪个模型,对账单的主导作用远大于网关本身。"}}
@@ -81,7 +81,7 @@
 <p class="meta">独立 · 无厂商返利 · 属于 <a href="./">Awesome AI Gateway</a> 评测 · 价格变化快——请在<a href="cost-calculator.html">实时数据</a>上计算,别信静态榜单。</p>
 
 <ol class="levers">
-<li><span class="impact">最大杠杆</span><br/><b>选对模型,别默认旗舰</b><span class="d">同一任务在不同模型间能差 <b>100×+</b>。用能过你质量评测的最便宜模型——这一个决定通常压倒下面一切。<a href="cost-calculator.html">按你的负载估算 →</a></span></li>
+<li><span class="impact">最大杠杆</span><br/><b>选对模型,别默认旗舰</b><span class="d">同一任务在不同模型间最高能差 <b>约 55×</b>(2026-11-30 成本表)。用能过你质量评测的最便宜模型——这一个决定通常压倒下面一切。<a href="cost-calculator.html">按你的负载估算 →</a></span></li>
 <li><span class="impact">高</span><br/><b>砍输出 token</b><span class="d">输出(completion)token 通常比输入贵好几倍。约束 <code>max_tokens</code>、要求简洁、不需要时别让它"解释推理过程"。</span></li>
 <li><span class="impact">高(若你复用上下文)</span><br/><b>缓存并精简输入</b><span class="d">对大段稳定前缀(系统提示、长上下文)用提示缓存——许多厂商对缓存输入大幅折扣。优先用检索,而非把整个语料每次都塞进调用。</span></li>
 <li><span class="impact">中</span><br/><b>按任务难度路由</b><span class="d">简单请求发给便宜模型,只有难的才升级(级联 / 路由器)。有网关时这只是改配置,而非重写。</span></li>

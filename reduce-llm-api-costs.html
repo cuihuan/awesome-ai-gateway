@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How to cut your LLM API costs (2026): the levers that move the bill</title>
-<meta name="description" content="A practical, data-grounded guide to reducing LLM API costs — ranked by impact: model choice (the 100×+ spread), cutting output tokens, prompt caching, task routing, avoiding gateway markup, and batch discounts. With a free calculator on live pricing data. Independent, no vendor money." />
+<meta name="description" content="A practical, data-grounded guide to reducing LLM API costs — ranked by impact: model choice (up to a ~55× spread per task), cutting output tokens, prompt caching, task routing, avoiding gateway markup, and batch discounts. With a free calculator on live pricing data. Independent, no vendor money." />
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html" />
-<meta property="article:modified_time" content="2026-06-24T00:00:00Z" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00Z" />
 <link rel="alternate" hreflang="en" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.zh-CN.html" />
 <link rel="alternate" hreflang="x-default" href="https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html" />
@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24",
+  "dateModified": "2026-11-30",
   "headline": "How to cut your LLM API costs (2026): the levers that move the bill",
   "description": "A practical, data-grounded guide to reducing LLM API costs, ranked by impact.",
   "url": "https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html",
@@ -40,7 +40,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What is the cheapest LLM API?","acceptedAnswer":{"@type":"Answer","text":"It changes constantly, so trust live pricing over any static claim. Across models the per-task cost varies 100×+, so the cheapest model that still passes your quality bar — not necessarily the absolute cheapest — is the real answer. Use a calculator on current pricing data for your own token mix rather than a fixed leaderboard."}},
+    {"@type":"Question","name":"What is the cheapest LLM API?","acceptedAnswer":{"@type":"Answer","text":"It changes constantly, so trust live pricing over any static claim. Across models the per-task cost varies up to ~55× (2026-11-30 cost tables), so the cheapest model that still passes your quality bar — not necessarily the absolute cheapest — is the real answer. Use a calculator on current pricing data for your own token mix rather than a fixed leaderboard."}},
     {"@type":"Question","name":"Are input or output tokens more expensive?","acceptedAnswer":{"@type":"Answer","text":"Output (completion) tokens are usually priced higher than input (prompt) tokens, often several times higher. So constraining output length and asking for terse answers cuts the bill faster than trimming the prompt."}},
     {"@type":"Question","name":"Does prompt caching save money?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you reuse a large, stable prefix (system prompt, long context). Many providers price cached input tokens at a steep discount, so caching repeated context can cut input costs substantially. Savings depend on your reuse rate."}},
     {"@type":"Question","name":"Does an AI gateway reduce costs?","acceptedAnswer":{"@type":"Answer","text":"Indirectly. A gateway operationalizes the cost levers — response caching, routing cheap models for easy tasks, per-team budgets and rate limits — and BYOK/self-hosted gateways avoid per-token markup. But the model you route to dominates the bill far more than the gateway itself."}}
@@ -79,7 +79,7 @@
 <p class="meta">Independent · no vendor money · part of the <a href="./">Awesome AI Gateway</a> benchmark · pricing changes fast — calculate on <a href="cost-calculator.html">live data</a>, don't trust static leaderboards.</p>
 
 <ol class="levers">
-<li><span class="impact">Biggest lever</span><br/><b>Pick the right model, not the flagship</b><span class="d">The same task can cost <b>100×+</b> more on one model than another. Use the cheapest model that still passes your quality eval — that one decision usually dwarfs everything below. <a href="cost-calculator.html">Size it for your workload →</a></span></li>
+<li><span class="impact">Biggest lever</span><br/><b>Pick the right model, not the flagship</b><span class="d">The same task can cost <b>up to ~55×</b> more on one model than another (2026-11-30 cost tables). Use the cheapest model that still passes your quality eval — that one decision usually dwarfs everything below. <a href="cost-calculator.html">Size it for your workload →</a></span></li>
 <li><span class="impact">High</span><br/><b>Cut output tokens</b><span class="d">Output (completion) tokens are usually priced several × higher than input. Constrain <code>max_tokens</code>, ask for terse answers, avoid "explain your reasoning" when you don't need it.</span></li>
 <li><span class="impact">High (if you reuse context)</span><br/><b>Cache &amp; trim input</b><span class="d">Use prompt caching for large stable prefixes (system prompts, long context) — many providers discount cached input steeply. Prefer retrieval over stuffing the whole corpus into every call.</span></li>
 <li><span class="impact">Medium</span><br/><b>Route by task difficulty</b><span class="d">Send easy requests to a cheap model and escalate only hard ones (a cascade / router). A gateway makes this a config change, not a rewrite.</span></li>

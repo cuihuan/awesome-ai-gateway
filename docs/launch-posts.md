@@ -3,6 +3,8 @@
 Drafts the **maintainer posts** (see `OPERATIONS.md` §3). The agent prepares these; it does **not**
 auto-post in your voice. Edit freely before posting.
 
+> ⚠️ **Figures below date from the July 2026 drafts.** Re-check every number against the README before posting. As of 2026-11-30: the 100K-token report costs **$0.12 on DeepSeek vs $3.01 on GPT-5.5 (25×)**, the four per-task cost tables span **42–55×** cheapest-to-priciest, and the list has **280+** entries. The old "$0.03 / 106×" pair no longer holds.
+
 ## Pre-launch checklist (do first)
 - [ ] **Push everything** so the repo + live site reflect all improvements (the launchers will look).
 - [ ] Upload a **social-preview image** (Settings → Social preview, 1280×640 — `assets/social-preview.png`, already generated). Every share unfurls with it.

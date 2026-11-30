@@ -10,7 +10,7 @@
      self-canonical near-duplicates was costing both. This page stays live as
      the condensed how-to-choose read; the compare/ page is the indexed winner. -->
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/compare/best-self-hosted-ai-gateway-2026.html" />
-<meta property="article:modified_time" content="2026-06-24T00:00:00Z" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00Z" />
 <meta name="theme-color" content="#0d1117" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Awesome AI Gateway" />
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24",
+  "dateModified": "2026-11-30",
   "headline": "Best self-hosted / open-source LLM gateway (2026): how to choose",
   "description": "An independent, data-grounded guide to the leading open-source self-hosted LLM gateways and how to choose between them.",
   "url": "https://cuihuan.github.io/awesome-ai-gateway/self-hosted-llm-gateway.html",
@@ -41,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What is the best open-source LLM gateway?","acceptedAnswer":{"@type":"Answer","text":"There's no single best — it depends on your priority. LiteLLM is the default for the broadest provider coverage and team governance; Bifrost for lowest overhead at high throughput; Helicone when observability is the priority; Higress or Kong for enterprise Kubernetes deployments with audit and RBAC."}},
+    {"@type":"Question","name":"What is the best open-source LLM gateway?","acceptedAnswer":{"@type":"Answer","text":"There's no single best — it depends on your priority. LiteLLM is the default for the broadest provider coverage and team governance; Bifrost for low overhead at high throughput (0.71 ms measured added latency per request, 2026-10-03); Helicone when observability is the priority; Higress or Kong for enterprise Kubernetes deployments with audit and RBAC."}},
     {"@type":"Question","name":"Is LiteLLM the best self-hosted gateway?","acceptedAnswer":{"@type":"Answer","text":"LiteLLM is the most common default because of its breadth — 100+ providers, virtual keys, budgets and load balancing. It's the safe first choice, but if your priority is raw throughput, observability, or enterprise K8s governance, Bifrost, Helicone or Higress/Kong may fit better."}},
     {"@type":"Question","name":"Which self-hosted LLM gateway is fastest?","acceptedAnswer":{"@type":"Answer","text":"Go-native gateways like Bifrost are designed for very low overhead and high request rates. Always benchmark with your own traffic shape and models before committing — overhead claims depend heavily on workload."}},
     {"@type":"Question","name":"Self-hosted or hosted gateway — which should I choose?","acceptedAnswer":{"@type":"Answer","text":"Self-host when data must stay in your infrastructure, you want no per-token markup, or you need central governance and can run a service. Use a hosted gateway/aggregator when you want zero operational burden and fastest access to many models."}}
@@ -99,14 +99,14 @@
 <thead><tr><th>Your priority</th><th>Start with</th></tr></thead>
 <tbody>
 <tr><td>Broadest features, fastest to adopt</td><td>LiteLLM</td></tr>
-<tr><td>Lowest overhead / high throughput</td><td>Bifrost</td></tr>
+<tr><td>Low overhead / high throughput</td><td>Bifrost</td></tr>
 <tr><td>Observability &amp; cost visibility</td><td>Helicone</td></tr>
 <tr><td>Edge deploy + guardrails</td><td>Portkey Gateway</td></tr>
 <tr><td>Enterprise Kubernetes + audit</td><td>Higress / Kong</td></tr>
 </tbody>
 </table>
 
-<div class="note">⚖️ Self-hosting removes the gateway fee, but the <b>model you choose still dominates cost</b> — a 100×+ spread across models, far larger than any markup you're avoiding. Size your workload → <a href="cost-calculator.html"><b>cost calculator</b></a>.</div>
+<div class="note">⚖️ Self-hosting removes the gateway fee, but the <b>model you choose still dominates cost</b> — up to a ~55× spread across models per task (2026-11-30 cost tables), far larger than any markup you're avoiding. Size your workload → <a href="cost-calculator.html"><b>cost calculator</b></a>.</div>
 
 <h2>Before production: verify fidelity</h2>
 <p>Self-hosted or not, a proxy can still misbehave after a misconfiguration or upgrade — silently swapping models, fake-streaming, or misreporting usage. Run the <a href="https://github.com/cuihuan/awesome-ai-gateway#how-to-choose-safely">canary fidelity test</a> against your deployment, and pin to a known-good release.</p>

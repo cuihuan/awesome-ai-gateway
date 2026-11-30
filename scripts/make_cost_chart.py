@@ -3,7 +3,7 @@
 
 Reuses the unit-tested cost engine (cost_calc) so the chart can never drift
 from the published tables — same data, same numbers. The visual drama (a
-huge bar next to a sliver) *is* the message: the cheapest path is ~100x less
+huge bar next to a sliver) *is* the message: the cheapest path is tens of times less
 than the priciest for the same task.
 """
 

@@ -38,7 +38,7 @@ The pattern is not "open source lost." Three of the six kept their code alive an
 Consolidation, not collapse — the same year produced clear winners:
 
 - **LiteLLM** keeps compounding as the default self-hosted choice, and is the reference implementation most clients are tested against.
-- **Bifrost** won on a number rather than a narrative: the lowest independently measured per-request overhead.
+- **Bifrost** won on a number rather than a narrative: sub-millisecond independently measured per-request overhead (0.71 ms in its last clean run, 2026-10-03; GoModel measured 0.74 ms and Kaeso 0.45 ms with request logging off on 2026-11-30).
 - **Envoy AI Gateway** reached v1.0 on 2026-06-23 — the first foundation-backed, production-stable open-source option (then an Envoy sub-project; since 2026-09-10 the Agentic AI Foundation project Agent Router), which matters to buyers who need a foundation behind the project.
 - **The coding-agent tier** — CLIProxyAPI, OmniRoute, sub2api, 9router — now out-stars most "serious" gateway infrastructure. Whatever one thinks of the terms-of-service risk, this is where the users went.
 - **Token-compression proxies** (headroom, Paritok) are the fastest-rising category, and they are not routers at all. They attack the bill from the token side rather than the price side.
