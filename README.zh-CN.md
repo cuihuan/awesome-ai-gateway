@@ -522,6 +522,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [SandBase CLI](https://github.com/sandbaseai/cli) <!--s:sandbaseai/cli-->⭐ 186<!--/s--> — Apache-2.0 CLI 与本地 MCP 桥，支持 OAuth 接入、发现与工具执行，将 Agent 连接到 SandBase 托管模型 / API 目录。客户端开源，托管平台是独立的商业服务，本清单未验证其模型保真度。（来源核对于 2026-10-22）。
 - [Switchyard](https://github.com/caelum0x/railyard/tree/main/apps/toolgate) <!--s:caelum0x/railyard-->⭐ 0<!--/s--> — Railyard 单仓库内的 Rust MCP 工具网关（CLI `sy`），通过 Streamable HTTP 暴露工具目录，文档包含 OAuth、自带 key 的工具及预授权/结算计量。以上为项目方所述，本清单未独立测试安全控制与计费行为。来源核对于 2026-10-28。
 - [Scalekit](https://scalekit.com) — 托管 Agent 鉴权网关，在终端用户授权下代理 SaaS 工具调用，提供凭据托管、令牌刷新与 MCP 集成。**厂商自荐，未经评估**；以上控制依据公开文档，本清单未独立进行安全测试。（[AgentKit 概览](https://docs.scalekit.com/agentkit/overview/)，核对于 2026-10-28）。
+- [Agentik](https://www.agentik.cc) — 托管工具网关，位于 Agent 调用工具的链路上：通过一个 MCP 连接（Streamable HTTP，OAuth 或 API key）或 REST API，让 Claude、Claude Code、ChatGPT、Codex 与 Cursor 使用多家供应商的第三方工具，按次从预付余额计费。Agent 可在执行前查看工具的 schema 与价格；多数付费工具先从余额中预留最高价格，再按实际用量结算；密钥可设置消费上限与按工具的限制。文档称工具调用不加价、充值收取平台费（详见其定价页）。闭源；公开的发现端点无需账号。**厂商提交，未经评估**；工具目录、价格与结算行为为运营方主张，本清单未测试。（来源核对于 2026-11-30；[连接指南](https://www.agentik.cc/docs/clients)、[定价](https://www.agentik.cc/pricing)）。
 
 
 ## 🔧 更多按能力分（横切关注点）
