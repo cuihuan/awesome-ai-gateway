@@ -97,8 +97,9 @@ in the diff; English commit messages; no force-push; no hand-typed star counts.
 ## What is never automated
 
 - Pull requests, issues or comments on other repositories, and any forum or social posting.
-- Adding, scoring or promoting the maintainer's own commercial gateway (see the conflict of
-  interest section of the README).
+- Adding, probing, scoring or promoting the maintainer's own commercial gateways, Runix and
+  Synthorai, in this list or in llm-gateway-bench (see the conflict of interest section of the
+  README).
 - Changing a scorecard value without rubric evidence, deleting an entry without a recorded
   reason, or changing repository settings, secrets or releases.
 - Security reports, takedown or legal requests, and disputes between contributors.
