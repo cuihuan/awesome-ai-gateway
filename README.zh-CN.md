@@ -900,6 +900,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [Bifrost benchmarking](https://github.com/maximhq/bifrost-benchmarking) <!--s:maximhq/bifrost-benchmarking-->⭐ 17<!--/s--> — Apache-2.0 的 Go 压测器（基于 Vegeta），可按固定请求速率或固定并发用户数施压，并附带能模拟 OpenAI、Anthropic、Gemini 与 Bedrock 格式的 mock 提供方服务。由 Bifrost 维护者自测；省略 -provider 时还会用你的 key 向 api.openai.com 发真实请求（最近推送 2026-11-23）。
 - [LMeterX](https://github.com/MigoXLab/LMeterX) <!--s:MigoXLab/LMeterX-->⭐ 220<!--/s--> — Apache-2.0 的 Web 压测平台，覆盖 OpenAI chat 与 Responses 以及 Anthropic Messages 端点，报告 TTFT、每秒请求数与 token 数，并监控压测机自身的 CPU、内存与网络。比 CLI 部署更重（后端、MySQL、VictoriaMetrics），其指标未经独立验证（v1.13.0，2026-08-25）。
 - [Tokenflood](https://github.com/twerkmeister/tokenflood) <!--s:twerkmeister/tokenflood-->⭐ 47<!--/s--> — MIT 的合成 prompt 生成器，可指定长度、前缀与输出大小，经任意 litellm 支持的端点按不同请求速率扫描，并带有按天采样延迟漂移的观察模式。prompt 是合成的；每次运行前会要求确认，因为配置错误可能烧掉 token（v0.9.2，2026-07-01）。
+- [modelseed-bench](https://github.com/uniteonline/modelseed-bench) <!--s:uniteonline/modelseed-bench-->⭐ 0<!--/s--> — MIT、零依赖的 Node CLI（`npx modelseed-bench`），对 OpenAI 兼容端点的每个模型发一次流式请求，报告首字延迟、每秒 token 数，以及回复是否为严格 JSON；费用只取端点返回的 `usage.cost` 或你提供的 `--rates` 文件。每个模型只测一次请求，属于抽查而非基准测试；端点不返回 usage 时按文本长度估算 token。由 Modelseed 运营方开发：默认 preset 指向 Modelseed 自己的 API，`--live` 打印的是 Modelseed 自报的遥测数据，不是你自己跑出的测量。已于 2026-11-30 审阅 v1.1.0 代码：自定义 `--base-url` 必须显式传 `--api-key`，preset 的 key 不会发往其他域名。
 
 ### 可用性拨测与状态
 
