@@ -368,6 +368,7 @@
 | **Kong** | 💰 Konnect 企业版（OIDC + SAML）· ❌ 开源版没有 | ❔ 网关侧未见文档记载（Kong 的 SCIM 只属于 Insomnia 产品） | 💰 Konnect Plus 起 / Gateway 企业版 · ❌ 开源 `kong.conf.default` 里零个 `rbac` 配置项 | 💰 企业版（Konnect SIEM webhook，CEF/JSON——⚠️ **仅留存 7 天**即删） |
 | **Apache APISIX / API7** | ❌ 开源版（单一共享 admin key）· 💰 API7 企业版（OIDC/SAML/LDAP） | ❔ 开源版 · 💰 API7 企业版（Okta、Entra ID） | ❌ 开源版 · 💰 API7 企业版（自定义角色 + IAM 式策略） | ❔ 开源版 · 💰 API7 企业版（默认 180 天，JSON/CSV 导出） |
 | **Higress（开源）** | ❌ 单一本地管理员账号（控制台登录管理还在路线图上） | ❔ 未见文档记载 | ❌ 单管理员模型，控制台无角色 | ❔ 未见文档记载 |
+| **Kaeso** | ✅ 免费，每个组织均可（OIDC；各组织管理员自行接入 IdP）· 无付费版（项目自述） | ✅ 免费（SCIM 2.0；停用时将成员移出组织及其项目并归档其 API Key） | ✅ 免费（6 个组织角色 + 项目角色 + 按成员的单项权限；Auditor 角色看不到提示词和输出） | ✅ 免费（组织、项目与实例审计日志；JSON Lines 导出） |
 
 ### 托管服务
 
@@ -378,7 +379,7 @@
 | **Cloudflare AI Gateway** | ✅ **所有套餐免费**（仪表盘 SSO，任意 Cloudflare One IdP，含 SAML） | 💰 仅企业版（Okta、Entra ID、Authentik） | ✅ 70+ 账号角色 + 域名/资源级作用域（域名级当年面向企业版发布；现文档未写档位） | ✅ 所有套餐，留存 18 个月，CSV/API · 💰 Logpush 导出企业版 |
 | **Higress 托管（阿里云 APIG）** | ✅ 免费（RAM SAML 2.0，账号面） | ✅ CloudSSO SCIM 2.0（Okta、Entra ID、Keycloak） | ✅ RAM 角色 + 自定义 JSON 策略，资源级（服务代码 `apig`） | ✅ ActionTrail（90 天免费，可投递 SLS/OSS） |
 
-> **怎么读这张 SSO 税表。**（1）**九家里六家把 SSO 关在付费/企业档后面。** Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 干脆没有管理操作审计日志的文档；LiteLLM 和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
+> **怎么读这张 SSO 税表。**（1）**十家里六家把 SSO 关在付费/企业档后面。** 最初九家里，Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；最初九家里 LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费），而 2026-11-30 加入的 Kaeso（1.0 之前、单人维护）称四项能力均免费、无付费版（项目自述）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 干脆没有管理操作审计日志的文档；LiteLLM 和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
 
 ---
 

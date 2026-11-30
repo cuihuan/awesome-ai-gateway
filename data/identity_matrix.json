@@ -207,6 +207,42 @@
       "notes": "Data-plane auth plugins (basic-auth, key-auth, JWT, OIDC) authenticate proxied API traffic, not console operators. 'not documented' reflects vendor silence, not confirmed absence of code."
     },
     {
+      "vendor": "Kaeso",
+      "type": "self-hosted (OSS, MIT; no paid edition stated)",
+      "pricing_tiers": "Open source only (MIT, self-hosted); the project states there is no paid edition or support contract",
+      "sso": {
+        "value": "Console sign-in through each organization's identity provider over OpenID Connect; any organization's admin connects its IdP",
+        "tier": "Free, all organizations (project-stated); docs: 'Single sign-on is per organization, not for the install'",
+        "source": [
+          "https://docs.kaeso.app/self-hosting/sign-in"
+        ]
+      },
+      "scim": {
+        "value": "SCIM 2.0 (RFC 7644/7643) for organizations with single sign-on; deprovisioning removes the member from the organization and its projects and archives their API keys",
+        "tier": "Free (project-stated); docs: 'When someone leaves the company and the provider deactivates them, Kaeso removes them from the organization and its projects and archives their API keys there'",
+        "source": [
+          "https://docs.kaeso.app/api/scim"
+        ]
+      },
+      "rbac": {
+        "value": "Organization roles (Owner, Admin, Billing, Developer, Auditor, Member) and project roles (Admin, Developer, Viewer), plus single rights added or removed per member; the Auditor role never sees prompts or outputs",
+        "tier": "Free (project-stated); docs: 'A role is a set of rights, and you can also add or remove single rights for a member.'",
+        "source": [
+          "https://docs.kaeso.app/console/members-and-roles",
+          "https://docs.kaeso.app/concepts/rights"
+        ]
+      },
+      "audit_logs": {
+        "value": "Organization, project and instance audit logs of every change, with who made it and when; export as JSON Lines in the console or through the Platform API",
+        "tier": "Free (project-stated); docs: 'The organization's Audit log, in Organization settings, records every change in the organization.'",
+        "source": [
+          "https://docs.kaeso.app/console/organizations-and-projects#read-the-audit-log",
+          "https://docs.kaeso.app/console/instance-administration#read-the-audit-log"
+        ]
+      },
+      "notes": "Submitted 2026-11-22 from the project's own docs by its maintainer (disclosed in the PR); cited docs pages re-read by the list maintainer on 2026-11-30. Audit-log retention was not found in the cited pages (request-log retention is configurable). Vendor-documented, not tested by this list."
+    },
+    {
       "vendor": "Higress hosted (Alibaba Cloud APIG)",
       "type": "hosted — Alibaba Cloud Cloud-Native API Gateway / AI Gateway, the commercial version of Higress",
       "pricing_tiers": "Sold by instance capacity; identity/governance inherited from the Alibaba Cloud account plane (RAM / CloudSSO / ActionTrail), not gateway SKUs",
