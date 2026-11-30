@@ -67,12 +67,19 @@ watch list is built together, **on evidence, never hearsay.**
 1. Generate proof. The fastest is a **canary diff**: run
    [`scripts/canary_check.py`](scripts/canary_check.py) against the relay and the
    official endpoint — it sends fixed discriminating prompts, diffs the outputs, and
-   prints a verdict (`OK` / `inconclusive` / `suspicious — likely downgraded`).
+   prints a verdict (`OK` / `inconclusive` / `suspicious — likely downgraded`). It also
+   raises separate **integrity flags** (`hidden_prompt`, `completion_padding`,
+   `fake_streaming`): leads worth reporting, never proof on their own. For an
+   Anthropic-style relay, add `--protocol anthropic`; `--json` saves a report you can
+   attach (it records hosts only, never keys or full URLs).
    ```
-   python scripts/canary_check.py \
-     --relay-url https://some-relay.example/v1 --relay-key sk-... \
-     --ref-url   https://api.openai.com/v1     --ref-key  sk-... --model gpt-5.5
+   python scripts/canary_check.py --protocol anthropic --trials 3 --stream \
+     --relay-url https://some-relay.example    --relay-key sk-... \
+     --ref-url   https://api.anthropic.com     --ref-key  sk-ant-... \
+     --model claude-opus-4-8 --json canary-report.json
    ```
+   For an OpenAI-style relay, drop `--protocol` and point both URLs at the `/v1` bases
+   (for example `https://api.openai.com/v1`).
    Other accepted evidence: a documented incident/thread, or a redacted billing screenshot.
 2. Open a report with the **[⚠️ Report a sketchy relay](https://github.com/cuihuan/awesome-ai-gateway/issues/new?template=report-relay.yml)** template and attach the evidence. Redact your keys.
 3. **The rule:** a relay is named only with verifiable, shareable proof — not a rumor,
