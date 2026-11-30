@@ -56,6 +56,7 @@ HANDBOOK = f"""## Handbook (how gateways work — theory with sources)
 - [MCP & agent gateways]({BLOB}/docs/mcp-agent-gateways.md): why agent traffic is not completion traffic — the 2026-07-28 stateless MCP rewrite, tool-level authorization, secret brokering, prompt-injection exposure through tool results, and what the listed MCP gateways implement.
 - [Routing & model selection]({BLOB}/docs/routing-landscape.md): cost-aware cascades, learned routers, ensembling and self-routing, with the counter-evidence on when routing does not pay.
 - [Observability]({BLOB}/docs/observability-landscape.md): the OpenTelemetry GenAI conventions, the metric tiers that separate instrumented from blind, and silent model drift.
+- [Testing and auditing a gateway]({BLOB}/docs/gateway-testing.md): the six things a gateway can change that your code cannot see (latency, availability, protocol fidelity, which model answers, the bill, who sees the prompt) and a differential test for each, the measurement pitfalls, what 2026's audits found, and a 30-minute self-audit with canary_check.py and llm-gateway-bench.
 """
 
 # Canonical pages only: litellm-vs-openrouter.html, openrouter-alternatives.html

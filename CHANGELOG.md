@@ -11,8 +11,8 @@ structural and editorial changes.
 Full record: [docs/maintenance-2026-11-30.md](docs/maintenance-2026-11-30.md).
 
 - **Every open PR and issue answered.** 45 PRs integrated as real merges with cleaned
-  entries (plus #236 and #237 later the same day), three closed with the policy reason,
-  #234 withdrawn by its author and answered, three held with the exact evidence that
+  entries (plus #236 and #237 later the same day), three closed (#180 superseded, #194 and #224 on
+  policy), #234 withdrawn by its author and answered, three held with the exact evidence that
   would change the decision; issues #195, #216, #220 and #146 resolved.
 - **All eight datasets re-reviewed** row by row against primary sources. DeepSeek peak
   pricing moves the headline from 106× ($0.03 vs $3.01) to **25× ($0.12 vs $3.01)**;

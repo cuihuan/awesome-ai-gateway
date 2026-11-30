@@ -72,7 +72,7 @@
 
 **失败状态的租户隔离。** "Cooldown Landmines" 论文(arXiv 2610.05089,2026-10-04)描述了针对 LiteLLM 的两种攻击:一种是在某个 key 的限流处被拒绝的请求会流入共享的失败处理逻辑,使一个租户能把另一个租户推到 fallback 上;另一种是冷却记录比后端恢复存在得更久。它的测试用的是原版 LiteLLM v1.99.0,论文称向维护者披露仍在进行中;此后版本已经往前走了,本次研究没有找到上游是否已修复的任何证据,无论正反。给你自己的多租户网关做这项测试很便宜:从租户 A 把某个 key 的限额打满,然后看租户 B 的路由。
 
-**别亲手制造你正在测的那场故障。** modelprobe 把每次发起间隔 1.6 秒,这样一次 40 个模型的运行,每个 key 每分钟仍低于 60 个请求;llm-gateway-bench 把并发上限设为 4;LiteLLM 的 `health_check_ignore_transient_errors` 让健康检查里的 429 和 408 不影响路由;而在 LiteLLM 里,除非 `use_shared_health_check` 拿一个 Redis 锁,否则每个 worker 和每个 pod 都会各自跑一个后台健康循环。观测位置也很要紧:Artificial Analysis 从 Google Cloud `us-central1` 发起并且明说了这一点;llm-gateway-bench 的定时探测每六小时从美国的 GitHub Actions 发起一次,每天约四个时段,所以一次短时故障可能恰好落在两次采样之间。
+**别亲手制造你正在测的那场故障。** modelprobe 把每次发起间隔 1.6 秒,这样一次 40 个模型的运行,每个 key 每分钟仍低于 60 个请求;llm-gateway-bench 把并发上限设为 4;LiteLLM 的 `health_check_ignore_transient_errors` 让健康检查里的 429 和 408 不影响路由;而在 LiteLLM 里,除非 `use_shared_health_check` 拿一个 Redis 锁,否则每个 worker 和每个 pod 都会各自跑一个后台健康循环。观测位置也很要紧:Artificial Analysis 从 Google Cloud `us-central1` 发起并且明说了这一点;llm-gateway-bench 的定时探测从美国的 GitHub Actions 发起;cron 设的是每六小时一次,但在最近 30 次定时运行(2026-11-22 至 2026-11-29)里 GitHub 实际每天只跑了约两次,所以一次短时故障很容易落在两次采样之间。
 
 ### 2.4 协议保真度
 
@@ -255,7 +255,7 @@ npm run compare -- --model gemini-2.5-flash \
 # 写出 reports/<model>-<timestamp>.html 和 .json;key 只从环境变量读取
 ```
 
-`--model` 必须是该工具 `data/tracked-models.json` 里的一个 ID,2026-11-30 那里有 `claude-sonnet-4-6`、`claude-haiku-4-5`、`gemini-2.5-flash` 和 `deepseek-v4-flash`;`--alias` 是你的网关对这个模型的叫法。`--auth-env NAME` 用来指定存放 key 的另一个环境变量名,`--with id,id` 选择要拿哪些已登记的网关来对比(默认是每一个对该模型有别名、且环境变量里有 key 的已登记网关),并且默认会附上一个公开的基线参照(`--no-baseline` 可关闭)。每次运行会测 TTFT 与解码吞吐、成功率、相对官方价格的价格倍数、工具调用转发、假流式、模型回显、CJK 完整性、长上下文截断、usage 重算以及 prompt 缓存。请先读它的 *Limits* 一节:它是一个用户视角的探针,不是压测器(并发上限为 4);成功样本少于 5 个时它不给出 p95(默认是 3 个,这就是本例传 `--samples 5` 的原因);它不是线协议层的一致性套件,所以通过并不等于 schema 或事件顺序已被校验(这部分请用 §2.4 的工具);它的价格倍数红旗(例如低于官方的 0.5x)是工具自己的经验法则,不是证据。要做压测,请用 GuideLLM 或 AIPerf 的开环模式(§2.2)。
+`--model` 是必填项。要和已登记的网关以及公开基线对比,它必须是该工具 `data/tracked-models.json` 里的一个 ID,2026-11-30 那里有 `claude-sonnet-4-6`、`claude-haiku-4-5`、`gemini-2.5-flash` 和 `deepseek-v4-flash`;用 `--url` 给出的你自己的网关则按 `--alias` 调用,`--alias` 默认等于 `--model`。`--auth-env NAME` 用来指定存放 key 的另一个环境变量名,`--with id,id` 选择要拿哪些已登记的网关来对比(默认是每一个对该模型有别名、且环境变量里有 key 的已登记网关),并且默认会附上一个公开的基线参照(`--no-baseline` 可关闭)。每次运行会测 TTFT 与解码吞吐、成功率、相对官方价格的价格倍数、工具调用转发、假流式、模型回显、CJK 完整性、长上下文截断、usage 重算以及 prompt 缓存。请先读它的 *Limits* 一节:它是一个用户视角的探针,不是压测器(并发上限为 4);成功样本少于 5 个时它不给出 p95(默认是 3 个,这就是本例传 `--samples 5` 的原因);它不是线协议层的一致性套件,所以通过并不等于 schema 或事件顺序已被校验(这部分请用 §2.4 的工具);它的价格倍数红旗(例如低于官方的 0.5x)是工具自己的经验法则,不是证据。要做压测,请用 GuideLLM 或 AIPerf 的开环模式(§2.2)。
 
 ### 5.3 缓存检查(约 3 分钟)
 
@@ -272,8 +272,8 @@ filler = " ".join(f"Line {i}: the quick brown fox jumps over the lazy dog." for 
 prompt = f"Run id {uuid.uuid4()}.\n{filler}\n\nReply with the single word OK."
 
 def call():
-    body = json.dumps({"model": model, "max_tokens": 8, "temperature": 0,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    # 不传 temperature 和 max_tokens:部分网关背后的推理模型会拒绝这两个参数
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request(base + "/chat/completions", body,
                                  {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
