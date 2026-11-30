@@ -241,7 +241,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（60 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（61 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -303,6 +303,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [MartLLM](https://martllm.com) — 托管 OpenAI 与 Anthropic 兼容网关（原名 UberLLM），地址 `https://api.martllm.com/v1`。文档介绍面向文本模型的 Chat Completions、Responses 和 Messages 路由，同时提供媒体生成模型。采用卖家市场模式：每个请求转给第三方卖家的报价，经卖家在上游厂商处的自有账号提供服务，按该报价从预付余额扣费，MartLLM 对请求本身不另收费。**新且未经核实**（运营方提交）；容量来自卖家，模型保真度、上游身份及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://martllm.com/how-it-works)）。
 - [Atlas Cloud](https://www.atlascloud.ai) — 托管的按量付费聚合网关（`https://api.atlascloud.ai/v1`），一个密钥、一份预付余额即可调用 LLM、图像、视频、音频和 3D 模型。文档介绍 LLM 的 OpenAI Chat Completions、Responses 与 Anthropic Messages 路由，以及媒体模型的异步任务接口，并有公开目录列出每个模型的价格及对应官网价格。**新且未经核实**（运营方提交；提交者任职于 Atlas Cloud）；模型保真度、故障转移和单次费用未经独立测试。（来源核对于 2026-11-30；[文档](https://www.atlascloud.ai/docs)）。
 - [GEN202](https://gen202.com) — 俄语托管网关，一个密钥覆盖图像、视频、音频和文本模型。文档介绍面向文本模型的 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 路由（位于 `https://api.gen202.com/v1`）、媒体模型的异步任务接口和 MCP 服务器（`https://api.gen202.com/mcp`）。以卢布预付积分，使用俄罗斯银行卡支付；运营方为在俄罗斯注册的个体经营者，其服务条款称服务是对第三方模型提供方请求的技术代理。**新且未经核实**（运营方提交）；模型保真度和单次费用未经独立测试。（来源核对于 2026-11-30；[文档](https://gen202.com/docs/)）。
+- [Outer Labs](https://outerlabs.ai) — 托管网关，仅提供 Anthropic 与 OpenAI 模型，在 `https://api.outerlabs.ai/v1` 提供 OpenAI Chat Completions 与原生 Anthropic Messages 接口，预付费计费；公开价目表并列展示各模型的厂商官方价与自身统一折扣价。其技术说明页列出所采用的请求改写（部分对每个请求生效，其余需向运营方申请开启，并在 `x-outerlabs-techniques` 响应头中标明）。**新且未经核实**（运营方提交）；低于官方定价、模型保真度及其所述的节省技术未经独立测试。（来源核对于 2026-11-30；[文档](https://outerlabs.ai/docs)）。
 
 
 </details>
@@ -840,6 +841,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | MartLLM | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。部分前沿模型定价低于毛利下限：其公开目录中多款 Claude Opus 的最低报价不到目录内并列官网价的五分之一（2026-11-30 核对），其 how-it-works 页面称部分价格比官网价低 90% 或更多，且 MartLLM 无法看到卖家的成本或合同。卖家可能在其上游账号的日志中看到请求内容，该页也说明合作市场的检查不能证明回答由哪个模型生成。模型身份、计费及隐私行为未经独立验证。 |
 | Atlas Cloud | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交（提交者任职于 Atlas Cloud）；公开文档核对于 2026-11-30。其公开目录（`api.atlascloud.ai/api/v1/models`）列有带 `-ccmax`、`-aws`、`-z`、`-coding`、`-codex` 等后缀的 Claude 与 GPT 路由变体，已核对文档未作说明；使用前请先确认各自的上游。部分 Gemini 文本模型的标价最高比同一目录中显示的官网价低 70%，已核对文档未说明原因。模型身份、计费及隐私行为未经独立验证。 |
 | GEN202 | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其价格页显示 GPT 6 与 GPT 6.1 文本模型最高比官网价低 66.6%（约为官网价的 0.33 倍），已核对文档未说明原因。它面向俄罗斯用户推广西方模型提供方的访问，提供方条款及所在地区是否可用需买家自行核实。模型身份、计费及隐私行为未经独立验证。 |
+| Outer Labs | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其技术说明页列出对每个请求生效的请求改写（重复轮次合并、JSON 压缩、空白规整），文档同时声明所指定的模型即实际服务的模型、不做替换；请核查 `x-outerlabs-techniques` 响应头与模型身份。 |
 
 ## 📊 评测速递
 
