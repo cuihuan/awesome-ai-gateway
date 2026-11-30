@@ -240,7 +240,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（55 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（56 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -297,6 +297,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [BestLLM](https://bestllm.dev) — 托管 OpenAI 兼容网关，接入中国模型系列，文档介绍美国/欧盟路由策略、工作区消费控制及按 token 计费。提交时名为 Maridian Gateway，当前官网使用 BestLLM。**新且未经核实**（运营方提交）；区域策略执行、计费和模型保真度未经独立测试。（来源核对于 2026-11-02；[文档](https://bestllm.dev/)）。
 - [Code By AI](https://www.codebyai.net) — 面向 AI 编码工具的托管网关：一个 Key、一个预付余额调用 Claude、GPT/Codex、Gemini、Grok 与 DeepSeek 模型，按 token 计费、无订阅。文档列出 Anthropic Messages、OpenAI Responses、OpenAI Chat Completions 与 Gemini 端点（OpenAI 兼容 base `https://www.codebyai.net/api/agent/v1`），但每个端点只接受部分模型家族，例如 Anthropic 格式只服务 Claude。站点页脚署名 Fomalhaut Labs，站点称请求会转发至未具名的第三方模型供应商渠道。**新且未经核实**（运营方提交）；价格远低于官方标价（见观察名单），模型保真度与计费未经独立验证。（来源核对于 2026-11-30；[文档](https://www.codebyai.net/docs)）。
 - [TheRouter.ai](https://therouter.ai/) — 托管 OpenAI 兼容网关，文档说明了路由与回退能力，提供按量付费的模型定价和可选的自带密钥（BYOK）路由；运营主体为 Wrise, LLC（美国特拉华州）。**新且未经核实**（运营方提交）；模型保真度、计费及 BYOK 平台费用均未经独立测试。（来源核对于 2026-11-30；[文档](https://therouter.ai/docs/)）。
+- [cheapaimodel](https://cheapaimodel.ai) — 托管 OpenAI 兼容 API（`https://api.cheapaimodel.ai/v1`），提供 DeepSeek、GLM、Kimi 与 Grok 模型，从预付美元余额按 token 计费、无订阅；运营主体为新加坡 LINKOVA PTE. LTD.。**新且未经核实**（运营方提交）；其“Verified”模型徽标为运营方主张，Grok 4.7 的定价远低于运营方自述的官方标价（见观察名单），模型保真度和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://cheapaimodel.ai/docs)）。
 
 
 </details>
@@ -826,6 +827,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | TokenLab | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-02。模型身份、计费及隐私行为未经独立验证。 |
 | Code By AI | 成本优先 | ⚠️ 未核实——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。其[模型价格页](https://www.codebyai.net/docs/model-price)将 Claude Haiku 4.5 列为每百万 token $0.25 / $1.25，Anthropic 公布价为 $1 / $5；并按其自称的“目录基准价”把 Claude 定为 1/4、GPT 与 Gemini 定为 1/10。站点仅称请求转发至未具名的第三方模型供应商渠道，并以此解释低价，未列出任何上游供应商。其首页目前带有提示，称 Gemini 服务“可能因近期上游风控而不稳定”。其服务条款只给出一个 Gmail 邮箱作为联系方式，且未写明适用法域。模型身份属未决问题，用前先跑 canary。 |
 | TheRouter.ai | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其定价页将 Claude Sonnet 4.6 列为每百万 token $3.24 / $16.20，Anthropic 公布价为 $3 / $15；其 [BYOK 文档](https://therouter.ai/docs/guides/overview/auth/byok/)称 BYOK 流量可能收取从美元余额扣除的平台费，具体门槛由账户政策决定。模型身份、计费及隐私行为未经独立验证。 |
+| cheapaimodel | 成本优先 | ⚠️ 未核实——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。其 llms.txt 将 Grok 4.7 定价为约每百万 token $0.20 / $0.60，而其自述的 xAI 官方标价为 $2 / $6，未说明任何机制。提交者称响应中的 `model` 字段可能是上游名称而非所请求的 ID（例如 `grok-4.7-build`）；这是运营方自测的观察，未经我们复现。模型身份、计费及隐私行为未经独立验证。 |
 
 ## 📊 评测速递
 
