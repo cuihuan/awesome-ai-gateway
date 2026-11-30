@@ -2,7 +2,7 @@
 
 *Last updated 2026-07-07 · Part of [Awesome AI Gateway](../README.md). [⭐ Star it](https://github.com/cuihuan/awesome-ai-gateway).*
 
-> 📊 **Key numbers** · Self-hosting adds **$0** per-token markup — but the model still dominates the bill: a 100K-token report ranges **$0.03–$3.01** (a **~106×** spread, [computed](../BENCHMARKS.md#part-3--real-world-token-cost-computed), 2026-06). And star count ≠ safety — **LiteLLM** (<!--s:BerriAI/litellm-->⭐ 64.1k<!--/s-->) shipped 2026 CVEs, so weigh [patch discipline](../BENCHMARKS.md#part-4--gateway-scorecard-compliance--price--security--stability--observability), not just popularity. Self-hosting the gateway doesn't exempt you from provider outages: peer-reviewed measurements show the OpenAI/Anthropic APIs fail **~every 2 days** with ~1h median recovery ([ICPE 2025](https://arxiv.org/abs/2501.12469)) — cross-provider fallback in your gateway config is the fix.
+> 📊 **Key numbers** · Self-hosting adds **$0** per-token markup — but the model still dominates the bill: a 100K-token report ranges **$0.12–$3.01** (a **~25×** spread, [computed](../BENCHMARKS.md#part-3--real-world-token-cost-computed), 2026-11-30). And star count ≠ safety — **LiteLLM** (<!--s:BerriAI/litellm-->⭐ 64.1k<!--/s-->) shipped 2026 CVEs, so weigh [patch discipline](../BENCHMARKS.md#part-4--gateway-scorecard-compliance--price--security--stability--observability), not just popularity. Self-hosting the gateway doesn't exempt you from provider outages: peer-reviewed measurements show the OpenAI/Anthropic APIs fail **~every 2 days** with ~1h median recovery ([ICPE 2025](https://arxiv.org/abs/2501.12469)) — cross-provider fallback in your gateway config is the fix.
 
 If you want one OpenAI-compatible endpoint for every model — but on **your own infrastructure, with $0 markup** — you're choosing a self-hosted AI gateway. Here are the four that matter in 2026, and how to pick.
 
@@ -20,9 +20,9 @@ If you want one OpenAI-compatible endpoint for every model — but on **your own
 ## Pick by what you care about
 
 - **Broadest features, fastest to adopt → LiteLLM.** The default. Virtual keys, budgets, load balancing, guardrails, 100+ providers. Python, huge community. Downside: it's feature-heavy and its broad surface has been a security target (see below).
-- **Maximum throughput, minimal footprint → Bifrost.** Go, adaptive load balancing, cluster mode; the lowest independently measured overhead (0.62 ms added per request — its marketed ~11µs did not reproduce). Pick it when the gateway must not be your bottleneck.
-- **Guardrails and governance built in → Portkey Gateway (OSS).** TypeScript, MIT, 2.65 ms measured overhead (marketed "<1ms" did not reproduce), with a 50+ guardrail set, circuit breakers, fallbacks and MCP OAuth 2.1 free to self-hosters. Pick it when you want policy enforcement *in* the gateway, with a clean upgrade path to the managed cloud if you scale.
-- **Already run Kubernetes / need mature governance → Kong AI Gateway.** AI plugins (semantic caching, prompt guard, PII sanitization across 20+ categories) on a battle-tested gateway. One less new service if Kong is already in your stack. (Higress and Apache APISIX are strong alternatives here.)
+- **Maximum throughput, minimal footprint → Bifrost.** Go, weighted key load balancing and fallbacks (adaptive load balancing and clustering are Enterprise-only); the lowest independently measured overhead (0.62 ms added per request in 2026-07, 0.71 ms in 2026-10 — its marketed ~11µs did not reproduce). Pick it when the gateway must not be your bottleneck.
+- **Guardrails and governance built in → Portkey Gateway (OSS).** TypeScript, MIT, 2.65 ms measured overhead (marketed "<1ms" did not reproduce), with guardrail plugins and fallbacks free to self-hosters (circuit breaking and the MCP gateway are not in the OSS tree). The repo has been frozen since 2026-05-25, so weigh that before choosing it. Pick it when you want policy enforcement *in* the gateway, with a clean upgrade path to the managed cloud if you scale.
+- **Already run Kubernetes / need mature governance → Kong AI Gateway.** OSS AI plugins (ai-proxy, prompt guard, prompt decorator/template; semantic caching and PII sanitization are Enterprise-only) on a battle-tested gateway. One less new service if Kong is already in your stack. (Higress and Apache APISIX are strong alternatives here.)
 
 ## What about TensorZero?
 
@@ -32,15 +32,15 @@ You'll still see TensorZero (Rust; gateway + observability + evals in one binary
 
 Self-hosting means **you own the security**. Honest 2026 facts:
 
-- **LiteLLM** published **twelve advisories in 2026**, three critical — including a pre-auth SQLi (CVE-2026-42208) and an unauth RCE on CISA's exploited list (CVE-2026-42271) — **both patched in v1.83.7**, with 10 further advisories since — treat ≥1.84.0 as the floor. It's fine *if* you pin to current stable, restrict egress, and never expose the admin panel publicly.
-- **Bifrost**: one high SSRF advisory (CVE-2026-55245, fixed 1.5.16) — pin at or above it. **Portkey OSS**: one medium SSRF (fixed 1.14.0). Far thinner records than LiteLLM's, but absence of *found* CVEs is not proof of security — it can mean less scrutiny.
-- **Kong**: inherits Kong's mature, hardened auth/RBAC stack.
+- **LiteLLM** published **thirty advisories in 2026**, five critical — including a pre-auth SQLi (CVE-2026-42208) and an authenticated command-execution flaw on CISA's exploited list (CVE-2026-42271) — **both patched in v1.83.7**, with many further advisories since (four LiteLLM CVEs are now on the KEV list) — treat ≥1.111.0 as the floor. It's fine *if* you pin to current stable, restrict egress, and never expose the admin panel publicly.
+- **Bifrost**: three 2026 advisories, one critical (unauthenticated MCP stdio RCE, default management API has auth off) and two high, fixed in 2.1.0 and 1.5.16 — pin ≥2.1.0 and turn on management auth. **Portkey OSS**: an unpatched high SSRF (CVE-2026-110719, affects 1.14.0-1.15.2) on top of an older medium one. **Higress**: 10 advisories on 2026-11-06 (3 critical). **Envoy AI Gateway**: 23 advisories since September, fixed by 1.2.1. **APISIX**: 14 CVEs since October, run ≥3.20.0. Thinner than LiteLLM's, but the quiet projects are not clean.
+- **Kong**: inherits Kong's mature auth plugins (RBAC is Enterprise-only); one high SQLi in hybrid-mode clustering (CVE-2026-1907, needs a client certificate) was fixed in OSS 3.9.4, and the OSS line is 3.9.x patch-only.
 
 Full ★1–5 compliance/security/stability scores for 23 gateways: [gateway scorecard](../BENCHMARKS.md#part-4--gateway-scorecard-compliance--price--security--stability--observability).
 
 ## Don't forget the model cost
 
-The gateway is $0-markup; your bill is the **model**. Same 100K-token report: **$0.03 on DeepSeek vs $3.01 on GPT-5.5** (106×). A self-hosted gateway's biggest win is routing cheap-by-default and escalating only when needed — see the [computed cost tables](../BENCHMARKS.md).
+The gateway is $0-markup; your bill is the **model**. Same 100K-token report: **$0.12 on DeepSeek vs $3.01 on GPT-5.5** (25×). A self-hosted gateway's biggest win is routing cheap-by-default and escalating only when needed — see the [computed cost tables](../BENCHMARKS.md).
 
 ## Verdict
 

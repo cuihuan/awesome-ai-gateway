@@ -1,7 +1,7 @@
 {
   "_comment": "Data-retention / logging / ZDR posture per hosted gateway and first-party model cloud, from primary sources (official docs, privacy policies, DPAs). Answers 'who sees/logs/trains on my prompts through this gateway?'. Self-hosted gateways are omitted: you own the data plane, so retention is whatever you configure. 'not documented' = the official docs are silent, NOT 'no'. On every router, real exposure is set by the UPSTREAM you route to, not just the router's own policy — enable a ZDR-only / no-training-providers filter, don't just trust the router. Verify against live policy before an audit.",
-  "as_of": "2026-08-31",
-  "review_note": "本轮复核 2026-08-31(上一版 2026-07-29)。**这是部分复核,不是全量重验**:实际回查了 10/12 条记录,依据各条自带的 sources 重新取证。结果:0 条已更正、9 条经取证确认不变、2 条取证后仍无法判定。 **未复核(6 项)**:OpenAI (direct API)、Helicone (cloud)、OpenRouter、Portkey (cloud)、Requesty、Eden AI——这些条目的值仍是上一版的,下一轮优先补。",
+  "as_of": "2026-11-30",
+  "review_note": "Full re-review on 2026-11-30 (previous snapshot 2026-08-31, which was explicitly partial). All 12 rows were re-checked against current primary pages (policy, docs, terms, DPA), fetched on 2026-11-30, keeping the gateway's own retention separate from upstream retention. 11 rows changed: Cloudflare (ZDR mode reconciled, new log retention regime), Portkey (plan names, ZDR wording), Vercel (upstream ZDR no longer fails open), Requesty (logging is on by default, org-wide ZDR on written request, free-plan training carve-out), OpenRouter (Safety Retention tier, CSAM screening), Eden AI (retention detail), Martian (terms refreshed, retention wording), Azure OpenAI (Modified Abuse Monitoring ends for models released from 2026-11-01), AWS Bedrock (aws_review replaces provider_data_share), Google Vertex AI (Frontier Models regime), OpenAI (controls and retention wording). Helicone was confirmed unchanged. NOT re-verified: Portkey training policy (privacy-policy text not retrievable), Cloudflare per-model ZDR coverage and the current dashboard/API ZDR toggle (no longer described in docs), OpenAI litigation docket after October 2025 (CourtListener returned 403; the unverified statements were removed), Requesty ZDR enablement (Terms say written request, docs say self-serve toggle; Terms used). Cloudflare contradiction closed: a ZDR mode exists but only for Unified Billing traffic, and it does not govern gateway logging.",
   "legend": {
     "logs_bodies_by_default": "does it store prompt+completion bodies by default? yes | no | configurable | not documented",
     "zdr": "zero-data-retention / no-log mode: default | opt-in (self-serve) | approval-gated | none | not documented",
@@ -13,40 +13,48 @@
       "name": "Cloudflare AI Gateway",
       "type": "hosted",
       "logs_bodies_by_default": "yes",
-      "zdr": "opt-in (self-serve) — a formal ZDR mode now exists: dashboard Settings toggle, API `zdr:true`, or per-request `cf-aig-zdr` header. Two hard limits: it is scoped to Unified Billing traffic and covers OpenAI + Anthropic only; enabling it for an unsupported provider silently falls back to the standard non-ZDR path",
-      "trains_on_prompts": "no (now documented, company-wide Trust Hub rather than product docs): Cloudflare states it does not use customer content to train LLMs, and does not use Customer Content to train ML-based products \"without customer consent\" — note that qualifier, and that the same page reserves the right to train its WAF models on transiting data samples",
-      "retention": "storage-limit based (Free 100k logs/acct, Paid 10M/gateway), no time period",
-      "caveat": "Bodies persist by default — you must opt out (`cf-aig-collect-log-payload: false`); no documented ZDR guarantee or training statement.",
+      "zdr": "opt-in (self-serve), narrowly scoped: ZDR routes Unified Billing traffic (Cloudflare-managed credentials) through provider endpoints that do not retain prompts or responses. It does not apply to BYOK or other AI Gateway requests, and it does not control AI Gateway logging, which is a separate setting. Per-model support is flagged in the model catalog; a per-request `cf-aig-zdr` header is documented in the Cloudflare Agents AI SDK docs",
+      "trains_on_prompts": "no (company-wide Trust Hub Responsible AI page, not product docs): Cloudflare states it does not train LLMs and does not use Customer Content to train ML-based products \"without customer consent\". The same page says samples of data transiting its systems may train the ML models behind its WAF",
+      "retention": "depends on when the account created its first gateway. On or after 2026-09-24: logs go to Workers Logs (3d Workers Free / 7d Workers Paid, 7d maximum; the Workers Logs pricing table is replaced by Cloudflare Observability pricing from 2026-12-01). Before that date: Legacy Logs persist until you delete them, capped by storage (Free 100k logs per account, Paid 10M per gateway, 10 MB per log)",
+      "caveat": "Reconciled 2026-11-30: the earlier contradiction (zdr field says a mode exists, caveat says no documented guarantee) came from stale text. Current docs do describe a ZDR mode, but only for Unified Billing traffic, and they say it does not govern gateway logging. Logs, including prompt and response bodies, are on by default; opt out with `cf-aig-collect-log-payload: false` (bodies only) or `cf-aig-collect-log: false` (whole log). Unified Billing and x402 requests are always logged (metadata and billing detail, no bodies) even when logging is off. Since 2026-09-23 the Unified Billing page no longer lists supported providers (previously OpenAI and Anthropic only, with a silent fallback to the non-ZDR path) and no longer describes a dashboard toggle or the `zdr` API field. Their current availability and per-model coverage were NOT re-verified (the model catalog could not be read as text). Re-verified 2026-11-30 except those two items.",
       "sources": [
         "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+        "https://developers.cloudflare.com/ai-gateway/observability/logging/legacy-logs/",
         "https://developers.cloudflare.com/ai-gateway/reference/limits/",
-        "https://www.cloudflare.com/trust-hub/"
+        "https://developers.cloudflare.com/ai-gateway/features/unified-billing/",
+        "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+        "https://developers.cloudflare.com/agents/models/ai-sdk/",
+        "https://www.cloudflare.com/trust-hub/responsible-ai/"
       ]
     },
     {
       "name": "Portkey (cloud)",
       "type": "hosted",
       "logs_bodies_by_default": "yes",
-      "zdr": "opt-in (self-serve `x-portkey-debug:false`; full 'nothing stored' is sales-gated)",
-      "trains_on_prompts": "not documented",
-      "retention": "3d free / 30d Production / custom Enterprise",
-      "caveat": "Self-serve toggle suppresses log payloads; the strongest 'nothing stored' guarantee is enablement-on-request.",
+      "zdr": "opt-in (self-serve: per-request `x-portkey-debug: false` \"do not track\" records only tokens, cost and latency; Enterprise adds an org/workspace \"Metrics Only\" request-logging mode). Docs mention \"zero data retention options\" and custom retention only as Enterprise capabilities; no self-serve guarantee that nothing is stored",
+      "trains_on_prompts": "not documented (product docs searched: no training statement; the privacy policy page renders client-side and its text could not be retrieved on 2026-11-30, so this field is NOT re-verified against the policy)",
+      "retention": "3d Dev (free) / 30d Pro ($49/month) / custom Enterprise",
+      "caveat": "The self-serve header suppresses bodies for that request only. The org-wide Metrics Only mode is an Enterprise feature and is not retroactive: purging earlier logs needs a support ticket. The plan formerly labelled 'Production' is now 'Pro'. Portkey docs now carry a banner \"Portkey is now PRISMA AIRS AI Gateway\" and Enterprise sales links point to paloaltonetworks.com; the ownership change itself was not independently verified. Re-verified 2026-11-30 except the training field (privacy-policy text not retrievable).",
       "sources": [
-        "https://portkey.ai/docs/introduction/what-is-portkey",
-        "https://portkey.ai/pricing"
+        "https://docs.portkey.ai/docs/product/product-feature-comparison",
+        "https://docs.portkey.ai/docs/product/observability/logs",
+        "https://docs.portkey.ai/docs/product/administration/configuring-request-logging",
+        "https://docs.portkey.ai/docs/product/enterprise-offering/security-portkey",
+        "https://portkey.ai/privacy-policy"
       ]
     },
     {
       "name": "Vercel AI Gateway",
       "type": "hosted",
       "logs_bodies_by_default": "no",
-      "zdr": "split: Vercel's OWN layer is ZDR at no cost and needs no action; enforcing ZDR on the **upstream** is Pro/Enterprise-only, off by default, and metered ($0.10 / 1,000 requests team-wide)",
-      "trains_on_prompts": "no (own); upstream opt-in filter (`disallowPromptTraining:true`)",
-      "retention": "0d at the gateway layer; upstreams vary — 30d for the models carved out of ZDR entirely",
-      "caveat": "⚠️ Upstream ZDR **fails open**: Vercel's docs say models or features excluded from a provider's ZDR policy are not blocked — the request still runs. `anthropic/claude-fable-5` supports ZDR on no provider at all (Anthropic, Vertex or Bedrock); its prompts and completions are retained 30 days (not used to train Claude). BYOK requests are skipped by the ZDR filter unless individually marked ZDR-compliant. The separate no-training filter IS free and universal, but is also off by default.",
+      "zdr": "split: Vercel's OWN layer is ZDR with no action needed (prompts and responses are deleted after the request; metadata is kept). Enforcing ZDR on the **upstream** is opt-in: per-request `zeroDataRetention: true` is free, team-wide ZDR costs $0.10 / 1,000 billed requests. Both need a paid account (Pro/Enterprise, or purchased credits; free credits do not count)",
+      "trains_on_prompts": "no (own); upstream opt-in filter: `disallowPromptTraining: true` per request is free for all users, the team-wide toggle needs Pro/Enterprise or purchased credits, and the filter is not enforced for BYOK requests",
+      "retention": "0d for prompts and responses at the gateway layer (request metadata kept; routing-attempt details 30 days in Logs); upstreams vary, 30d for Claude Fable models, which retain data on every provider",
+      "caveat": "Changed since 2026-08-31: upstream ZDR no longer fails open for models that retain data everywhere. With ZDR on, a provider without ZDR for the requested model is skipped (`no_zdr_providers_available` if none remain) and a model that retains data on every provider (the Claude Fable models) fails the request. Gaps that remain: tools the provider runs (provider web search, grounding) do not block the request and a separate service may retain that data; a provider's short-lived prompt cache is not counted as retention; BYOK keys are skipped unless you mark them ZDR-compliant, after which your own provider agreement applies; provider ZDR status is self-reported to Vercel. Claude Fable models are not ZDR on any provider (Anthropic, Vertex, Bedrock): prompts and completions are retained 30 days and not used to train Claude. Re-verified 2026-11-30 (ZDR page last_updated 2026-09-22).",
       "sources": [
         "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr",
-        "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training"
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training",
+        "https://vercel.com/docs/ai-gateway/faq"
       ]
     },
     {
@@ -56,22 +64,27 @@
       "zdr": "none (branded); omit headers `Helicone-Omit-Request/Response:true`",
       "trains_on_prompts": "not documented",
       "retention": "7d Hobby (free) / 1mo Pro / 3mo Team / **Forever** on Enterprise (configurable retention is sold as an Enterprise add-on)",
-      "caveat": "It's a logging proxy — stores bodies by default. Retention numbers live only on the pricing page; binding legal docs are 2023-24 vintage and silent on LLM data/training.",
+      "caveat": "It's a logging proxy and stores bodies by default. Per Helicone's docs the omit headers stop request/response content from being stored, but the content is still sent to Helicone's backend. Retention tiers live only on the pricing page (unchanged on 2026-11-30). The Terms of Service (last updated 2024-09-17) and the privacy policy (last updated 2023-02-28) carry no statement on LLM data or training, so training stays 'not documented'. Every page of helicone.ai now shows the banner \"Helicone is now part of Experiential Labs. Details to come soon.\"; policy changes may follow. Re-verified 2026-11-30, no value changed.",
       "sources": [
         "https://docs.helicone.ai/features/advanced-usage/omit-logs",
-        "https://www.helicone.ai/pricing"
+        "https://www.helicone.ai/pricing",
+        "https://www.helicone.ai/terms",
+        "https://www.helicone.ai/privacy"
       ]
     },
     {
       "name": "Requesty",
       "type": "hosted",
-      "logs_bodies_by_default": "no",
-      "zdr": "default (self-serve)",
-      "trains_on_prompts": "no (own); upstream opt-in per project",
-      "retention": "0d default; 30d encrypted (EU) if logging enabled; upstreams vary",
-      "caveat": "Router defaults to no body storage, but enabling logging or routing to a retaining upstream means prompts persist downstream.",
+      "logs_bodies_by_default": "yes (default on self-serve plans; per-API-key switch; organization default configurable on Enterprise)",
+      "zdr": "approval-gated for the organization-wide mode (Terms 6.3: enabled on written request on any paid plan, standard on Enterprise). Self-serve alternative: turn logging off per API key, which leaves metadata only. ZDR and the EU endpoint govern only Requesty's own processing, not the upstream provider",
+      "trains_on_prompts": "no on paid plans (Terms 6.2: Requesty does not train on Customer Data); free-plan exception: requests to 'Training Permitted Models' (free models whose provider trains) are licensed to Requesty under Terms 6.2(a) and 5.9, effective 2026-09-15 for existing customers; upstream per model, see the subprocessors list and API model metadata",
+      "retention": "logging on: up to 30d, encrypted, stored in Frankfurt, then deleted, backups up to 35 more days; logging off: prompts and outputs not persisted; org-wide ZDR: nothing persisted and Requesty-side caching disabled; content-free billing telemetry kept 6 years; upstreams vary (e.g. OpenAI and Anthropic 30 days per the subprocessors list)",
+      "caveat": "Changed since 2026-08-31: the previous row said bodies are off by default and ZDR is the default. The vendor's current Terms (last updated 2026-08-14, section 6.3) and security page say prompt and output logging is ON by default on self-serve plans, retained up to 30 days. Vendor texts conflict: the docs say content is 'never stored unless you explicitly enable logging' yet show a default configuration with default_logging=true, and describe a self-serve one-way ZDR toggle in the Admin Panel while the Terms say written request. The Terms are used here as the binding source. Re-verified 2026-11-30.",
       "sources": [
         "https://www.requesty.ai/security",
+        "https://www.requesty.ai/terms",
+        "https://www.requesty.ai/privacy",
+        "https://docs.requesty.ai/features/data-privacy",
         "https://www.requesty.ai/privacy/subprocessors"
       ]
     },
@@ -79,26 +92,29 @@
       "name": "OpenRouter",
       "type": "hosted",
       "logs_bodies_by_default": "no",
-      "zdr": "opt-in (self-serve: global / per-model-group / per-request `zdr:true`)",
-      "trains_on_prompts": "no (own policy); upstream-depends — OpenRouter documents separate privacy settings for free vs paid models, which is why free routes need checking; it does not itself state that free routes train, so treat that as inference, not vendor text",
-      "retention": "0d unless prompt-logging opted in; upstream shown per-endpoint",
-      "caveat": "Opt-outs govern WHICH upstreams get data, not what they do — verify the specific endpoint; free-tier routes can still train. Policy actively maintained (updated 2026-07-06).",
+      "zdr": "opt-in (self-serve: account-level, per model group (5 scopes), per guardrail, or per request `zdr:true`). Endpoints fall into three tiers: ZDR, Safety Retention (retained only to detect and prevent abuse, not trained on) and Retention and Training. Self-serve accounts allow Safety Retention endpoints unless 'ZDR only' is chosen; enterprise accounts default to ZDR only. ZDR does not cover plugins or tools such as web search",
+      "trains_on_prompts": "no (own): the privacy policy (last updated 2026-08-31) states \"OpenRouter does not use your Inputs or Outputs for model training\"; upstream-depends: endpoints in the Retention and Training tier may train under the provider's policy, and paid and free models have separate settings (guardrail field `enable_free_model_training`, default true)",
+      "retention": "0d unless prompt logging is opted in; upstream shown per endpoint; content flagged by CSAM screening may be retained for human review and legal reporting",
+      "caveat": "Opt-outs govern WHICH upstreams get data, not what they do; free-tier endpoints can train. Changed since 2026-08-31: the Safety Retention tier is documented, and OpenRouter announced on 2026-10-27 that it screens all inference requests, including ZDR traffic, for CSAM in flight, retaining flagged content for human review and reporting where the law requires. The ZDR docs still label this a 'planned update', so its effective date is not confirmed. Re-verified 2026-11-30.",
       "sources": [
         "https://openrouter.ai/privacy",
-        "https://openrouter.ai/docs/guides/features/zdr"
+        "https://openrouter.ai/docs/guides/features/zdr",
+        "https://openrouter.ai/docs/guides/privacy/logging",
+        "https://openrouter.ai/blog/announcements/csam-screening"
       ]
     },
     {
       "name": "Eden AI",
       "type": "hosted",
       "logs_bodies_by_default": "no",
-      "zdr": "default",
-      "trains_on_prompts": "no (own); upstream = customer's responsibility",
-      "retention": "not retained after processing (only billing/security metadata)",
-      "caveat": "ZDR covers Eden AI's own layer only; the chosen upstream's practices are separate and explicitly excluded from Eden AI's responsibility.",
+      "zdr": "default for Eden AI's own layer (synchronous calls). Provider-level ZDR is a per-request `routing.zero_data_retention: true` or an admin rule; Eden AI fails the request when no eligible provider remains",
+      "trains_on_prompts": "no (own: DPA v3.2 section 6.5, Eden AI does not use Customer Data to train AI models); upstream per provider, see the data-governance page 'Trains?' column",
+      "retention": "synchronous request and response content is not persisted by default; supported asynchronous results up to 7 days; optional customer-selected log-content retention (off unless chosen); content-free operational metadata kept; backups up to 90 days",
+      "caveat": "ZDR covers Eden AI's own layer only; upstream practices vary and are published per provider (data-governance page updated 2026-11-10): for example Anthropic and Cohere retain 30 days, several providers are marked 'Not verified' and so do not count as ZDR, Claude Fable models retain 30 days on every provider, and Mistral preview models may train even with ZDR on. Privacy policy last updated 2026-10-22, DPA v3.2 issued 2026-10-09. Re-verified 2026-11-30.",
       "sources": [
         "https://www.edenai.co/privacy",
-        "https://www.edenai.co/dpa"
+        "https://www.edenai.co/dpa",
+        "https://www.edenai.co/docs/v3/data-governance"
       ]
     },
     {
@@ -107,8 +123,8 @@
       "logs_bodies_by_default": "not documented",
       "zdr": "not documented",
       "trains_on_prompts": "yes-by-tos",
-      "retention": "not documented ('as long as you use our Services')",
-      "caveat": "⚠️ Public ToS defines 'Customer Materials' to include your Input Data and grants Martian a license to use it 'to train and improve Martian's models' — no documented opt-out or ZDR toggle; only relief is a negotiated DPA. Do not send sensitive prompts without one.",
+      "retention": "not documented as a period: ToS 8(e) says Martian may retain and delete Customer Materials and Output Data under its standard data retention practices; the privacy policy keeps personal information 'for as long as you use our Services'",
+      "caveat": "⚠️ ToS (last updated 2026-11-17) defines 'Customer Materials' to include your Input Data and grants Martian a license to use it, including \"to train and improve Martian's artificial intelligence and machine learning models (to the extent permitted by the applicable Third-Party Terms)\". No opt-out or ZDR toggle is documented, and the ToS does not mention a DPA; any different terms would need a negotiated written agreement (unverified). Do not send sensitive prompts without one. Re-verified 2026-11-30; privacy policy last updated 2026-01-15.",
       "sources": [
         "https://www.withmartian.com/terms-of-service",
         "https://withmartian.com/privacy-policy"
@@ -118,37 +134,39 @@
       "name": "Azure OpenAI",
       "type": "first-party",
       "logs_bodies_by_default": "configurable (only human-review-flagged content stored)",
-      "zdr": "approval-gated (Modified Abuse Monitoring; Limited Access form)",
-      "trains_on_prompts": "no (not used to train foundation models; not shared with OpenAI)",
-      "retention": "no fixed day-count on current pages (the previously-documented 30-day figure is gone)",
-      "caveat": "⚠️ CHANGED 2025-26: rebranded 'Foundry Models sold by Azure' (Oct 2025); the '30 days' figure is no longer stated — storage now conditional on abuse-flagging, ZDR via approval only.",
+      "zdr": "approval-gated (Modified Abuse Monitoring; Limited Access form, available only to customers managed by a Microsoft account team or an eligible program). ⚠️ For models made available on or after 2026-11-01, Modified Abuse Monitoring will stop being available from a future date to be announced (at least 30 days' notice), including for customers with an existing approval",
+      "trains_on_prompts": "no (not used to train generative AI foundation models without your permission; not available to OpenAI or other model providers)",
+      "retention": "no fixed day-count on current pages (the previously-documented 30-day figure is gone); content flagged for human review sits in a per-geography abuse-monitoring data store, automated review does not store it",
+      "caveat": "⚠️ CHANGED 2025-26: rebranded 'Foundry Models sold by Azure' (Oct 2025); the '30 days' figure is no longer stated; storage is conditional on abuse flagging, and opting out of it is via approval only. New since 2026-08-31: Microsoft says approved Modified Abuse Monitoring continues for models available before 2026-11-01, while later models will fall under Microsoft's 'updated approach to data retention, access, and safety monitoring' once it is switched off for them. Re-verified 2026-11-30 (Microsoft Learn pages dated 2026-05 and 2026-06).",
       "sources": [
         "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring",
         "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/limited-access",
-        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy"
+        "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
       ]
     },
     {
       "name": "AWS Bedrock",
       "type": "first-party",
-      "logs_bodies_by_default": "depends on the model — ⚠️ the account/project default is `inherit`, NOT zero retention: the effective mode is the first non-inherit value up the project → account → model-default chain, and under `default` AWS may retain data for abuse prevention",
-      "zdr": "config via API (`data_retention_mode: none`) for most models, but **approval-gated** for models that require retention — AWS evaluates ZDR access per account and per model via your account manager",
-      "trains_on_prompts": "no (providers can't access prompts/completions); except opt-in `provider_data_share` models",
-      "retention": "0d only where you set (and are permitted) retention mode `none`; otherwise model-dependent under `inherit`/`default`; your own invocation logs persist until you delete them",
-      "caveat": "New 2025-26 retention-mode system; some newer models REQUIRE `provider_data_share` and are blocked under `none` — ZDR and model access can conflict per-model.",
+      "logs_bodies_by_default": "depends on the model: ⚠️ the account/project default is `inherit`, NOT zero retention. The effective mode is the first non-inherit value of project, then account (per Region), then the model default, and under `default` AWS may retain data for abuse prevention. Model invocation logging to your own S3/CloudWatch is off by default",
+      "zdr": "config via API (`data_retention_mode: none`, per Region at account or project level), but **approval-gated** for models that require retention: AWS evaluates ZDR access per account and per model through your account manager (Anthropic EFS/EDC programs cover certain Claude models)",
+      "trains_on_prompts": "no (AWS FAQ: neither AWS nor model providers use Bedrock inputs or outputs to train models; Bedrock states it shares content with model providers in no current mode)",
+      "retention": "0d only where you set (and are permitted) retention mode `none`. Models that require `aws_review` (currently Claude Fable 5, 5.1, 5.2): all traffic retained inside the AWS boundary up to 30 days and reviewable by AWS. OpenAI models other than gpt-oss: classifier-flagged traffic up to 30 days (full ZDR on request via the account team). Other models: model-dependent under `inherit`/`default`. Your own invocation logs persist until you delete them",
+      "caveat": "Changed since 2026-08-31: `provider_data_share` is now legacy and shares nothing with providers; the current mode for human-review models is `aws_review` (AWS reviews, content stays in AWS). Models that require `aws_review` are unavailable under `none` or `default` unless the account is approved for ZDR on that model, so ZDR and model access can still conflict per model. There is no console UI for retention settings; use the API or SDK. Re-verified 2026-11-30.",
       "sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+        "https://aws.amazon.com/bedrock/faqs/"
       ]
     },
     {
       "name": "Google Vertex AI",
       "type": "first-party",
-      "logs_bodies_by_default": "configurable — ⚠️ the axis is the CONTRACT, not invoiced billing: only customers governed by the Google Cloud Platform Terms of Service are in scope for prompt logging, and customers with a Google Cloud Master Agreement are exempt by default",
-      "zdr": "opt-in / enterprise-gated (disable caching + the DPA path) — ⚠️ overridden for models designated \"Advanced AI\": under the Advanced AI Safety Addendum all prompts and responses are logged and stored up to 30 days for abuse monitoring, and Google states ZDR \"may not be possible\" for some of those features",
-      "trains_on_prompts": "no (not used to train foundation models without permission)",
-      "retention": "abuse logs up to 90d; in-memory caching 24h TTL (on by default, disableable); up to 30d under the Advanced AI Safety Addendum regardless of ZDR; 0d only under a full ZDR config on non-Advanced-AI models",
-      "caveat": "The permissive default follows the contract you signed (Master Agreement customers are exempt; GCP-ToS customers are in scope), logging is conditional on safety classifiers firing rather than blanket, caching must be disabled separately, and the Advanced AI Safety Addendum can override ZDR entirely for designated models. Docs moved to docs.cloud.google.com under the \"Gemini Enterprise Agent Platform\" branding.",
+      "logs_bodies_by_default": "configurable: ⚠️ the axis is the CONTRACT, not invoiced billing. Only customers governed by the Google Cloud Platform Terms of Service are in scope for abuse-monitoring prompt logging; customers with a Google Cloud Master Agreement are exempt by default. Request-response logging to BigQuery is off by default",
+      "zdr": "opt-in / enterprise-gated (disable caching, avoid features that store data, plus the DPA path). ⚠️ Overridden for designated models: Google Frontier Models (Service Specific Terms section 34; the page lists the Gemini 4 Neon and Carbon families) are logged up to 30 days inside the customer's environment, ZDR-aligned only for Master Agreement customers; non-Google 'Advanced AI' models (Claude Mythos and Fable, GPT Astra/Sol/Terra/Luna, and Claude Opus 4.7+/Sonnet 5+ when `advanced_ai_enabled` is set for the Cyber Verification Program) have all prompts and responses logged up to 30 days under the Advanced AI Safety Addendum. A provider-approved ZDR exempts a project from that addendum, but access is not guaranteed",
+      "trains_on_prompts": "no (Google won't use your data to train or fine-tune any AI/ML models without your prior permission or instruction)",
+      "retention": "abuse logs up to 90d (flagged prompts, GCP-ToS customers); implicit caching up to 24h (in-memory and durable, on by default, disableable); up to 30d for Google Frontier Models and Advanced AI models regardless of ZDR; Grounding with Google Search 3d and Grounding with Google Maps 30d (cannot be disabled); Interactions API `store` defaults to true; 0d only under a full ZDR configuration on non-designated models",
+      "caveat": "The permissive default follows the contract you signed, logging is conditional on safety classifiers firing rather than blanket, caching must be disabled separately, and the Frontier and Advanced AI regimes can override ZDR for designated models. New since 2026-08-31: the abuse-monitoring page now separates Google Frontier Models (30 days, kept in the customer's environment, no human review for Master Agreement customers) from non-Google Advanced AI models. Docs live at docs.cloud.google.com under the 'Gemini Enterprise Agent Platform' branding. Re-verified 2026-11-30 (pages last updated 2026-11-24 and 2026-11-20).",
       "sources": [
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention",
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring"
@@ -157,15 +175,15 @@
     {
       "name": "OpenAI (direct API)",
       "type": "first-party",
-      "logs_bodies_by_default": "yes (30-day abuse monitoring)",
-      "zdr": "approval-gated (via sales; then `store` is always false)",
-      "trains_on_prompts": "no (API data not used to train, since 2023-03-01, unless you opt in — differs from ChatGPT consumer)",
-      "retention": "30d default (standard path restored after the going-forward hold ended 2025-09-26); 0d with approved ZDR; longer under Safety Retention or the residual holds above",
-      "caveat": "⚠️ CORRECTED 2026-07-29: the going-forward NYT preservation order is **no longer in force**. Per the Stipulation and Order in 1:23-cv-11195-SHS-OTW / 25-md-03143 (Doc 922, filed 2025-10-09), OpenAI's obligation to preserve output-log data that would otherwise be deleted was terminated as of 2025-09-26 — so ordinary API traffic sent today follows the standard 30-day path. Residual holds remain: data already preserved before 2025-09-26 is still retained (except EEA/Switzerland/UK-origin output logs), and going-forward preservation continues for accounts on the order's Appendix A domains. Historical exposure is live (a Jan-2026 order compelling production of the 20M-log sample was affirmed; a July-2026 sanctions motion alleging deletion is pending). Separately, the data page documents a \"Safety Retention\" path under which flagged content can be kept beyond 30 days.",
+      "logs_bodies_by_default": "yes (abuse-monitoring logs, up to 30 days)",
+      "zdr": "approval-gated (via sales). Options: Zero Data Retention (excludes content from abuse logs; `store` is always treated as false), Modified Abuse Monitoring (same exclusion, `store` unchanged), and ZDR with Private Safety Processing. OpenAI may make specific models ineligible for a customer with written notice (Safety Retention, or Private Retention with Private Safety Processing)",
+      "trains_on_prompts": "no (API data not used to train since 2023-03-01, unless you explicitly opt in to share data; differs from ChatGPT consumer)",
+      "retention": "abuse-monitoring logs up to 30d unless longer retention is required by law or reasonably necessary to protect services; application state varies by endpoint (Responses API 30d by default, Conversations until deleted); 0d of content in abuse logs with approved ZDR or Modified Abuse Monitoring; the standard path was restored after the going-forward hold ended 2025-09-26, while data preserved before that date is still held",
+      "caveat": "Image and file inputs flagged as potential CSAM are retained for manual review even under ZDR. NYT preservation order, re-verified 2026-11-30: OpenAI's post (updated 2025-10-22) and the Stipulation and Order (Doc 922, filed 2025-10-09, paragraphs 1-3) end the going-forward obligation as of 2025-09-26, keep output-log data already preserved (except EEA, Switzerland and UK-origin requests) and keep going-forward preservation for accounts on the Appendix A domains. The earlier statements about a January 2026 production order and a July 2026 sanctions motion are NOT re-verified (the CourtListener docket returned HTTP 403 to automated fetches), so they are dropped instead of carried forward. Re-verified 2026-11-30.",
       "sources": [
         "https://developers.openai.com/api/docs/guides/your-data",
         "https://openai.com/index/response-to-nyt-data-demands/",
-        "https://www.courtlistener.com/docket/68117049/in-re-openai-inc-copyright-infringement-litigation/"
+        "https://storage.courtlistener.com/recap/gov.uscourts.nysd.612697/gov.uscourts.nysd.612697.922.0.pdf"
       ]
     }
   ]

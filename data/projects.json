@@ -19,7 +19,7 @@
     "looplj/axonhub",
     "Helicone/helicone",
     "Helicone/ai-gateway",
-    "envoyproxy/ai-gateway",
+    "theagentrouter/agent-router",
     "kgateway-dev/kgateway",
     "agentgateway/agentgateway",
     "tbphp/gpt-load",

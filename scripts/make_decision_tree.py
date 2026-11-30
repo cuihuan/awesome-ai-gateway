@@ -38,7 +38,7 @@ SELF_HOSTED_REPO = {
     "Kong": "Kong/kong",
     "Higress": "higress-group/higress",
     "APISIX": "apache/apisix",
-    "Envoy AI Gateway": "envoyproxy/ai-gateway",
+    "Envoy AI Gateway": "theagentrouter/agent-router",
     "agentgateway": "agentgateway/agentgateway",
 }
 

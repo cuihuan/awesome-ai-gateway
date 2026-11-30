@@ -4,7 +4,7 @@
 Four frames, GitHub-dark palette, ~2.4s each: (1) the problem — pick by
 requirement, not vendor; (2) the method — match trust tier to data
 sensitivity; (3) the evidence — the five-axis scorecard; (4) the payoff —
-the 106x cost spread. Every number/star shown is real and lives elsewhere
+the 25x cost spread. Every number/star shown is real and lives elsewhere
 in the repo (README tiers, BENCHMARKS Part 4, cost_calc output) — the GIF
 may never advertise anything the list doesn't carry.
 
@@ -56,7 +56,7 @@ SCORE_ROWS = [
 ]
 
 # Cost payoff — computed numbers from cost_calc (README/BENCHMARKS carry them).
-COST = ("$0.03", "$3.01", "the same 100K-token report", "106×")
+COST = ("$0.12", "$3.01", "the same 100K-token report", "25×")
 
 FRAMES = [
     {"kicker": "100+ GATEWAYS · 9 CATEGORIES",

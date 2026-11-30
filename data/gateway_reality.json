@@ -54,8 +54,8 @@
       "gateway": "Helicone",
       "praised": "~2-minute onboarding; fast cost/usage and token-limit debugging",
       "gripe": "As a proxy it sits in the request path (a SPOF unless you use async logging)",
-      "event": "<strong>Acquired by Mintlify (Mar 2026), now maintenance mode</strong> — security fixes, bug fixes and new models keep shipping; Mintlify supports migration. <a href=\"https://www.mintlify.com/blog/mintlify-acquires-helicone\">Mintlify</a> · <a href=\"https://www.helicone.ai/blog/joining-mintlify\">Helicone</a>",
-      "search": "Helicone ~2-minute onboarding; fast cost/usage and token-limit debugging As a proxy it sits in the request path (a SPOF unless you use async logging) Acquired by Mintlify (Mar 2026), now maintenance mode — security fixes, bug fixes and new models keep shipping; Mintlify supports migration. Mintlify · Helicone"
+      "event": "<strong>Acquired by Mintlify (Mar 2026), now maintenance mode</strong> — security fixes keep shipping (repo commits to 2026-11-17); as of 2026-11-30 the site banner says &quot;Helicone is now part of Experiential Labs. Details to come soon&quot; and the newest changelog entry is 2025-11-26. <a href=\"https://www.mintlify.com/blog/mintlify-acquires-helicone\">Mintlify</a> · <a href=\"https://www.helicone.ai/blog/joining-mintlify\">Helicone</a>",
+      "search": "Helicone ~2-minute onboarding; fast cost/usage and token-limit debugging As a proxy it sits in the request path (a SPOF unless you use async logging) Acquired by Mintlify (Mar 2026), now maintenance mode — security fixes keep shipping (repo commits to 2026-11-17); as of 2026-11-30 the site banner says \"Helicone is now part of Experiential Labs. Details to come soon\" and the newest changelog entry is 2025-11-26. Mintlify · Helicone"
     },
     {
       "gateway": "Bifrost",

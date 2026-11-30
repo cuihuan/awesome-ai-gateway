@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Best AI / LLM Gateways 2026 — 280+ Compared, Benchmarked &amp; Scored</title>
-<meta name="description" content="Which AI / LLM gateway is best in 2026? 280+ compared with a reproducible token-cost benchmark (106x spread) and a 5-axis compliance/security/stability/observability scorecard. Bilingual; stars and releases refreshed daily." />
+<meta name="description" content="Which AI / LLM gateway is best in 2026? 280+ compared with a reproducible token-cost benchmark (42x spread) and a 5-axis compliance/security/stability/observability scorecard. Bilingual; stars and releases refreshed daily." />
 <link rel="canonical" href="https://cuihuan.github.io/awesome-ai-gateway/" />
 <!-- Honest freshness signal: this date is the file's last git commit date.
      Update it whenever this page is edited — never backdate or future-date. -->
@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://cuihuan.github.io/awesome-ai-gateway/assets/cost-spread.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="675" />
-<meta property="og:image:alt" content="AI gateway cost spread — up to 106x between the cheapest and priciest model for the same task." />
+<meta property="og:image:alt" content="AI gateway cost spread — up to 42x between the cheapest and priciest model for the same task." />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Best AI / LLM Gateways 2026 — 280+ Compared, Benchmarked &amp; Scored" />
@@ -67,9 +67,9 @@
     {"@type":"Question","name":"AI gateway vs LLM router — what is the difference?","acceptedAnswer":{"@type":"Answer","text":"A router decides which model gets each request (cheap vs flagship); a gateway is the full proxy layer (auth, caching, observability, guardrails) that usually includes routing."}},
     {"@type":"Question","name":"What is the best open-source AI gateway?","acceptedAnswer":{"@type":"Answer","text":"LiteLLM is the default for breadth (Python, 100+ providers). For raw performance pick Bifrost (Go); for enterprise Kubernetes pick Kong or Higress."}},
     {"@type":"Question","name":"LiteLLM vs OpenRouter — which should I use?","acceptedAnswer":{"@type":"Answer","text":"OpenRouter is hosted (zero ops, about 5.5% fee, ~340 models); LiteLLM is self-hosted (your keys, your infra, 0% markup). Start hosted, self-host when volume justifies it."}},
-    {"@type":"Question","name":"What is the cheapest way to call many LLMs?","acceptedAnswer":{"@type":"Answer","text":"For zero ops, use Vercel AI Gateway or Cloudflare AI Gateway (0% markup). For lowest token cost, route bulk work to cheap models — a 100K-token report runs about $0.03 on DeepSeek vs $3.01 on GPT-5.5, a 106x spread."}},
+    {"@type":"Question","name":"What is the cheapest way to call many LLMs?","acceptedAnswer":{"@type":"Answer","text":"For zero ops, use Vercel AI Gateway or Cloudflare AI Gateway (0% markup). For lowest token cost, route bulk work to cheap models — a 100K-token report runs about $0.12 on DeepSeek vs $3.01 on GPT-5.5, a 25x spread."}},
     {"@type":"Question","name":"Are AI gateways safe? Who sees my prompts?","acceptedAnswer":{"@type":"Answer","text":"Every gateway sees your prompts, but retention varies enormously: some routers are zero-data-retention by default, while others (e.g. Martian) license your prompts to train their own models by ToS, and OpenAI is currently preserving API logs under a court order. See the primary-source data-retention matrix in the list; for sensitive data get ZDR in the contract and check the specific upstream, not just the router."}},
-    {"@type":"Question","name":"Which LLM API free tiers still work, and what are the real rate limits?","acceptedAnswer":{"@type":"Answer","text":"As of July 2026, verified against each provider's own docs: OpenRouter :free models give 50 requests/day (1,000/day after a one-time $10 top-up); Groq allows e.g. Llama-3.3-70B at 30 req/min and 100K tokens/day; GitHub Models is free with any GitHub account (10-15 req/min, experimentation only); Cerebras gives 1M tokens/day at 5 req/min; SambaNova 20 req/day. Google no longer publishes Gemini free-tier numbers, and Mistral's free mode trains on your data by default. Together AI discontinued its free models. Full verified table with sources in the list's free-tier section."}}
+    {"@type":"Question","name":"Which LLM API free tiers still work, and what are the real rate limits?","acceptedAnswer":{"@type":"Answer","text":"As of November 2026, verified against each provider's own docs: OpenRouter :free models give 50 requests/day (1,000/day after a one-time $10 top-up); Groq's free plan allows GPT-OSS-120B at 30 req/min and 200K tokens/day; GitHub Models was retired on 2026-07-30; Cerebras gives a one-time $5 credit that expires after 30 days (gpt-oss-120b at 5 req/min, 1M tokens/day); SambaNova 20 req/day. Google publishes Gemini free-tier numbers for only a few models, Mistral's free mode no longer includes API access, and Hugging Face free accounts no longer get monthly credits. Together AI requires a $15 first purchase. Full verified table with sources in the list's free-tier section."}}
   ]
 }
 </script>
@@ -135,11 +135,11 @@
 <div class="wrap">
   <header>
     <h1>⚡ Awesome AI Gateway</h1>
-    <p class="sub"><b>Evidence snapshots need review.</b> Pricing, policy and scorecard datasets still carry historical review dates. Daily star/release updates do not re-verify them. See <a href="https://github.com/cuihuan/awesome-ai-gateway/issues/146">the evidence review backlog</a>; the <a href="https://github.com/cuihuan/awesome-ai-gateway">full bilingual directory</a> includes the latest community additions.</p>
+    <p class="sub"><b>Evidence snapshots re-reviewed 2026-11-30.</b> Pricing, scorecard, free-tier, retention, identity, supply-chain, MCP and top-up datasets were re-checked against primary sources; each file records what was and was not re-verified. The <a href="https://github.com/cuihuan/awesome-ai-gateway">full bilingual directory</a> includes the latest community additions.</p>
     <p class="sub">Find the best AI / LLM gateway for 2026 — the only list with a <b>reproducible cost benchmark</b>, a <b>5-axis scorecard</b>, and <b>independently-measured proxy overhead</b>, not just links.</p>
     <div class="bar">
       <span class="pill">280+ gateways · 9 categories</span>
-      <span class="pill">106× cost spread</span>
+      <span class="pill">42× cost spread</span>
       <span class="pill">compliance · price · security · stability · observability</span>
       <span class="pill">EN · 中文</span>
       <span class="pill">stars &amp; releases refreshed daily</span>
@@ -194,7 +194,7 @@
       <li><a href="compare/cloudflare-vs-vercel-ai-gateway-2026.html">Cloudflare vs Vercel AI Gateway (2026)</a> — which 0%-markup hosted gateway?</li>
       <li><a href="compare/best-self-hosted-ai-gateway-2026.html">Best self-hosted AI gateway (2026)</a> — LiteLLM vs Bifrost vs Portkey vs Kong</li>
       <li><a href="compare/one-api-vs-new-api-vs-litellm.zh-CN.html">one-api vs new-api vs LiteLLM</a> — Choosing a China-market LLM API gateway (Chinese)</li>
-      <li><a href="reduce-llm-api-costs.html">How to reduce LLM API costs</a> — the ranked levers: model choice (up to ~106×), caching, routing, 0%-markup gateways</li>
+      <li><a href="reduce-llm-api-costs.html">How to reduce LLM API costs</a> — the ranked levers: model choice (up to ~42×), caching, routing, 0%-markup gateways</li>
     </ul>
     <p class="sub" style="margin-top:10px"><a href="compare/">Browse all comparisons →</a> · <a href="gateway-picker.html">🧭 Gateway picker</a> · <a href="cost-calculator.html">💰 Cost calculator</a></p>
   </section>
@@ -204,10 +204,10 @@
     <details><summary><b>What is an AI gateway (LLM gateway)?</b></summary><p class="sub">A proxy between your code and LLM providers: one OpenAI-compatible endpoint and key for many models, adding routing, failover, caching, rate limits, cost tracking and guardrails.</p></details>
     <details><summary><b>AI gateway vs LLM router — what's the difference?</b></summary><p class="sub">A router decides <i>which model</i> gets each request (cheap vs flagship); a gateway is the full proxy layer (auth, caching, observability, guardrails) that usually <i>includes</i> routing.</p></details>
     <details><summary><b>What's the best open-source AI gateway?</b></summary><p class="sub">LiteLLM is the default for breadth (Python, 100+ providers). For raw performance pick Bifrost (Go); for enterprise Kubernetes pick Kong or Higress.</p></details>
-    <details><summary><b>LiteLLM vs OpenRouter — which should I use?</b></summary><p class="sub">OpenRouter is hosted (zero ops, ~5.5% fee, <!--omc-->~340<!--/omc--> models); LiteLLM is self-hosted (your keys, your infra, 0% markup). Start hosted, self-host when volume justifies it.</p></details>
-    <details><summary><b>What's the cheapest way to call many LLMs?</b></summary><p class="sub">For zero ops, use Vercel AI Gateway or Cloudflare AI Gateway (0% markup). For lowest token cost, route bulk work to cheap models — a 100K-token report runs ~$0.03 on DeepSeek vs $3.01 on GPT-5.5, a 106× spread.</p></details>
+    <details><summary><b>LiteLLM vs OpenRouter — which should I use?</b></summary><p class="sub">OpenRouter is hosted (zero ops, ~5.5% fee, <!--omc-->~480<!--/omc--> models); LiteLLM is self-hosted (your keys, your infra, 0% markup). Start hosted, self-host when volume justifies it.</p></details>
+    <details><summary><b>What's the cheapest way to call many LLMs?</b></summary><p class="sub">For zero ops, use Vercel AI Gateway or Cloudflare AI Gateway (0% markup). For lowest token cost, route bulk work to cheap models — a 100K-token report runs ~$0.12 on DeepSeek vs $3.01 on GPT-5.5, a 25× spread.</p></details>
     <details><summary><b>Are AI gateways safe? Who sees my prompts?</b></summary><p class="sub">Every gateway sees your prompts, but retention varies enormously — some routers are zero-data-retention by default, others (e.g. Martian) license your prompts to train their own models by ToS, and OpenAI is currently preserving API logs under a court order. See the primary-source <a href="https://github.com/cuihuan/awesome-ai-gateway#-who-sees-your-prompts--the-data-retention-matrix">data-retention matrix</a>; for sensitive data get ZDR in the contract and check the specific upstream, not just the router.</p></details>
-    <details><summary><b>Which LLM API free tiers still work, and what are the real limits?</b></summary><p class="sub">Verified July 2026 against each provider's own docs: OpenRouter <code>:free</code> 50 req/day (1,000/day after a one-time $10 top-up) · Groq Llama-3.3-70B 30 req/min, 100K tok/day · GitHub Models free with any GitHub account (experimentation only) · Cerebras 1M tok/day at 5 req/min · SambaNova 20 req/day. Google hides Gemini free-tier numbers behind a login now; Mistral's free mode trains on your data by default; Together AI's free models are gone. Full row-by-row table with sources: <a href="https://github.com/cuihuan/awesome-ai-gateway#-free-tiers-that-still-work--the-verified-limits-table">the verified free-tier table</a>.</p></details>
+    <details><summary><b>Which LLM API free tiers still work, and what are the real limits?</b></summary><p class="sub">Verified November 2026 against each provider's own docs: OpenRouter <code>:free</code> 50 req/day (1,000/day after a one-time $10 top-up) · Groq GPT-OSS-120B 30 req/min, 200K tok/day · GitHub Models retired 2026-07-30 · Cerebras one-time $5 credit (30-day expiry), gpt-oss-120b 5 req/min and 1M tok/day · SambaNova 20 req/day. Google hides most Gemini free-tier numbers behind a login; Mistral's free mode no longer includes API access; Hugging Face free accounts get no monthly credits; Together AI needs a $15 first purchase. Full row-by-row table with sources: <a href="https://github.com/cuihuan/awesome-ai-gateway#-free-tiers-that-still-work--the-verified-limits-table">the verified free-tier table</a>.</p></details>
   </section>
 
   <footer>

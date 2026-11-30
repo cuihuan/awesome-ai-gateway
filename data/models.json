@@ -1,304 +1,407 @@
 {
-  "_comment": "Benchmark + pricing snapshot for the evaluation set. Pricing drives scripts/cost_calc.py (reproducible cost tables). Benchmarks are dated public figures; null = not published by the source at review time (never interpolated). Prices USD per 1M tokens. Benchmark sourcing convention (since 2026-07-28): aa_index = Artificial Analysis Intelligence Index v4.1 scale (rebased 2026-06-15, ~5 pts lower than v4.0 — never compare across scales); gpqa_diamond + hle = AA independent runs; swe_bench_verified + swe_bench_pro = BenchLM boards (independent; a model absent from the board is null even if a vendor card claims a score); arena_elo = arena.ai text/overall style-control board.",
-  "as_of": "2026-09-14",
+  "_comment": "Benchmark + pricing snapshot for the evaluation set. Pricing drives scripts/cost_calc.py (reproducible cost tables). Benchmarks are dated public figures; null = not published by the source at review time (never interpolated). Prices USD per 1M tokens. Benchmark sourcing convention (since 2026-11-30): aa_index = Artificial Analysis Intelligence Index v5.0.2 scale (rebased several times since v4.1; ~16 points lower than v4.1 for Claude Opus 5 - never compare across scales; null where AA shows no v5.0.2 score); gpqa_diamond + hle = AA independent runs; swe_bench_verified + swe_bench_pro = BenchLM boards, which relay lab-reported figures (vendor-run, labelled as such; a model absent from the board is null); arena_elo = arena.ai text/overall style-control board (read from the official lmarena-ai dataset); aime = BenchLM AIME 2026 board (lab-reported) or AA AIME 2025 run, with aime_year; mmlu_pro = Kaggle Benchmarks rerun listed on BenchLM.",
+  "as_of": "2026-11-30",
   "sources": {
-    "benchmarks": "Artificial Analysis Intelligence Index v4.1 (artificialanalysis.ai/models) · Arena (arena.ai/leaderboard) · BenchLM SWE-bench Verified/Pro (benchlm.ai, boards dated 2026-07-27) · AA independent GPQA-Diamond/HLE runs — all extracted 2026-07-28",
-    "pricing": "Official provider pricing pages only; all 16 headline prices re-verified 2026-07-28 (12/13 pre-existing entries matched exactly; the exception was the retired Grok 4 — see the Grok 4.5 entry). Aggregator conflicts resolved in favor of the official page. Re-checked 2026-08-12 against OpenAI's pricing page after the 2026-07-30 GPT-5.6 price cut; Terra ($2/$12) and Luna ($0.20/$1.20) added as separate rows. Re-reviewed 2026-09-14: pre-existing rows unchanged against their official pages; added Claude Fable 5.1 ($10/$50, Anthropic tier price, corroborated by a live at-list gateway catalog) and GPT-6 Astra ($10/$50 — third-party trackers only, openai.com blocks automated fetches, labelled as such in the row's notes)."
+    "benchmarks": "Benchmarks re-reviewed 2026-11-30 (extraction date; replaces the 2026-07-28 snapshot). aa_index: Artificial Analysis Intelligence Index v5.0.2 (artificialanalysis.ai/models; version history at artificialanalysis.ai/methodology/intelligence-benchmarking). The scale was rebased again after v4.1 (2026-06-15): v4.2 (2026-09) removed GPQA Diamond, v4.3 (2026-09) swapped in AutomationBench-AA/Terminal-Bench 4.0, v5.0 (2026-10/11) replaced HLE with HLE-Diamond and added Terminal-Bench-Science and FrontierCode-AA 2.0, v5.0.1 and v5.0.2 (2026-11) are regrades. Claude Opus 5 (Max) moved from 60.7 (v4.1) to 44.2 (v5.0.2), so v4.1 and v5 values must never be compared; aa_index is null wherever AA shows no v5.0.2 score for the configuration. gpqa_diamond and hle: AA independent runs, highest-effort configuration, read from AA model and evaluation pages on 2026-11-30 (hle is AA's standalone Humanity's Last Exam run, now marked Legacy by AA, not the HLE-Diamond used inside v5; current HLE values sit about 0.1-3 points above the July extraction for the same models; AA documents an HLE judge upgrade to GPT-5.6 Luna in v4.1.1 (2026-08/09), which is consistent with but not stated as the cause). swe_bench_verified and swe_bench_pro: BenchLM boards (benchlm.ai/benchmarks/swe-bench-verified and swe-bench-pro, data dated 2026-11-27). BenchLM itself states that none of the rows has an independent run: every score is lab-reported or carried from another publisher, so they are vendor-run figures relayed by an aggregator, not independent measurements; a model absent from a board is null. arena_elo: Arena text leaderboard, overall category, style control, publish date 2026-11-22, read from the official lmarena-ai/leaderboard-dataset (text_style_control, latest split) because arena.ai returns HTTP 403 (Cloudflare challenge) to automated clients; for models with several effort entries the best-rated entry of the same model is used and named in the row note. aime: AIME 2026 figures are lab-reported values on the BenchLM aime2026 board; AIME 2025 figures come from AA independent runs; three rows are flagged not re-verified. mmlu_pro: Kaggle Benchmarks reruns listed on BenchLM's MMLU-Pro page (task version 12), not lab-reported figures.",
+    "pricing": "Official provider pricing and model pages only. Full re-review on 2026-11-30 of every priced row against the vendor's own page (Anthropic platform.claude.com pricing and deprecations; OpenAI platform.openai.com model and pricing pages; Google ai.google.dev pricing; xAI docs.x.ai pricing; Meta dev.meta.ai pricing; DeepSeek api-docs.deepseek.com pricing; Moonshot platform.kimi.ai pricing; Z.ai docs.z.ai pricing; Mistral docs.mistral.ai; Alibaba Cloud Model Studio pricing). Each row now carries pricing_source (the primary page) and pricing_reviewed (the date that page last confirmed the price). Where a vendor shows an expiring promotion the row keeps the list price that applies afterwards and the note records the promotion. Corrections: Muse Spark 1.1 gained its official Meta API price ($1.25/$4.25, $0.15 cached) and a 1,048,576-token context; Muse Spark 1.3, Muse Wonder 1.0 and Muse Ember 1.0 added; Claude Fable 5.1 cached input $1.00 -> $0.25; DeepSeek V4 Pro and the V4 Flash row now carry DeepSeek's peak-rate pricing. OpenAI's GPT-6 Astra price is now confirmed on openai.com. Gemini 3.5 Flash is deprecated and off Google's pricing page, so its row is marked not re-verified (pricing_reviewed 2026-07-28). Earlier review history: all headline prices verified 2026-07-28; OpenAI family cut re-checked 2026-08-12; rows re-reviewed 2026-09-14."
   },
   "openrouter_model_count": {
     "_comment": "Single source of truth for every 'OpenRouter has N models' mention; rendered into <!--omc-->...<!--/omc--> spans by scripts/update_readme.py as ~(count rounded to the nearest 10).",
-    "count": 341,
+    "count": 475,
     "source": "https://openrouter.ai/api/v1/models (live API list; OpenRouter's homepage markets '400+ Models')",
-    "as_of": "2026-07-28"
+    "as_of": "2026-11-30"
   },
   "models": [
     {
-      "name": "GPT-6 Astra",
-      "provider": "OpenAI",
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": null,
+        "aa_index": 64.8,
         "gpqa_diamond": null,
         "swe_bench_verified": null,
-        "swe_bench_pro": null,
-        "hle": null,
-        "arena_elo": null,
+        "swe_bench_pro": 0.93,
+        "hle": 0.743,
+        "arena_elo": 1502,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
-        "input": 10.0,
-        "output": 50.0,
-        "cached_input": 1.0
+        "input": 8.0,
+        "output": 40.0,
+        "cached_input": 0.2
       },
-      "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Released 2026-09-03 (staged rollout). First model OpenAI classifies at the Critical cybersecurity threshold under its Preparedness Framework; external deployment carries misalignment monitoring on all tool-using inference. Price is third-party-corroborated only — openai.com blocks automated fetches, so $10/$50 comes from multiple independent trackers rather than the official pricing page; treat as unverified-official. Long context (>272K input) is reported at $20/$75. Benchmarks not yet recorded here."
-    },
-    {
-      "name": "Claude Fable 5.1",
-      "provider": "Anthropic",
-      "open": false,
-      "context_tokens": 1000000,
-      "benchmarks": {
-        "aa_index": null,
-        "gpqa_diamond": null,
-        "swe_bench_verified": null,
-        "swe_bench_pro": null,
-        "hle": null,
-        "arena_elo": null,
-        "aime": null,
-        "mmlu_pro": null
-      },
-      "pricing_usd_per_mtok": {
-        "input": 10.0,
-        "output": 50.0,
-        "cached_input": 1.0
-      },
-      "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Released 2026-09-01. Same price as Claude Fable 5 ($10/$50); 1M context, 128K max output. Thinking is always on and the raw chain of thought is never returned. Corroborated against a gateway billing at provider list price (aigateway.sh live catalog, 2026-09-14)."
-    },
-    {
-      "name": "Claude Opus 5",
-      "provider": "Anthropic",
-      "open": false,
-      "context_tokens": 1000000,
-      "benchmarks": {
-        "aa_index": 60.7,
-        "gpqa_diamond": 0.932,
-        "swe_bench_verified": 0.96,
-        "swe_bench_pro": 0.792,
-        "hle": 0.526,
-        "arena_elo": 1495,
-        "aime": null,
-        "mmlu_pro": null
-      },
-      "pricing_usd_per_mtok": {
-        "input": 5.0,
-        "output": 25.0,
-        "cached_input": 0.5
-      },
-      "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Released 2026-07-24. AA v4.1 #1 (max config) and SWE-bench Verified leader (96.0). Arena Elo still settling (~2.4K votes, +/-12). Same list price as Opus 4.8."
-    },
-    {
-      "name": "Claude Fable 5",
-      "provider": "Anthropic",
-      "open": false,
-      "context_tokens": 1000000,
-      "benchmarks": {
-        "aa_index": 59.9,
-        "gpqa_diamond": 0.926,
-        "swe_bench_verified": 0.95,
-        "swe_bench_pro": 0.8,
-        "hle": 0.533,
-        "arena_elo": 1508,
-        "aime": null,
-        "mmlu_pro": null
-      },
-      "pricing_usd_per_mtok": {
-        "input": 10.0,
-        "output": 50.0,
-        "cached_input": 1.0
-      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": false,
-      "benchmark_table": true,
-      "notes": "Arena #1 (1508+/-6, 16K votes — settled) and HLE leader. AA lists it in an adaptive-reasoning config with Opus 4.8 fallback. SWE-bench Pro 80.0 — the 80.3 figure previously here belongs to Claude Mythos 5 (limited availability)."
+      "benchmark_table": false,
+      "notes": "Released 2026-11-09 (Anthropic release notes). $8 input / $40 output per 1M tokens, 20% below Fable 5.1; cache hits $0.20 (0.025x). 1M context, 128K max output, always-on adaptive thinking. Status: Active, retirement not sooner than 2027-11-09. Fast mode costs $16/$80. Benchmarks not yet recorded here."
     },
     {
-      "name": "GPT-5.6 Sol",
-      "provider": "OpenAI",
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 58.9,
-        "gpqa_diamond": 0.941,
+        "aa_index": 59.1,
+        "gpqa_diamond": null,
         "swe_bench_verified": null,
-        "swe_bench_pro": 0.646,
-        "hle": 0.472,
-        "arena_elo": 1485,
+        "swe_bench_pro": 0.899,
+        "hle": 0.614,
+        "arena_elo": 1507,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
-        "input": 5.0,
-        "output": 30.0,
-        "cached_input": 0.5
+        "input": 4.0,
+        "output": 20.0,
+        "cached_input": 0.2
       },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Released 2026-07-09; OpenAI's current flagship. Sol's own list price is unchanged (same as GPT-5.5), but on 2026-07-30 OpenAI cut the rest of the family: Terra $2.50/$15 -> $2/$12 and Luna $1/$6 -> $0.20/$1.20 — both now priced separately below. AA score is the max-effort config."
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-09-22 (Anthropic release notes). $4 input / $20 output per 1M tokens (Opus 5 is $5/$25); cache hits $0.20 (0.05x). 1M context, 128K max output, always-on adaptive thinking. Anthropic's model overview recommends it as the starting model for most workloads. Status: Active, retirement not sooner than 2027-09-22. Benchmarks not yet recorded here."
     },
     {
-      "name": "GPT-5.6 Terra",
-      "provider": "OpenAI",
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": null,
+        "aa_index": 54.7,
         "gpqa_diamond": null,
         "swe_bench_verified": null,
-        "swe_bench_pro": null,
-        "hle": null,
-        "arena_elo": null,
+        "swe_bench_pro": 0.813,
+        "hle": 0.55,
+        "arena_elo": 1473,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
         "input": 2.0,
-        "output": 12.0,
-        "cached_input": 0.2
+        "output": 10.0,
+        "cached_input": 0.1
       },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
+      "scenario_cost": false,
       "benchmark_table": false,
-      "notes": "Mid tier of the GPT-5.6 family. Cut 20% on 2026-07-30 (was $2.50/$15). No independently published benchmark scores yet, so it is priced here but absent from the benchmark table."
+      "notes": "Released 2026-09-28 (Anthropic release notes). $2 input / $10 output per 1M tokens; cache hits cut to $0.10 (0.05x) on 2026-10-07. 1M context, 128K max output, adaptive thinking. Status: Active, retirement not sooner than 2027-09-28. Benchmarks not yet recorded here."
     },
     {
-      "name": "GPT-5.6 Luna",
-      "provider": "OpenAI",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": null,
+        "aa_index": 36.5,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.444,
+        "arena_elo": 1421,
+        "aime": null,
+        "mmlu_pro": 0.858
+      },
+      "pricing_usd_per_mtok": {
+        "input": 0.1,
+        "output": 0.5,
+        "cached_input": 0.01
+      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-10-07 (Anthropic release notes). Tiered by prompt size: $0.10 input / $0.50 output with $0.01 cache hits for prompts up to 100K tokens; $0.50 / $2.50 with $0.05 cache hits above 100K. This row records the up-to-100K tier. 1M context, 128K max output, adaptive thinking; uses a tokenizer that yields more tokens for the same text. Status: Active, retirement not sooner than 2027-10-07. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 62.2,
         "gpqa_diamond": null,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
         "hle": null,
-        "arena_elo": null,
+        "arena_elo": 1467,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
-        "input": 0.2,
-        "output": 1.2,
-        "cached_input": 0.02
+        "input": 8.0,
+        "output": 40.0,
+        "cached_input": 0.4
       },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-6.2-astra",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
+      "scenario_cost": false,
       "benchmark_table": false,
-      "notes": "Cheapest tier of the GPT-5.6 family, cut 80% on 2026-07-30 (was $1/$6) — a frontier-family model at budget-tier pricing, which resets the cheap end of routing maths. No independently published benchmark scores yet, so it is priced here but absent from the benchmark table."
+      "notes": "Released 2026-11-17 (OpenAI API changelog). $8 input / $40 output with $0.40 cached input per 1M tokens, 20% below GPT-6 Astra. Prompts above 272K input tokens bill at 2x input and cache rates and 1.5x output for the whole request. Context 1,050,000 tokens (922K max input), 128K max output. Batch is half price; Fast mode 2x. Benchmarks not yet recorded here."
     },
     {
-      "name": "Kimi K3",
-      "provider": "Moonshot",
-      "open": true,
-      "context_tokens": 1000000,
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
       "benchmarks": {
-        "aa_index": 57.1,
-        "gpqa_diamond": 0.935,
+        "aa_index": 57.3,
+        "gpqa_diamond": null,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
-        "hle": 0.444,
-        "arena_elo": 1486,
+        "hle": null,
+        "arena_elo": 1464,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.1
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-6.2-sol",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-11-17 (OpenAI API changelog). OpenAI's everyday coding/agent tier at $2 input / $10 output with $0.10 cached input per 1M tokens. Prompts above 272K input tokens bill at 2x input and cache rates and 1.5x output. Context 1,050,000 tokens, 128K max output. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 51.4,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.462,
+        "arena_elo": 1474,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.05
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-6.1-terra",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-10-26 (OpenAI API changelog). Mid tier at $1 input / $5 output with $0.05 cached input per 1M tokens. Prompts above 272K input tokens bill at 2x input and cache rates and 1.5x output. Context 1,050,000 tokens, 128K max output. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 27.9,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.385,
+        "arena_elo": 1443,
+        "aime": null,
+        "mmlu_pro": 0.854
+      },
+      "pricing_usd_per_mtok": {
+        "input": 0.1,
+        "output": 0.5,
+        "cached_input": 0.01
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-6-luna",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-09-22 (OpenAI API changelog). Cheapest GPT-6 tier at $0.10 input / $0.50 output with $0.01 cached input per 1M tokens; OpenAI names it the replacement for GPT-5.4 nano. Prompts above 272K input tokens bill at 2x input and cache rates and 1.5x output. Context 1,050,000 tokens, 128K max output. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": 60.1,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": 1527,
+        "aime": null,
+        "mmlu_pro": 0.935
+      },
+      "pricing_usd_per_mtok": {
+        "input": 4.0,
+        "output": 20.0,
+        "cached_input": 0.2
+      },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "GA 2026-11-10 (Gemini API release notes); Google's most capable reasoning model, paid tier only. Row keeps the list price $4/$20 ($0.20 cached, implicit caching only) that Google's page states applies from 2026-12-01; the introductory price through 2026-11-30 is $2/$10 ($0.10 cached). Unified 1,048,576-token window; thinking tokens bill as output. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Gemini 4 Argon",
+      "provider": "Google",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": 50.5,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.571,
+        "arena_elo": 1520,
+        "aime": null,
+        "mmlu_pro": 0.932
+      },
+      "pricing_usd_per_mtok": {
+        "input": 4.0,
+        "output": 20.0,
+        "cached_input": 0.2
+      },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "GA 2026-10-13 (Gemini API release notes); described as the efficient Gemini 4 frontier model with faster responses and lower token spend per turn than Carbon. Same pricing as Carbon: list $4/$20 ($0.20 cached) from 2026-12-01, introductory $2/$10 ($0.10 cached) through 2026-11-30. Paid tier only. Unified 1,048,576-token window. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": 61.5,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": 1512,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
         "input": 3.0,
         "output": 15.0,
-        "cached_input": 0.3
+        "cached_input": 0.15
       },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "New top open-weights model on AA v4.1 (takes the crown from GLM-5.2/K2.6); weights on HF 2026-07-27. Arena Elo still settling (~3.6K votes). Flagship-tier price for an open model."
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "GA 2026-11-18 (Gemini API release notes). $3 input / $15 output per 1M tokens, $0.15 cached (implicit only); no introductory discount listed. Paid tier only. Unified 1,048,576-token window with four thinking levels. Benchmarks not yet recorded here."
     },
     {
-      "name": "Claude Opus 4.8",
-      "provider": "Anthropic",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
       "open": false,
-      "context_tokens": 1000000,
+      "context_tokens": 1048576,
       "benchmarks": {
-        "aa_index": 55.7,
-        "gpqa_diamond": 0.92,
-        "swe_bench_verified": 0.886,
-        "swe_bench_pro": 0.692,
-        "hle": 0.457,
-        "arena_elo": 1484,
-        "aime": null,
-        "mmlu_pro": null
-      },
-      "pricing_usd_per_mtok": {
-        "input": 5.0,
-        "output": 25.0,
-        "cached_input": 0.5
-      },
-      "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Now docs-listed under 'Legacy models' (still Active; retirement floor 2027-05-28). Superseded by Opus 5 at the same price."
-    },
-    {
-      "name": "GPT-5.5",
-      "provider": "OpenAI",
-      "open": false,
-      "context_tokens": 1000000,
-      "benchmarks": {
-        "aa_index": 54.8,
-        "gpqa_diamond": 0.935,
+        "aa_index": 54.1,
+        "gpqa_diamond": null,
         "swe_bench_verified": null,
-        "swe_bench_pro": 0.586,
-        "hle": 0.443,
-        "arena_elo": 1482,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": 1490,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
-        "input": 5.0,
-        "output": 30.0,
-        "cached_input": 0.5
+        "input": 1.5,
+        "output": 7.5,
+        "cached_input": 0.075
       },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Unified agentic/reasoning model; emits hidden thinking tokens billed as output. Long-context tier above 272K input bills $10/$45. 1M-token context via the API (the 400K figure is the Codex cap only). AA score is the xhigh config."
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "GA 2026-11-12 (Gemini API release notes). $1.50 input / $7.50 output per 1M tokens, $0.075 cached; a free tier exists (free-tier data may be used to improve Google's products). Default model for Google's Antigravity agent in Gemini Managed Agents. Unified 1,048,576-token window. Benchmarks not yet recorded here."
     },
     {
-      "name": "Grok 4.5",
+      "name": "Grok 4.7",
       "provider": "xAI",
       "open": false,
       "context_tokens": 500000,
       "benchmarks": {
-        "aa_index": 53.8,
-        "gpqa_diamond": 0.931,
+        "aa_index": 35.4,
+        "gpqa_diamond": null,
         "swe_bench_verified": null,
-        "swe_bench_pro": 0.647,
-        "hle": 0.403,
-        "arena_elo": 1468,
+        "swe_bench_pro": null,
+        "hle": 0.431,
+        "arena_elo": 1444,
         "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
         "input": 2.0,
         "output": 6.0,
-        "cached_input": 0.3
+        "cached_input": 0.5
       },
+      "pricing_source": "https://docs.x.ai/developers/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
-      "scenario_cost": true,
-      "benchmark_table": true,
-      "notes": "Current xAI flagship (released 2026-07-08); represents the Grok line in the cost set. Price doubles above 200K context. Replaces the retired Grok 4 (grok-4-0709, retired 2026-05-15, was $3/$15)."
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Announced 2026-09-21 (xAI news). Current xAI flagship: $2 input / $6 output with $0.50 cached input per 1M tokens below 200K prompt tokens; $4/$1/$12 at 200K and above (billed on the whole request). 500K context. Grok 4.7 Fast (2x rates) is only offered inside Cursor and Grok Build. Benchmarks not yet recorded here."
     },
     {
-      "name": "GLM-5.2",
+      "name": "Kimi K3.1 Pro",
+      "provider": "Moonshot",
+      "open": true,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": 46.6,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.525,
+        "arena_elo": 1483,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.2
+      },
+      "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Moonshot's current flagship (first of the K3.1 series); open weights under a custom Kimi K3.1 Pro licence on Hugging Face (Moonshot's blog said full weights by 2026-11-04; HF repo created 2026-11-02). $2 input / $10 output with $0.20 cached input per 1M tokens, flat across the 1,048,576-token window; batch is 60% of list. A high-speed variant costs $4/$20. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "GLM-5.3",
       "provider": "Z.ai (Zhipu)",
       "open": true,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 51.1,
-        "gpqa_diamond": 0.895,
+        "aa_index": 31.6,
+        "gpqa_diamond": 0.917,
         "swe_bench_verified": null,
-        "swe_bench_pro": 0.621,
-        "hle": 0.401,
-        "arena_elo": 1469,
+        "swe_bench_pro": null,
+        "hle": 0.423,
+        "arena_elo": 1481,
         "aime": null,
         "mmlu_pro": null
       },
@@ -307,30 +410,418 @@
         "output": 4.4,
         "cached_input": 0.26
       },
+      "pricing_source": "https://docs.z.ai/guides/overview/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-08-18 (Z.ai release notes); earlier than this review window but missing from the previous snapshot. Same list price as GLM-5.2 ($1.40/$4.40, $0.26 cached). Text-only, 1M context, 128K max output. Open weights on Hugging Face under a custom glm-5.3 licence. GLM-5.4 is announced for coding-plan users but has no public API price yet, so it is not listed. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Mistral Large 4",
+      "provider": "Mistral",
+      "open": true,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": 26.1,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": 1424,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 0.7,
+        "output": 2.1,
+        "cached_input": 0.07
+      },
+      "pricing_source": "https://docs.mistral.ai/inference/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Released 2026-10-05 (Mistral model catalog). 1.05T total / 52B active MoE with text and image input and reasoning output; $0.70 input / $2.10 output with $0.07 cached input per 1M tokens; 1M context. Weights on Hugging Face under the Mistral Ecosystem Open-Weight licence (not Apache 2.0). Replaces Mistral Large 3, which is deprecated. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Qwen4 Max",
+      "provider": "Alibaba",
+      "open": false,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": 42.8,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": null,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 1.5,
+        "output": 4.5,
+        "cached_input": null
+      },
+      "pricing_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Available on Alibaba Cloud Model Studio's international (Singapore) deployment since 2026-11-16; the preview model was retired 2026-11-25 and routes to qwen4-max. Original list price $1.50 input / $4.50 output per 1M tokens for requests up to 1M input tokens (promotions show in the console). Cached-input price left null: Alibaba says qwen4-max cache prices do not follow its generic ratios and points to the console. No weights release found on the pricing or model pages. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "GPT-6 Astra",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 56.9,
+        "gpqa_diamond": 0.961,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.547,
+        "arena_elo": 1475,
+        "aime": null,
+        "mmlu_pro": 0.898
+      },
+      "pricing_usd_per_mtok": {
+        "input": 10.0,
+        "output": 50.0,
+        "cached_input": 1.0
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-6-astra",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "MIT-licensed 744B MoE (40B active), open-weighted 2026-06-16; was the open-weights AA leader until Kimi K3. Same list price as GLM-5.1, which it supersedes in the cost set."
+      "notes": "Released 2026-09-03 (OpenAI API changelog). Price confirmed on OpenAI's own model and pricing pages on 2026-11-30: $10 input, $1 cached input, $50 output per 1M tokens (the earlier third-party-only caveat no longer applies). Prompts above 272K input tokens bill at 2x input and cache rates and 1.5x output for the whole request ($20/$75). Context window 1,050,000 tokens. First model OpenAI classifies at the Critical cybersecurity threshold under its Preparedness Framework. Newer: GPT-6.2 Astra ($8/$40, 2026-11-17). Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Claude Fable 5.1",
+      "provider": "Anthropic",
+      "open": false,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": 49.3,
+        "gpqa_diamond": 0.937,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.812,
+        "hle": 0.591,
+        "arena_elo": 1502,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 10.0,
+        "output": 50.0,
+        "cached_input": 0.25
+      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Released 2026-09-01. List price $10/$50 per 1M tokens (unchanged). Cached input corrected from $1.00 to $0.25: Anthropic's prompt-caching table lists a 0.025x cache-hit multiplier for Fable 5.1 (Fable 5 stays at 0.1x = $1.00). 1M context, 128K max output. Thinking is always on and the raw chain of thought is never returned. Status: Active, retirement not sooner than 2027-09-01. Newer: Claude Fable 5.2 ($8/$40, 2026-11-09)."
+    },
+    {
+      "name": "Claude Opus 5",
+      "provider": "Anthropic",
+      "open": false,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": 44.2,
+        "gpqa_diamond": 0.932,
+        "swe_bench_verified": 0.96,
+        "swe_bench_pro": 0.792,
+        "hle": 0.549,
+        "arena_elo": 1490,
+        "aime": null,
+        "mmlu_pro": 0.917
+      },
+      "pricing_usd_per_mtok": {
+        "input": 5.0,
+        "output": 25.0,
+        "cached_input": 0.5
+      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Released 2026-07-24. AA v4.1 #1 (max config) and SWE-bench Verified leader (96.0). Arena Elo still settling (~2.4K votes, +/-12). List price $5/$25 per 1M tokens (re-verified 2026-11-30), same as Opus 4.8. Status: Active, retirement not sooner than 2027-07-24. Newer: Claude Opus 5.5 ($4/$20, 2026-09-22)."
+    },
+    {
+      "name": "Claude Fable 5",
+      "provider": "Anthropic",
+      "open": false,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.926,
+        "swe_bench_verified": 0.95,
+        "swe_bench_pro": 0.8,
+        "hle": 0.555,
+        "arena_elo": 1504,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 10.0,
+        "output": 50.0,
+        "cached_input": 1.0
+      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": true,
+      "notes": "Arena #1 (1508+/-6, 16K votes - settled) and HLE leader. AA lists it in an adaptive-reasoning config with Opus 4.8 fallback. SWE-bench Pro 80.0 - the 80.3 figure previously here belongs to Claude Mythos 5 (limited availability). List price $10/$50 with $1.00 cache hits (re-verified 2026-11-30). Status: Active, retirement not sooner than 2027-06-09. Newer: Fable 5.1 and Fable 5.2."
+    },
+    {
+      "name": "GPT-5.6 Sol",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.941,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.646,
+        "hle": 0.495,
+        "arena_elo": 1485,
+        "aime": null,
+        "mmlu_pro": 0.844
+      },
+      "pricing_usd_per_mtok": {
+        "input": 5.0,
+        "output": 30.0,
+        "cached_input": 0.5
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-sol",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Released 2026-07-09. Row keeps the $5/$30 list rate ($0.50 cached). On 2026-11-30 OpenAI's page shows promotional pricing of $4/$20 ($0.40 cached), described as a 20% input and 33% output reduction and available until 2026-11-30; the page does not print the post-promo rate, so $5/$30 is inferred from those percentages. Prompts above 272K input tokens bill at 2x input and 1.5x output. Context 1,050,000 tokens. Terra and Luna are priced separately below (re-verified at $2/$12 and $0.20/$1.20). AA score is the max-effort config. Superseded by GPT-6.x (GPT-6.2 Astra $8/$40, GPT-6.2 Sol $2/$10)."
+    },
+    {
+      "name": "GPT-5.6 Terra",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 32.2,
+        "gpqa_diamond": 0.925,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.634,
+        "hle": 0.429,
+        "arena_elo": 1468,
+        "aime": null,
+        "mmlu_pro": 0.863
+      },
+      "pricing_usd_per_mtok": {
+        "input": 2.0,
+        "output": 12.0,
+        "cached_input": 0.2
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-terra",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": false,
+      "notes": "Mid tier of the GPT-5.6 family; $2/$12 re-verified on OpenAI's page 2026-11-30 (the 2026-07-30 cut from $2.50/$15 is as recorded in the 2026-08-12 review). Prompts above 272K input tokens bill at 2x input and 1.5x output. No independently published benchmark scores yet, so it is priced here but absent from the benchmark table. Newer: GPT-6.1 Terra ($1/$5)."
+    },
+    {
+      "name": "GPT-5.6 Luna",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": 23.8,
+        "gpqa_diamond": 0.911,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.627,
+        "hle": 0.395,
+        "arena_elo": 1453,
+        "aime": null,
+        "mmlu_pro": 0.844
+      },
+      "pricing_usd_per_mtok": {
+        "input": 0.2,
+        "output": 1.2,
+        "cached_input": 0.02
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-luna",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": false,
+      "notes": "Cheapest tier of the GPT-5.6 family; $0.20/$1.20 re-verified on OpenAI's page 2026-11-30 (the 2026-07-30 cut from $1/$6 is as recorded in the 2026-08-12 review). Prompts above 272K input tokens bill at 2x input and 1.5x output. No independently published benchmark scores yet, so it is priced here but absent from the benchmark table. Newer: GPT-6 Luna ($0.10/$0.50)."
+    },
+    {
+      "name": "Kimi K3",
+      "provider": "Moonshot",
+      "open": true,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.935,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.469,
+        "arena_elo": 1488,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+      },
+      "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Previous-generation Kimi flagship since Kimi K3.1 Pro ($2/$10); Moonshot's pricing page lists K3 at $3/$15 with $0.30 cached input and a 1,048,576-token window with no length tiering. Was the top open-weights model on AA v4.1 at launch; weights on HF 2026-07-27 (date as recorded 2026-07-28, not re-verified). Arena Elo still settling (~3.6K votes)."
+    },
+    {
+      "name": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "open": false,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.92,
+        "swe_bench_verified": 0.886,
+        "swe_bench_pro": 0.692,
+        "hle": 0.487,
+        "arena_elo": 1482,
+        "aime": null,
+        "mmlu_pro": 0.887
+      },
+      "pricing_usd_per_mtok": {
+        "input": 5.0,
+        "output": 25.0,
+        "cached_input": 0.5
+      },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Status: Active (not deprecated); Anthropic lists retirement not sooner than 2027-05-28. Fast mode for Opus 4.8 is deprecated with removal on 2026-11-30. List price $5/$25 re-verified 2026-11-30. Superseded by Opus 5 ($5/$25) and Opus 5.5 ($4/$20)."
+    },
+    {
+      "name": "GPT-5.5",
+      "provider": "OpenAI",
+      "open": false,
+      "context_tokens": 1050000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.935,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.586,
+        "hle": 0.458,
+        "arena_elo": 1481,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 5.0,
+        "output": 30.0,
+        "cached_input": 0.5
+      },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-5.5",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "Unified agentic/reasoning model; emits hidden thinking tokens billed as output. $5/$30 with $0.50 cached input re-verified 2026-11-30. Prompts above 272K input tokens bill at 2x input and 1.5x output (so $10/$45) for standard, batch and flex. OpenAI lists a 1,050,000-token context window and 128K max output. AA score is the xhigh config."
+    },
+    {
+      "name": "Grok 4.5",
+      "provider": "xAI",
+      "open": false,
+      "context_tokens": 500000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.931,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.647,
+        "hle": 0.427,
+        "arena_elo": 1466,
+        "aime": null,
+        "mmlu_pro": 0.895
+      },
+      "pricing_usd_per_mtok": {
+        "input": 2.0,
+        "output": 6.0,
+        "cached_input": 0.3
+      },
+      "pricing_source": "https://docs.x.ai/developers/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "xAI's mid-2026 flagship (released 2026-07-08); still listed at $2/$6 with $0.30 cached input, 500K context, re-verified 2026-11-30, but xAI now lists Grok 4.6 and Grok 4.7 (2026-09-21) at the same $2/$6 and a higher $0.50 cache rate. Price doubles above 200K prompt tokens. Represents the Grok line in the cost set. Replaces the retired Grok 4 (grok-4-0709, retired 2026-05-15, was $3/$15 per the 2026-07-28 review)."
+    },
+    {
+      "name": "GLM-5.2",
+      "provider": "Z.ai (Zhipu)",
+      "open": true,
+      "context_tokens": 1000000,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": 0.895,
+        "swe_bench_verified": null,
+        "swe_bench_pro": 0.621,
+        "hle": 0.411,
+        "arena_elo": 1475,
+        "aime": 0.992,
+        "aime_year": 2026,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 1.4,
+        "output": 4.4,
+        "cached_input": 0.26
+      },
+      "pricing_source": "https://docs.z.ai/guides/overview/pricing",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": true,
+      "benchmark_table": true,
+      "notes": "MIT-licensed 744B MoE (40B active), open-weighted 2026-06-16; was the open-weights AA leader until Kimi K3. Same list price as GLM-5.1 and GLM-5.3 ($1.40/$4.40, $0.26 cached, re-verified 2026-11-30); 1M context per Z.ai's model page. Supersedes GLM-5.1 in the cost set; GLM-5.3 is newer."
     },
     {
       "name": "Muse Spark 1.1",
       "provider": "Meta (Superintelligence Labs)",
       "open": false,
-      "context_tokens": 262000,
+      "context_tokens": 1048576,
       "benchmarks": {
-        "aa_index": 50.6,
+        "aa_index": null,
         "gpqa_diamond": 0.898,
         "swe_bench_verified": null,
         "swe_bench_pro": 0.615,
-        "hle": 0.451,
+        "hle": 0.462,
         "arena_elo": 1491,
         "aime": null,
         "mmlu_pro": null
       },
+      "pricing_usd_per_mtok": {
+        "input": 1.25,
+        "output": 4.25,
+        "cached_input": 0.15
+      },
+      "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "Closed-source frontier model from Meta Superintelligence Labs (released 2026-07-10; the original Muse Spark scores 43.1 on AA v4.1). Arena #8. No official API pricing published — excluded from cost tables."
+      "notes": "Closed-source frontier model from Meta Superintelligence Labs (released 2026-07-10; the original Muse Spark scores 43.1 on AA v4.1). Arena #8. Meta Model API (dev.meta.ai) lists Muse Spark 1.1, 1.2 and 1.3 at the same Standard-mode price: $1.25 input / $4.25 output with $0.15 cached input per 1M tokens, 1,048,576-token context, no long-context premium. Muse Spark 1.1 is Standard mode only and is not offered in Muse Code; Muse Spark 1.3 is the version Meta recommends for new work. Kept out of the cost tables (scenario_cost false)."
     },
     {
       "name": "Gemini 3.5 Flash",
@@ -338,75 +829,81 @@
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 50.2,
+        "aa_index": null,
         "gpqa_diamond": 0.922,
         "swe_bench_verified": null,
         "swe_bench_pro": 0.551,
-        "hle": 0.41,
-        "arena_elo": 1476,
+        "hle": 0.427,
+        "arena_elo": 1478,
         "aime": null,
-        "mmlu_pro": null
+        "mmlu_pro": 0.896
       },
       "pricing_usd_per_mtok": {
         "input": 1.5,
         "output": 9.0,
         "cached_input": 0.15
       },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "pricing_reviewed": "2026-07-28",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "Cost-tier Gemini; no long-context surcharge. Superseded in the cost set by Gemini 3.6 Flash (same input price, cheaper output). AA score is the high-reasoning config."
+      "notes": "NOT RE-VERIFIED on 2026-11-30: price, cached price and context below are the 2026-07-28 values. Google has deprecated gemini-3.5-flash: it is no longer selectable in AI Studio, API requests are routed automatically to gemini-3.6-flash, and the model no longer appears on Google's pricing page. Superseded in the cost set by Gemini 3.6 Flash. AA score is the high-reasoning config."
     },
     {
       "name": "Gemini 3.6 Flash",
       "provider": "Google",
       "open": false,
-      "context_tokens": 1000000,
+      "context_tokens": 1048576,
       "benchmarks": {
-        "aa_index": 50.1,
+        "aa_index": null,
         "gpqa_diamond": 0.928,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
-        "hle": 0.383,
+        "hle": 0.408,
         "arena_elo": 1482,
         "aime": null,
-        "mmlu_pro": null
+        "mmlu_pro": 0.898
       },
       "pricing_usd_per_mtok": {
         "input": 1.5,
         "output": 7.5,
         "cached_input": 0.15
       },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.6-flash",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "GA 2026-07-21; matches 3.5 Flash intelligence at a cheaper output rate ($7.50 vs $9). Gemini 3.5 Flash-Lite ($0.30/$2.50) is the new floor of the family."
+      "notes": "GA 2026-07-21; Google now labels it the previous-generation Flash (Gemini 3.8 Flash and Gemini 4 Hydrogen are newer). Row keeps the list price $1.50/$7.50 ($0.15 cached) that applies from 2027-01-01; on 2026-11-30 Google's page shows introductory pricing of $0.75/$3.75 ($0.075 cached) through 2026-12-31. No long-context surcharge listed. Gemini 3.5 Flash-Lite ($0.30/$2.50) is the floor of the 3.5 family."
     },
     {
       "name": "Gemini 3.1 Pro",
       "provider": "Google",
       "open": false,
-      "context_tokens": 1000000,
+      "context_tokens": 1048576,
       "benchmarks": {
-        "aa_index": 46.5,
+        "aa_index": null,
         "gpqa_diamond": 0.941,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
-        "hle": 0.447,
-        "arena_elo": 1486,
+        "hle": 0.47,
+        "arena_elo": 1487,
         "aime": 0.982,
         "aime_year": 2026,
-        "mmlu_pro": null
+        "mmlu_pro": 0.913
       },
       "pricing_usd_per_mtok": {
         "input": 2.0,
         "output": 12.0,
         "cached_input": 0.2
       },
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-pro-preview",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "Price doubles above 200k context ($4/$18). Arena #10 (86K votes); still 'Preview' status in Google's docs. Absent from the BenchLM SWE boards at review time."
+      "notes": "Price doubles above 200k context ($4/$18, cached $0.40); $2/$12 with $0.20 cached up to 200k re-verified 2026-11-30. Arena #10 (86K votes); still 'Preview' status in Google's docs (no shutdown date announced). Absent from the BenchLM SWE boards at review time. Newer: Gemini 4 Carbon/Argon/Neon/Hydrogen."
     },
     {
       "name": "Qwen3.7 Max",
@@ -414,20 +911,27 @@
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 46.0,
+        "aa_index": null,
         "gpqa_diamond": 0.923,
         "swe_bench_verified": 0.804,
         "swe_bench_pro": 0.606,
-        "hle": 0.381,
-        "arena_elo": 1475,
+        "hle": 0.405,
+        "arena_elo": 1474,
         "aime": 0.75,
         "aime_year": 2025,
-        "mmlu_pro": 0.838
+        "mmlu_pro": null
       },
+      "pricing_usd_per_mtok": {
+        "input": 2.5,
+        "output": 7.5,
+        "cached_input": null
+      },
+      "pricing_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": false,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "DashScope USD pricing RMB-derived and promo-heavy — excluded from cost tables to avoid stale FX. BenchLM flags its SWE rows lower-confidence."
+      "notes": "Priced from Alibaba Cloud Model Studio's international (Singapore) page, which lists original prices only (promotions show in the console): $2.50 input / $7.50 output per 1M tokens for requests up to 1M input tokens. Cached-input price left null: Alibaba bills implicit cache hits at about 20% and explicit hits at 10% of standard input, and says some Qwen Max models deviate. Kept out of the cost tables because the earlier note flagged RMB-derived, promo-heavy pricing; scenario_cost stays false. BenchLM flags its SWE rows lower-confidence. Newer: Qwen3.8 Max ($2/$6) and Qwen4 Max ($1.50/$4.50)."
     },
     {
       "name": "DeepSeek V4 Pro",
@@ -435,37 +939,38 @@
       "open": true,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 44.3,
-        "gpqa_diamond": 0.888,
+        "aa_index": 23.1,
+        "gpqa_diamond": 0.928,
         "swe_bench_verified": 0.806,
         "swe_bench_pro": 0.554,
-        "hle": 0.359,
-        "arena_elo": 1457,
-        "aime": 0.893,
-        "aime_year": 2025,
+        "hle": 0.41,
+        "arena_elo": 1464,
+        "aime": null,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
-        "input": 0.435,
-        "output": 0.87,
-        "cached_input": 0.003625
+        "input": 1.32,
+        "output": 3.96,
+        "cached_input": 0.044
       },
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "MIT-licensed open weights. AA/BenchLM figures are the Max-effort variant (base = 73.6/52.1 on SWE V/Pro). AIME figure is the V3.2 baseline; V4-Pro-specific reproduction pending."
+      "notes": "MIT-licensed open weights. Price corrected from $0.435/$0.87 (cached $0.003625) to DeepSeek's current peak rate: $1.32 input (cache miss), $3.96 output, $0.044 cache hit per 1M tokens; off-peak is half ($0.66/$1.98/$0.022). Peak hours are 01:00-04:00 and 06:00-10:00 UTC Monday-Friday excluding Chinese public holidays. Peak/off-peak pricing took effect 2026-08-16 16:00 UTC with the 2026-08-13 GA release (DeepSeek-V4-Pro-0813); DeepSeek confirmed on 2026-09-10 that V4 Pro stays available after 2026-09-14 with billing unchanged. AA/BenchLM figures are the Max-effort variant (base = 73.6/52.1 on SWE V/Pro). AIME figure is the V3.2 baseline; V4-Pro-specific reproduction pending."
     },
     {
       "name": "Kimi K2.6",
       "provider": "Moonshot",
       "open": true,
-      "context_tokens": 256000,
+      "context_tokens": 262144,
       "benchmarks": {
-        "aa_index": 44.2,
+        "aa_index": null,
         "gpqa_diamond": 0.911,
         "swe_bench_verified": 0.802,
         "swe_bench_pro": 0.586,
-        "hle": 0.359,
+        "hle": 0.375,
         "arena_elo": 1461,
         "aime": 0.964,
         "aime_year": 2026,
@@ -476,10 +981,12 @@
         "output": 4.0,
         "cached_input": 0.16
       },
+      "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "Coding/agentic value pick — ~80% SWE-bench Verified at a fraction of flagship price. No longer the open-weights AA leader (Kimi K3 is). Moonshot legacy V1 platform sunsets 2026-08-31."
+      "notes": "Coding/agentic value pick - ~80% SWE-bench Verified at a fraction of flagship price. $0.95/$4.00 with $0.16 cached input re-verified 2026-11-30; 262,144-token window. Deprecation in progress: K2-series models (K2.6, K2.7 Code) are no longer available to newly registered users since 2026-10-31, and Moonshot plans to retire all K2-series models by the end of December 2026. No longer the open-weights AA leader (Kimi K3 is)."
     },
     {
       "name": "GLM-5.1",
@@ -487,12 +994,12 @@
       "open": true,
       "context_tokens": 200000,
       "benchmarks": {
-        "aa_index": 40.2,
+        "aa_index": null,
         "gpqa_diamond": 0.868,
         "swe_bench_verified": null,
         "swe_bench_pro": 0.584,
-        "hle": 0.28,
-        "arena_elo": 1469,
+        "hle": 0.301,
+        "arena_elo": 1465,
         "aime": 0.953,
         "aime_year": 2026,
         "mmlu_pro": null
@@ -502,10 +1009,12 @@
         "output": 4.4,
         "cached_input": 0.26
       },
+      "pricing_source": "https://docs.z.ai/guides/overview/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "First Chinese model to top SWE-bench Pro (58.4, self-reported at launch; BenchLM independent = 58.4 confirmed). Superseded by GLM-5.2 at the same price."
+      "notes": "First Chinese model to top SWE-bench Pro (58.4, self-reported at launch; BenchLM independent = 58.4 confirmed). $1.40/$4.40, $0.26 cached, 200K context re-verified 2026-11-30. Superseded by GLM-5.2 and GLM-5.3 at the same price."
     },
     {
       "name": "Grok 4.3",
@@ -513,12 +1022,12 @@
       "open": false,
       "context_tokens": 1000000,
       "benchmarks": {
-        "aa_index": 37.6,
+        "aa_index": null,
         "gpqa_diamond": 0.901,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
-        "hle": 0.35,
-        "arena_elo": 1443,
+        "hle": 0.372,
+        "arena_elo": 1442,
         "aime": null,
         "mmlu_pro": null
       },
@@ -527,10 +1036,12 @@
         "output": 2.5,
         "cached_input": 0.2
       },
+      "pricing_source": "https://docs.x.ai/developers/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
-      "notes": "AA v4.1 independent figures replace the earlier Grok-4 extrapolations. Price doubles above 200K context; retired Grok 4 slugs are served by grok-4.3 and billed at these rates. Grok 4.5 represents xAI in the cost set."
+      "notes": "AA v4.1 independent figures replace the earlier Grok-4 extrapolations. $1.25/$2.50, $0.20 cached and 1M context re-verified 2026-11-30; price doubles above 200K prompt tokens. xAI's migration page confirms the retired Grok 4 slugs (including grok-4-0709, retired 2026-05-15) are served by grok-4.3 and billed at these rates. Grok 4.5 represents xAI in the cost set; Grok 4.7 is the current xAI flagship."
     },
     {
       "name": "Claude Haiku 4.5",
@@ -538,13 +1049,14 @@
       "open": false,
       "context_tokens": 200000,
       "benchmarks": {
-        "aa_index": 29.6,
+        "aa_index": 7.4,
         "gpqa_diamond": 0.672,
         "swe_bench_verified": 0.733,
         "swe_bench_pro": null,
-        "hle": 0.097,
-        "arena_elo": 1412,
-        "aime": null,
+        "hle": 0.104,
+        "arena_elo": 1414,
+        "aime": 0.837,
+        "aime_year": 2025,
         "mmlu_pro": null
       },
       "pricing_usd_per_mtok": {
@@ -552,10 +1064,12 @@
         "output": 5.0,
         "cached_input": 0.1
       },
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "Cheapest Claude; strong SWE-bench for its tier."
+      "notes": "Previous-generation Haiku; $1/$5 with $0.10 cache hits and a 200K window re-verified 2026-11-30. Status: Active; Anthropic lists retirement 'not sooner than 2026-10-15' (that floor has passed, no retirement notice is posted). Strong SWE-bench for its tier. Claude Haiku 5.5 now starts at $0.10/$0.50 and is the cheapest Claude."
     },
     {
       "name": "Mistral Large 3",
@@ -563,13 +1077,14 @@
       "open": true,
       "context_tokens": 256000,
       "benchmarks": {
-        "aa_index": 15.9,
+        "aa_index": null,
         "gpqa_diamond": 0.68,
         "swe_bench_verified": null,
         "swe_bench_pro": null,
-        "hle": 0.041,
+        "hle": 0.042,
         "arena_elo": 1415,
-        "aime": null,
+        "aime": 0.38,
+        "aime_year": 2025,
         "mmlu_pro": 0.807
       },
       "pricing_usd_per_mtok": {
@@ -577,10 +1092,12 @@
         "output": 1.5,
         "cached_input": null
       },
+      "pricing_source": "https://docs.mistral.ai/models/mistral-large-3-25-12",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "European open-weights MoE; value pick. 'Large 3' = $0.50/$1.50 (legacy Large was $2/$6). Official page states cached input is '-90%' without publishing a per-MTok figure."
+      "notes": "DEPRECATED: Mistral lists mistral-large-2512 as deprecated 2026-10-31 with retirement on 2027-04-30; the recommended alternative is Mistral Large 4 ($0.70/$2.10). Apache 2.0, 675B total / 41B active MoE, 256K context. $0.50/$1.50 re-verified on Mistral's model page 2026-11-30 (the model no longer appears in the live pricing table, and the earlier legacy-Large comparison was not re-verified). The model page publishes no per-MTok cached-input price, so cached_input stays null."
     },
     {
       "name": "GPT-5.4 nano",
@@ -593,10 +1110,12 @@
         "output": 1.25,
         "cached_input": 0.02
       },
+      "pricing_source": "https://platform.openai.com/docs/models/gpt-5.4-nano",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
-      "notes": "Cheapest OpenAI reasoning tier; cost-table representative. Official cached price $0.02 (aggregators claiming $0.005 are wrong)."
+      "notes": "DEPRECATED by OpenAI: notice 2026-10-01, shutdown 2027-04-01, recommended replacement gpt-6-luna ($0.10/$0.50). $0.20/$1.25 with $0.02 cached input and a 400K window re-verified on OpenAI's page 2026-11-30 (aggregators claiming a $0.005 cached price are wrong). No longer the cheapest OpenAI reasoning tier; kept as a cost-table representative until the shutdown."
     },
     {
       "name": "DeepSeek V4-Flash",
@@ -605,14 +1124,97 @@
       "context_tokens": 1000000,
       "benchmarks": {},
       "pricing_usd_per_mtok": {
-        "input": 0.14,
-        "output": 0.28,
-        "cached_input": 0.0028
+        "input": 0.3,
+        "output": 1.2,
+        "cached_input": 0.006
       },
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "pricing_reviewed": "2026-11-30",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
-      "notes": "Cost floor across every scenario. Cache reads ~98% off. Legacy deepseek-chat/deepseek-reasoner aliases were discontinued 2026-07-24."
+      "notes": "Row name kept for continuity; the V4 Flash slugs (deepseek-v4-flash, deepseek-v4-flash-vision-exp) are retired and requests are served by and billed at DeepSeek-V4.1-Flash (released 2026-09-10, upgraded to V4.1-Flash-1017 on 2026-10-17; MIT open weights; model name now deepseek-flash). Price corrected from $0.14/$0.28 (cached $0.0028) to the current peak rate: $0.30 input (cache miss), $1.20 output, $0.006 cache hit per 1M tokens; off-peak is half ($0.15/$0.60/$0.003). Peak hours are 01:00-04:00 and 06:00-10:00 UTC Monday-Friday excluding Chinese public holidays. Cache reads are about 98% off. 1M context."
+    },
+    {
+      "name": "Muse Spark 1.3",
+      "provider": "Meta (Superintelligence Labs)",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": null,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 1.25,
+        "output": 4.25,
+        "cached_input": 0.15
+      },
+      "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Latest Muse Spark version on Meta Model API and the one Meta recommends for new work; release date not stated on the model or pricing pages. Standard mode $1.25 input / $4.25 output with $0.15 cached input per 1M tokens; a Contributor-mode variant (muse-spark-1.3-contributor, $0.10/$0.20, $0.002 cached) is discounted in exchange for permission to train on your content. 1,048,576-token context with no long-context premium. Closed weights (the separate Muse Spark Open release is an open-weight model). Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Muse Wonder 1.0",
+      "provider": "Meta (Superintelligence Labs)",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": 43.7,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": 0.501,
+        "arena_elo": 1512,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 4.0,
+        "output": 20.0,
+        "cached_input": 0.2
+      },
+      "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Meta's most capable model on Meta Model API (Meta labels it a preview); release date not stated on the model or pricing pages. Standard mode only: $4 input / $20 output with $0.20 cached input per 1M tokens, no long-context premium. 1,048,576-token context, text, image, video, audio and PDF input. Benchmarks not yet recorded here."
+    },
+    {
+      "name": "Muse Ember 1.0",
+      "provider": "Meta (Superintelligence Labs)",
+      "open": false,
+      "context_tokens": 1048576,
+      "benchmarks": {
+        "aa_index": null,
+        "gpqa_diamond": null,
+        "swe_bench_verified": null,
+        "swe_bench_pro": null,
+        "hle": null,
+        "arena_elo": null,
+        "aime": null,
+        "mmlu_pro": null
+      },
+      "pricing_usd_per_mtok": {
+        "input": 0.1,
+        "output": 0.5,
+        "cached_input": 0.004
+      },
+      "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "pricing_reviewed": "2026-11-30",
+      "reasoning": true,
+      "scenario_cost": false,
+      "benchmark_table": false,
+      "notes": "Meta's efficient high-volume model on Meta Model API; release date not stated on the model or pricing pages. Standard mode only. This row records the tier for requests up to 200K input tokens ($0.10 input / $0.50 output, $0.004 cached input per 1M tokens); requests above 200K input tokens are billed in full at $0.30 / $1.50 with $0.012 cached, so a flat cost calculation understates long prompts. 1,048,576-token context. Benchmarks not yet recorded here."
     }
   ]
 }

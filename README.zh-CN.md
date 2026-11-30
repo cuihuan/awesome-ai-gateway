@@ -11,8 +11,6 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 
 **语言：** [English](README.md) · 简体中文
 
-> **数据快照待复核：** 七份手动数据集仍保留历史复核日期；每日星数及版本刷新不代表价格、评分或政策已重新验证。详见[复核清单](docs/maintenance-2026-10-28.md#snapshot-review-backlog)与 [issue #146](https://github.com/cuihuan/awesome-ai-gateway/issues/146)。
-
 
 <p align="center">
 <a href="#我该用哪个网关"><kbd> &nbsp; 🧭 选一个 &nbsp; </kbd></a> &nbsp;
@@ -23,7 +21,7 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 </p>
 
 <p align="center">
-  <a href="#诉求速查表"><img src="assets/hero-demo.gif" alt="本清单的四步用法：按诉求选（路由、成本、可观测、合规、供应链、缓存、K8s、MCP/Agent、保真），按数据敏感度匹配信任层级，查证据化的五维评分，并留意 106 倍的模型成本差（同一份 10 万 token 报告 $0.03 vs $3.01）。" width="840"></a>
+  <a href="#诉求速查表"><img src="assets/hero-demo.gif" alt="本清单的四步用法：按诉求选（路由、成本、可观测、合规、供应链、缓存、K8s、MCP/Agent、保真），按数据敏感度匹配信任层级，查证据化的五维评分，并留意 25 倍的模型成本差（同一份 10 万 token 报告 $0.12 vs $3.01）。" width="840"></a>
 </p>
 
 ## 目录
@@ -68,7 +66,7 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 | 国产模型 + 团队 Key 计费                  | **new-api**                                                                              | [国内生态](#-国内生态)                                               |
 | 企业 K8s + 审计                       | **Kong** / **Higress**——两者的审计日志均在付费/云版档([档位明细](BENCHMARKS.zh-CN.md#第七部分--身份与治理sso-税对照表)) | [企业合规](#-企业合规)                                               |
 | 最强合规（HIPAA/FedRAMP）               | **Azure** / **Bedrock**                                                                  | [原厂直连](#-原厂直连云厂商模型厂商)                                        |
-| 敏感 prompt——谁看得到/记录/拿去训练？          | **自托管** 或 **默认零留存**（Vercel / Requesty）                                                   | [谁看得到你的 prompt](#-谁看得到你的-prompt-数据留存矩阵)                      |
+| 敏感 prompt——谁看得到/记录/拿去训练？          | **自托管** 或 **默认零留存**（Vercel / Eden AI）                                                   | [谁看得到你的 prompt](#-谁看得到你的-prompt-数据留存矩阵)                      |
 | 治理 Agent / MCP 流量                 | **agentgateway**                                                                         | [MCP 与 Agent](#-mcp-与-agent-网关)                              |
 
 <details>
@@ -105,7 +103,7 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 > **为什么重要：** 同一个任务，取决于网关背后用哪个模型，成本能差 **100 倍**。**AI 网关**位于你的代码与大模型厂商之间——一个端点、一把 Key、打通所有模型——负责路由、故障转移、缓存、限流、成本核算与护栏，你只需改一个 `base_url`，而非为每家厂商重写应用。先在这里选对网关，[评测集](BENCHMARKS.zh-CN.md)再告诉你该路由到哪个模型。
 
 <p align="center">
-  <a href="BENCHMARKS.zh-CN.md"><img src="assets/cost-spread.png" alt="写一份 10 万 token 报告的成本：DeepSeek $0.03 vs GPT-5.5 $3.01——106 倍价差，由带单测的脚本计算" width="760"></a>
+  <a href="BENCHMARKS.zh-CN.md"><img src="assets/cost-spread.png" alt="写一份 10 万 token 报告的成本：DeepSeek $0.12 vs GPT-5.5 $3.01——25 倍价差，由带单测的脚本计算" width="760"></a>
 </p>
 
 ⭐ **觉得有用就点个 [Star](https://github.com/cuihuan/awesome-ai-gateway)** —— 下一个在选网关的工程师就是这样找到它的。CC0 授权，无需注册、无追踪、不收厂商一分钱。
@@ -135,9 +133,9 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 
 | 你在问…                                    | 答案                                                                                                                                                                                                                                                  |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "现在最便宜地打通一堆模型？"                         | **OpenRouter**（~5.5% 充值费、<!--omc-->~340<!--/omc--> 模型）——或**自己的 key 0 加价**：Vercel / Cloudflare AI Gateway → [性价比优先](#-性价比优先)                                                                                                                         |
-| "哪些免费额度还活着，真实限流是多少？"                    | OpenRouter `:free`：**50 次/天**（充值 <$10）或 **1,000 次/天**（充值 $10+），共享 20 次/分钟（[官方限流文档](https://openrouter.ai/docs/api-reference/limits)）。11 家厂商逐行核实见[免费额度表](#-哪些免费额度还活着-核实限额表)。"免费"的代价：你的 prompt 可能被拿去训练——看清条款                                          |
-| "选*模型*到底差多少钱？"                          | **106×**——同一份 10 万 token 报告，DeepSeek $0.03 vs GPT-5.5 $3.01 → [脚本算的表](BENCHMARKS.zh-CN.md) · [计算器](https://cuihuan.github.io/awesome-ai-gateway/cost-calculator.zh-CN.html)                                                                         |
+| "现在最便宜地打通一堆模型？"                         | **OpenRouter**（~5.5% 充值费、<!--omc-->~480<!--/omc--> 模型）——或**自己的 key 0 加价**：Vercel / Cloudflare AI Gateway → [性价比优先](#-性价比优先)                                                                                                                         |
+| "哪些免费额度还活着，真实限流是多少？"                    | OpenRouter `:free`：**50 次/天**（充值 <$10）或 **1,000 次/天**（充值 $10+），20 次/分钟（[官方限流文档](https://openrouter.ai/docs/api-reference/limits)）。免费额度表保留 8 家仍有免费档的厂商（Mistral 与 Hugging Face 于 2026-11 移入已取消名单），逐行核实见[免费额度表](#-哪些免费额度还活着-核实限额表)。"免费"的代价：你的 prompt 可能被拿去训练——看清条款                                          |
+| "选*模型*到底差多少钱？"                          | **25×**——同一份 10 万 token 报告，DeepSeek $0.12 vs GPT-5.5 $3.01 → [脚本算的表](BENCHMARKS.zh-CN.md) · [计算器](https://cuihuan.github.io/awesome-ai-gateway/cost-calculator.zh-CN.html)                                                                         |
 | "网关本身加多少延迟？"                            | **独立实测**（全网仅此一家）：每请求 Bifrost **0.62 ms** · Portkey OSS **2.65 ms** · LiteLLM **5.83 ms** → [数据](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json)                                                                          |
 | "缓存折扣过了网关还在吗？"                          | **经常不在——而且悄无声息。** 多数账单里最大的一笔没领的折扣 → [缓存过网关](#-缓存过网关钱的问题)                                                                                                                                                                                            |
 | "谁看得到我的 prompt？"                        | 网关永远看得到——而且路由从**默认 ZDR**到**按 ToS 拿去训练**都有。见[数据留存矩阵](#-谁看得到你的-prompt-数据留存矩阵)                                                                                                                                                                         |
@@ -189,7 +187,7 @@ _清单告诉你**选哪个**网关；这几章教你**它们如何工作、为�
 | [Manifest](https://github.com/mnfst/manifest) ⚠️                       | <!--s:mnfst/manifest-->⭐ 7.7k<!--/s-->               | 自托管 TS 路由，一个 `/auto` 端点接 300+ 模型     | [自托管](#-自托管开源)                |
 <!-- TOP-GATEWAYS:END -->
 
-> **托管型头部**（SaaS，无 GitHub star）：[OpenRouter](https://openrouter.ai)（<!--omc-->~340<!--/omc--> 模型，约 5.5% 费）· [Vercel AI Gateway](https://vercel.com/ai-gateway) 与 [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)（0 加价）→ [性价比优先](#-性价比优先)。
+> **托管型头部**（SaaS，无 GitHub star）：[OpenRouter](https://openrouter.ai)（<!--omc-->~480<!--/omc--> 模型，约 5.5% 费）· [Vercel AI Gateway](https://vercel.com/ai-gateway) 与 [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)（0 加价）→ [性价比优先](#-性价比优先)。
 >
 > _Star 衡量的是人气，不是它适不适合**你**的需求——后者交给下面的分类小节和有据可查的[评分卡](BENCHMARKS.md)。_
 
@@ -227,7 +225,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 
 **从这里开始——有真实履历的选项：**
 
-- [OpenRouter](https://openrouter.ai) — 最大的模型市场：一个 OpenAI 兼容 API 背后 <!--omc-->~340<!--/omc--> 模型（按其 API 实时列表），按量付费、自动故障转移；充值约收 5.5% 手续费。2026 年 5 月完成 1.13 亿美元 B 轮，约 800 万用户。**Stripe 已于 2026-08-19 达成收购协议**（条款未披露，交割未获独立确认）——OpenRouter 称产品、API 与路线图均不变，这句话该被拿来盯，而不是被拿来假定。
+- [OpenRouter](https://openrouter.ai) — 最大的模型市场：一个 OpenAI 兼容 API 背后 <!--omc-->~480<!--/omc--> 模型（按其 API 实时列表），按量付费、自动故障转移；充值约收 5.5% 手续费。2026 年 5 月完成 1.13 亿美元 B 轮，约 800 万用户。**Stripe 已于 2026-08-19 达成收购协议**（条款未披露，交割未获独立确认）——OpenRouter 称产品、API 与路线图均不变，这句话该被拿来盯，而不是被拿来假定。
 - [Vercel AI Gateway](https://vercel.com/ai-gateway) — 数百模型按**厂商原价（0 加价）**计费，每月 $5 免费额度，可选零数据保留；与 AI SDK 天然搭配。
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) — 免费控制面套在你自己的厂商 Key 之上：缓存、动态路由、统一账单、美元计价的预算上限（2026 公测）。
 - [Requesty](https://requesty.ai) — 面向欧盟的 OpenRouter 替代：400+ 模型、20ms 内故障转移、约 5% 加价。
@@ -327,39 +325,37 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 
 ### 💳 最低充值与余额有效期
 
-于 2026-10-22 核对运营方公开文档；这是条款对照，未独立测试计费。“未写明”仅指所查页面未找到。预付余额、月度预算与自有密钥的厂商账单是不同产品。逐行保留来源和核对日期；[原始数据](data/topup_terms.json)与[收录规范](docs/curation-policy.md)公开可查。
+于 2026-11-30 核对运营方公开文档；这是条款对照，未独立测试计费。“未写明”仅指所查页面未找到。预付余额、月度预算与自有密钥的厂商账单是不同产品。逐行保留来源和核对日期；[原始数据](data/topup_terms.json)与[收录规范](docs/curation-policy.md)公开可查。
 
 <!-- TOPUP_TERMS:START -->
 | 网关 / 计费方式 | 最低充值 / 起步费用 | 手续费 | 余额有效期 / 周期 | 退款 | 来源与核对日期 |
 | --- | --- | --- | --- | --- | --- |
-| OpenRouter / 预付费 | 所查 FAQ 未写明 | 购买额度有手续费；所查 FAQ 无法提取具体费率 | 保留在购买一年后使未使用额度过期的权利；不是保证一年有效 | 未使用余额须在 24 小时内申请退款；平台手续费与加密货币付款不退 | [1](https://openrouter.ai/docs/faq) · 2026-10-22 |
-| Vercel AI Gateway / 预付费 | 所查定价页未写明 | token 零加价 | 所查页面未写明已购买额度的有效期；每月赠金另算 | 所查定价页未写明 | [1](https://vercel.com/docs/ai-gateway/pricing) · 2026-10-22 |
-| RouterPlex / 预付费 | 银行卡 $5；加密货币 $15 | 充值零手续费（运营方所述） | 按量余额不过期；可选套餐另有消费窗口 | 所查计费 / 定价页未写明 | [1](https://routerplex.com/pricing.md), [2](https://docs.routerplex.com/billing) · 2026-10-22 |
-| onomeo / 预付费 | $5 | 未单列充值手续费；付款金额成为余额 | 余额不过期；付款后增强的免费调用额度仅持续 35 天 | 付款不退款 | [1](https://onomeo.com/pricing), [2](https://onomeo.com/integrations#docs) · 2026-10-22 |
-| Standard Compute / 订阅 | 不适用：套餐 $19/月起 | 不适用：购买订阅而非充值 | 每月计算预算，用尽后等待续期 / 升级；所查页面未写明结转 | 7 天内可取消，按已用量扣费后退款 | [1](https://standardcompute.com/pricing) · 2026-10-22 |
-| INFRO / 自有密钥 | 不适用：厂商直接向客户收费 | 模型用量零加价；另收软件订阅费 | 网关侧不适用；以各厂商的额度条款为准 | 厂商余额退款依厂商条款；未审阅软件订阅退款条款 | [1](https://infro.io/llms.txt) · 2026-10-22 |
+| OpenRouter / 预付费 | 每笔交易 $5（上限 $25,000），依据服务条款第 4.1 节 | Standard 套餐购买额度收取 5.5% 手续费（最低 $0.80）；加密货币付款 5%；Business 套餐 8%；token 价格零加价 | 保留在购买一年（365 天）后使未使用额度过期的权利；不是保证一年有效 | 未使用余额须在购买后 24 小时内申请退款；平台手续费不退；加密货币付款一律不退 | [1](https://openrouter.ai/docs/faq), [2](https://openrouter.ai/terms), [3](https://openrouter.ai/pricing) · 2026-11-30 |
+| Vercel AI Gateway / 预付费 | 所查定价页未写明；充值金额在控制台对话框中自选 | token 零加价、无平台费；支付处理费（如有）由客户承担；企业发票结算无此费用 | 已购买额度自购买起一年后过期（FAQ）；定价页本身未写明；每月赠金另算，购买额度后不再适用 | 所查定价页和 FAQ 未写明 | [1](https://vercel.com/docs/ai-gateway/pricing), [2](https://vercel.com/docs/ai-gateway/faq) · 2026-11-30 |
+| RouterPlex / 预付费 | 银行卡 $5；加密货币 $15 | 充值零手续费、token 零加价（运营方所述） | 已购买额度不过期（条款，2026-11-06 更新）；可选套餐另有 4 小时、每周、每月消费窗口；促销额度无现金价值，滥用时可被收回 | 额度一经售出不退：充值与套餐付款无论是否已用均不可退款，法律要求或支付服务商按其买家条款退款的情形除外 | [1](https://routerplex.com/pricing.md), [2](https://docs.routerplex.com/billing), [3](https://routerplex.com/terms) · 2026-11-30 |
+| onomeo / 预付费 | $5 | 未单列充值手续费；结账由第三方支付服务商按其自身条款处理；另有促销充值赠送和首充礼金，礼金为赠送余额，按正常费率的 10 倍扣减 | 余额不过期；合格充值后 35 天内，免费模型额度为每 5 小时 90 次调用 | 2026-10-11 及之后完成的付款不退款，含未使用余额，法律另有规定除外；赠送与礼金不可退 | [1](https://onomeo.com/pricing), [2](https://onomeo.com/terms), [3](https://onomeo.com/llms.txt) · 2026-11-30 |
+| Standard Compute / 订阅 | 不适用：套餐 $19/月起 | 不适用：购买订阅而非充值；套餐价格即计算预算、无额外费用；另有按量付费充值，个人版（Economy 及以上）用量 +5%，Teams 7.5%，Enterprise 10% | 每月计算预算，用尽后等待续期 / 升级；所查页面未写明结转 | 仅限首次订阅：7 天内取消，退还当月款项扣除已用计算量；此后及续订不退当期剩余部分 | [1](https://standardcompute.com/pricing), [2](https://standardcompute.com/terms) · 2026-11-30 |
+| INFRO / 自有密钥 | 不适用：厂商直接向客户收费；INFRO 套餐 $35/月起，含 14 天试用（需绑卡） | 模型用量零加价；另收软件订阅费（Developer $35、Startup $79、Team $199、Business $599，按月） | 网关侧不适用；以各厂商的额度条款为准；付费订阅在已付周期结束时到期 | 厂商余额退款依厂商条款；INFRO 订阅：未用周期不按比例退，仅在重复或错误扣费、取消后仍扣费及经核实的服务缺陷时退款 | [1](https://infro.io/llms.txt), [2](https://infro.io/pricing), [3](https://infro.io/refund-policy) · 2026-11-30 |
 <!-- TOPUP_TERMS:END -->
 
 ### 🆓 哪些免费额度还活着？—— 核实限额表
 
-_生态里被问得最多的问题之一，而网上的答案大多已过期。下表每一行都对照厂商**自己的**文档重新核实（[机器可读](data/free_tiers.json)，2026-07-09 核验，CI 强制 ≤30 天复审）。标注"未公开"表示厂商已把数字藏进登录后台——我们如实说明，而不是转抄三手数字。_
+_生态里被问得最多的问题之一，而网上的答案大多已过期。下表每一行都对照厂商**自己的**文档重新核实（[机器可读](data/free_tiers.json)，2026-11-30 核验，CI 强制 ≤30 天复审）。标注"未公开"表示厂商已把数字藏进登录后台——我们如实说明，而不是转抄三手数字。_
 
 | 厂商                                                                                                  | 免费内容（核实限额）                                                                                                                         | 代表性免费模型                                                      | 要卡？      | 代价                                          |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------- |
-| [OpenRouter `:free`](https://openrouter.ai/docs/api-reference/limits)                               | **50 次/天**（累计充值 <$10）→ **1,000 次/天**（一次性充 $10+）；所有 `:free` 模型共享 20 次/分                                                             | 轮换的 `:free` 池                                                | ❌        | 免费线路打到的第三方**可能拿你的数据训练**（按各家政策——检查免费/付费路由设置） |
-| [Google Gemini API](https://ai.google.dev/gemini-api/docs/rate-limits)                              | Flash 系列免费；逐模型 RPM/RPD 自 2026 起**未公开**（登录 AI Studio 才可见）；每日配额太平洋时间午夜重置                                                             | Gemini 3.5 Flash · 3.1 Flash-Lite · 2.5 Flash · Gemma 4      | ❌        | 免费档内容_"用于改进我们的产品"_（定价页原话）                   |
-| [Groq](https://console.groq.com/docs/rate-limits)                                                   | 逐模型：Llama-3.3-70B **30 次/分 / 1K 次/天 / 10 万 token/天** · GPT-OSS-120B 30 RPM / 1K RPD / 20 万 TPD · Llama-3.1-8B 14.4K RPD / 50 万 TPD | GPT-OSS-120B/20B · Llama-4-Scout · Llama-3.3-70B · Qwen3-32B | ❌（升级才要卡） | 70B+ 模型的每日 token 上限烧得很快；限额按组织计              |
-| [Cerebras](https://inference-docs.cerebras.ai/support/rate-limits)                                  | **5 次/分 / 3 万 TPM / 每天 100 万 token**，全模型统一                                                                                         | GPT-OSS-120B · GLM-4.7 · Gemma-4-31B                         | ❔ 未说明    | 5 RPM 只够单人交互；宣传"全部模型"但限额表上只有 3 个            |
-| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)             | **每天 10,000 neurons**（按官方费率折算：Llama-3.2-1B 约 400 万输入 token/天，GPT-OSS-120B 约 31.4 万——除法是我们做的）                                       | Llama-3.3-70B · GPT-OSS-120B/20B · DeepSeek-R1-distill       | ❔ 未说明    | neurons 按算力计——输出比输入烧得快 5–10 倍               |
-| [Mistral](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key) | 免费 Experiment 模式；具体限额**未公开**（按账号，Admin Console 可见）                                                                                 | Large · Small · Codestral（第三方报告）                             | ❌        | **默认拿你的数据训练**——免费用户必须手动关掉开关                 |
-| [Cohere](https://docs.cohere.com/docs/rate-limits)                                                  | 试用 key：**每月 1,000 次调用**；Chat 20 次/分                                                                                                | Command A · Command R+                                       | ❌        | 只够评估用                                       |
-| [SambaNova](https://docs.sambanova.ai/docs/en/models/rate-limits)                                   | **20 次/分 / 每天 20 次 / 每天 20 万 token**                                                                                               | DeepSeek-V3.1 · Llama-3.3-70B · GPT-OSS-120B                 | ❌        | 每天 20 次 = 只够演示（推理速度倒是很快）                    |
-| [Hugging Face](https://huggingface.co/docs/inference-providers/en/pricing)                          | **每月 $0.10** 的透传额度（PRO：$2/月）                                                                                                       | 200+ 路由模型（DeepSeek-V3 …）                                     | ❌        | $0.10 ≈ 大模型几次请求                             |
+| [OpenRouter `:free`](https://openrouter.ai/docs/api-reference/limits) | **50 次/天**（累计充值 <$10）→ **1,000 次/天**（一次性充 $10+）；`:free` 模型 20 次/分 | 轮换的 `:free` 池（2026-11-30 共 10 个） | ❌ | 免费线路打到的第三方**可能拿你的数据训练**（按各家政策；账号设置里付费与免费模型有各自独立的关闭开关） |
+| [Google Gemini API](https://ai.google.dev/gemini-api/docs/rate-limits) | Flash、Flash-Lite 与 Gemma 系列免费；多数模型的 RPM/RPD**未公开**（登录 AI Studio 才可见；Gemini Decision 1 为 200 RPM / 1 万 RPD）；每日配额太平洋时间午夜重置 | Gemini 3.8 Flash · 3.6 Flash · 3.5 Flash-Lite · Gemma 4（2.5 Pro 与 2.5 Flash 已弃用，API 请求自 2026-12-01 起改道） | ❌ | 免费档内容_"用于改进我们的产品"_（定价页原话） |
+| [Groq](https://console.groq.com/docs/rate-limits) | 逐模型：GPT-OSS-120B/20B **30 次/分 / 1K 次/天 / 8K TPM / 20 万 token/天** · Qwen3.8-27B（预览）同上 · Whisper 20 次/分 / 2K 次/天 | GPT-OSS-120B/20B · Qwen3.8-27B（预览）· Whisper Large V3 | ❌（升级才要卡） | 每日 20 万 token 上限烧得很快；Llama-3.3-70B 与 Llama-3.1-8B 于 2026-08-16 退出免费和开发者档；限额按组织计（Groq 页面把该表标为"Developer plan"，此处按免费档限额解读） |
+| [Cerebras](https://inference-docs.cerebras.ai/support/rate-limits) | **一次性 $5 额度，发放后 30 天过期**；gpt-oss-120b 5 次/分 / 3 万 TPM / 每天 100 万 token，Qwen3.8-27B 300 次/分 / 15 万 TPM | GPT-OSS-120B · Qwen3.8-27B | ✅ 领额度需绑定支付方式 | 这是试用而非免费档：额度用完或过期后访问即停；gpt-oss-120b 的 5 RPM 只够单人交互 |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | **每天 10,000 neurons**（按官方费率折算：Llama-3.2-1B 约 400 万输入 token/天，GPT-OSS-120B 约 31.4 万——除法是我们做的） | Llama-3.3-70B · GPT-OSS-120B/20B · DeepSeek-R1-distill | ❔ 未说明 | neurons 按算力计——输出每 token 比输入多耗约 1.5 到 14 倍 neurons，视模型而定 |
+| [Cohere](https://docs.cohere.com/docs/rate-limits) | 试用 key：**每月 1,000 次调用**；Chat 20 次/分 | Command A · Command R+ | ❔ 未说明 | 只够评估用 |
+| [SambaNova](https://docs.sambanova.ai/docs/en/models/rate-limits) | **20 次/分 / 每天 20 次 / 每天 20 万 token** | GPT-OSS-120B · Gemma-4-31B（全部为预览模型） | ❌ | 每天 20 次 = 只够演示（推理速度倒是很快） |
 | [Z.ai（GLM）](https://docs.z.ai/guides/overview/pricing)                                              | GLM Flash 系列**输入输出全 $0**；限流未公开（按 key，登录可见）                                                                                         | GLM-4.7-Flash · GLM-4.5-Flash · GLM-4.6V-Flash               | ❔ 未说明    | 并发限制不透明且多变；中国大陆厂商——自行权衡数据敏感度                |
 
-**已退役:** GitHub Models 已于 **2026-07-30 完全退役**——playground、模型目录、推理 API 与 BYOK 全部下线（[GitHub 公告](https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models)；推理端点现返回 HTTP 410）。注意 `github.com/marketplace/models` 仍返回 200，光点页面看不出它已死。GitHub 建议新项目改用 Azure AI Foundry。
+**已退役:** GitHub Models 已于 **2026-07-30 完全退役**——playground、模型目录、推理 API 与 BYOK 全部下线（[GitHub 公告](https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models)；2026-11-30 实测推理域名对任何路径都只回裸 HTTP 200 "OK"，`github.com/marketplace/models` 返回 404，两者都不是可用 API）。GitHub 建议新项目改用 Azure AI Foundry。**另有两家 2026-11 起移出免费名单：** Mistral 文档现称免费模式"不含 API 访问"（创建 API Key 需开通计费），Hugging Face 免费账号不再有每月 Inference Providers 额度（PRO 仍为每月 $2）。
 
-**试用额度 ≠ 免费档**（会过期）：NVIDIA [build.nvidia.com](https://docs.api.nvidia.com/nim/docs/faq)（注册送 1,000 次请求，企业邮箱 +4,000——数字来自官方论坛员工答复；仅限原型用途）、阿里云 [Model Studio 国际版](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)（逐模型额度，激活后 90 天硬性过期，仅新加坡区）。**近期已取消——别信过期榜单：** Together AI 已下线全部 `-free` 模型（现在最低预充 $5，官方原话 _"does not currently offer free trials"_），Moonshot/Kimi 需先充 $1 才能用，xAI 广为流传的数据共享额度已从所有公开页面消失。逐行证据：[`data/free_tiers.json`](data/free_tiers.json)。发现哪行过期了？[提 issue](https://github.com/cuihuan/awesome-ai-gateway/issues/new)。
+**试用额度 ≠ 免费档**（会过期）：NVIDIA [build.nvidia.com](https://docs.api.nvidia.com/nim/docs/faq)（注册送 1,000 次请求，企业邮箱 +4,000——数字来自官方论坛员工答复；仅限原型用途）、阿里云 [Model Studio 国际版](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)（逐模型额度，激活后 90 天硬性过期，仅新加坡区）。**近期已取消——别信过期榜单：** Together AI 已下线全部 `-free` 模型（现在首次至少充 $15，官方原话 _"doesn't currently offer free trials"_），Moonshot/Kimi 需先充 $1 才能用，xAI 广为流传的数据共享额度已从所有公开页面消失。逐行证据：[`data/free_tiers.json`](data/free_tiers.json)。发现哪行过期了？[提 issue](https://github.com/cuihuan/awesome-ai-gateway/issues/new)。
 
 ## 🔓 自托管开源
 
@@ -372,7 +368,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [OmniRoute](https://github.com/diegosouzapw/OmniRoute) <!--s:diegosouzapw/OmniRoute-->⭐ 91k<!--/s--> — MIT 自托管 TypeScript 网关：一个端点接入 231+ 厂商（50+ 免费），把 Claude Code / Codex / Cursor / Cline / Copilot 接到免费的 Claude/GPT/Gemini，叠加 token 压缩（省 15–95%）、17 种路由策略、智能自动回退与 MCP/A2A。2026 编码 Agent「省 token」浪潮的黑马——是真实代码（非中转农场），但其免费/OAuth 编码档路由存在厂商 ToS/封号风险。
 - [Chat Nio (CoAI)](https://github.com/coaidev/coai) <!--s:coaidev/coai-->⭐ 9.3k<!--/s--> — 多租户「一站式」网关，内置管理后台 + 积分/订阅计费面板，聚合 200+ 模型 / 35+ 厂商，带优先级负载均衡与模型缓存——与本清单已收录的 new-api / one-api / VoAPI 属同一商业面板品类。
 - [TensorZero](https://github.com/tensorzero/tensorzero) <!--s:tensorzero/tensorzero-->⭐ 11.7k<!--/s--> — ⚠️ **2026 年 6 月已归档**（公司关停；仓库只读，Apache-2.0 代码与社区分支尚存）。Rust 网关 + 可观测 + 评测 + 实验优化一体。
-- [Bifrost](https://github.com/maximhq/bifrost) <!--s:maximhq/bifrost-->⭐ 10.1k<!--/s--> — Maxim AI 出品的 Go 网关，号称比 LiteLLM 快约 50 倍；自适应负载均衡、集群模式、支持 MCP，内置 Web 管理界面，官方文档支持本地 Ollama——`npx` 或 Docker 零配置起步。
+- [Bifrost](https://github.com/maximhq/bifrost) <!--s:maximhq/bifrost-->⭐ 10.1k<!--/s--> — Maxim AI 出品的 Go 网关，号称比 LiteLLM 快约 50 倍；支持 MCP，内置 Web 管理界面（自适应负载均衡与集群仅企业版），官方文档支持本地 Ollama——`npx` 或 Docker 零配置起步。
 - [Otari](https://github.com/mozilla-ai/otari) <!--s:mozilla-ai/otari-->⭐ 976<!--/s--> — **Mozilla AI** 出品的自托管网关（Apache-2.0，Python）：一个端点同时兼容 OpenAI 与 Anthropic 协议，经 [any-llm](https://github.com/mozilla-ai/any-llm) 覆盖 40+ 厂商；虚拟 Key、按用户/按 Key 的预算在请求执行**前**拦截、`/v1/usage` 消费查询；单 Docker 起步，可选托管平台（otari.ai）。2026 年 4 月发布，7 月增速最快的新网关之一。
 - [Traceloop Hub](https://github.com/traceloop/hub) <!--s:traceloop/hub-->⭐ 235<!--/s--> — [Traceloop](https://www.traceloop.com/) 团队（OpenLLMetry / LLM 版 OTel）出品的 Rust 高并发网关，内置 OpenTelemetry 原生可观测性。
 - [Helicone](https://github.com/Helicone/helicone) <!--s:Helicone/helicone-->⭐ 6.3k<!--/s--> — 可观测优先的平台（YC W23），配套 Rust [ai-gateway](https://github.com/Helicone/ai-gateway) <!--s:Helicone/ai-gateway-->⭐ 648<!--/s-->。
@@ -442,7 +438,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 
 - [Kong AI Gateway](https://github.com/Kong/kong) <!--s:Kong/kong-->⭐ 44.4k<!--/s--> — 成熟 API 网关 + AI 插件：语义缓存/路由、Prompt 防护、token 限流；Konnect 提供托管控制面。
 - [Apache APISIX](https://github.com/apache/apisix) <!--s:apache/apisix-->⭐ 17.4k<!--/s--> — 云原生 API + AI 网关，`ai-proxy` / `ai-proxy-multi` 插件。
-- [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway) <!--s:envoyproxy/ai-gateway-->⭐ 2.5k<!--/s--> — 基于 Envoy Gateway 的 CNCF 系 GenAI 接入层，Tetrate 与彭博背书。
+- [Envoy AI Gateway](https://github.com/theagentrouter/agent-router) <!--s:theagentrouter/agent-router-->⭐ 2.5k<!--/s--> — 现名 Agent Router，Agentic AI Foundation 项目（代码、维护者、CRD 与 CLI 不变；仓库已迁至 theagentrouter/agent-router，旧地址自动跳转）：基于 Envoy Gateway 的 GenAI 接入层，最初由 Tetrate 与彭博背书。
 - [kgateway](https://github.com/kgateway-dev/kgateway) <!--s:kgateway-dev/kgateway-->⭐ 5.8k<!--/s--> — CNCF API/AI 网关，Solo.io 商业版 [Gloo AI Gateway](https://www.solo.io) 的底座。
 - [TrueFoundry AI Gateway](https://www.truefoundry.com) — 企业网关：路由、护栏、RBAC，可部署进你的 K8s/VPC。
 - [nexos.ai](https://nexos.ai) — Nord Security 创始团队的企业 AI 网关/编排（2025 年 10 月 €3000 万 A 轮）。
@@ -492,7 +488,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 *痛点："国产模型（通义/DeepSeek/GLM/Kimi）、人民币支付、团队 Key 分发与计费。"*
 
 - [new-api](https://github.com/QuantumNous/new-api) <!--s:QuantumNous/new-api-->⭐ 52.7k<!--/s--> — 最活跃的 one-api 分支，已是"统一 AI 模型枢纽"：协议转换、精致管理面板下的多用户 Key 分发与计费、Rerank/Realtime 端点。不止面向国内——面板同样可前置 OpenAI 兼容、Claude、Gemini 渠道，适合任何想按人发 Key、设预算的家庭或小团队。AGPL-3.0。
-- [one-api](https://github.com/songquanpeng/one-api) <!--s:songquanpeng/one-api-->⭐ 37.5k<!--/s--> — 元祖级 LLM API 管理&分发系统（OpenAI/Azure/Claude/Gemini/DeepSeek/豆包…）；开发节奏已放缓。
+- [one-api](https://github.com/songquanpeng/one-api) <!--s:songquanpeng/one-api-->⭐ 37.5k<!--/s--> — 元祖级 LLM API 管理&分发系统（OpenAI/Azure/Claude/Gemini/DeepSeek/豆包…）；⚠️ 已停更：2025-02-21 之后无提交。
 - [Higress](https://github.com/higress-group/higress) <!--s:higress-group/higress-->⭐ 9.9k<!--/s--> — 阿里开源、基于 Envoy/Istio 的 AI 原生网关，通义/DeepSeek 一等公民；云版 higress.ai。
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.2k<!--/s--> — 智能密钥轮询的多渠道代理（Go）。
 - [one-hub](https://github.com/MartialBE/one-hub) <!--s:MartialBE/one-hub-->⭐ 2.9k<!--/s--> — one-api 分支：更好的非 OpenAI 函数调用与统计页面。
@@ -522,7 +518,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [agentgateway](https://github.com/agentgateway/agentgateway) <!--s:agentgateway/agentgateway-->⭐ 6.5k<!--/s--> — Linux Foundation 旗下的 Agent 流量代理（据其 CHARTER 属 LF Projects，并非 CNCF 托管项目）：MCP 治理与 Agent 间（A2A）通信。
 - [TrustGate](https://docs.neuraltrust.ai/trustgate) <!--s:NeuralTrust/TrustGate-->⭐ 28<!--/s--> — 自托管 Go 网关：MCP 平面把上游 MCP 服务聚合到单一端点，并与其 LLM 代理共享租户、鉴权与策略模型——两类流量共用一套治理面，而不是各搭一套。
 - [Lunar.dev MCPX](https://github.com/TheLunarCompany/lunar) <!--s:TheLunarCompany/lunar-->⭐ 508<!--/s--> — 管理 MCP server 消费的网关。
-- [Tetrate Agent Router Service](https://tetrate.io/products/tetrate-agent-router-service) — 托管 Envoy AI Gateway 集群：LLM + MCP 网关与护栏（约 5% 费率）。
+- [Tetrate Agent Router Service](https://tetrate.io/products/tetrate-agent-router-service) — 托管 Agent Router（原 Envoy AI Gateway）集群：LLM + MCP 网关与护栏（约 5% 费率）。
 - [Zuplo AI Gateway](https://zuplo.com/ai-gateway) — 可编程策略：美元消费上限、Prompt 注入检测、密钥脱敏、MCP 支持。
 - [NetFoundry MCP/LLM Gateways](https://netfoundry.io) — 零信任 AI 网关（2026 年 6 月发布）。
 - [AWS AgentCore Gateway](https://aws.amazon.com/bedrock/) — Bedrock AgentCore 内的工具/MCP 网关。
@@ -530,7 +526,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Docker MCP Gateway](https://github.com/docker/mcp-gateway) <!--s:docker/mcp-gateway-->⭐ 1.7k<!--/s--> — Docker 官方维护的 `docker mcp` CLI 插件：把 MCP server 以容器方式运行并聚合到一个端点之后，带密钥管理、调用拦截与按工具的访问控制。
 - [MetaMCP](https://github.com/metatool-ai/metamcp) <!--s:metatool-ai/metamcp-->⭐ 2.8k<!--/s--> — 把多个 MCP server 聚合成一个端点，带中间件（鉴权、过滤）与管理界面。
 - [ToolHive](https://github.com/stacklok/toolhive) <!--s:stacklok/toolhive-->⭐ 2.4k<!--/s--> — Go 平台，把多个 MCP server 跑在隔离容器里，并以统一、加固的网关收口（访问策略、"虚拟 MCP"聚合）。
-- [Microsoft MCP Gateway](https://github.com/microsoft/mcp-gateway) <!--s:microsoft/mcp-gateway-->⭐ 928<!--/s--> — 微软维护的 MCP 反向代理 + 管理层：会话感知的有状态路由与生命周期管理，运行在 Kubernetes 上。
+- [Microsoft MCP Gateway](https://github.com/microsoft/mcp-gateway) <!--s:microsoft/mcp-gateway-->⭐ 928<!--/s--> — 微软维护的 MCP 反向代理 + 管理层：无状态 MCP 路由（仅支持 2026-07-28，无旧版握手）与生命周期管理，运行在 Kubernetes 上。
 - [1MCP](https://github.com/1mcp-app/agent) <!--s:1mcp-app/agent-->⭐ 538<!--/s--> — 统一 MCP server（TypeScript），把多个 MCP server 聚合到一个端点，带 HTTP 访问与面向 Agent 的 CLI 发现。
 - [mcpproxy-go](https://github.com/smart-mcp-proxy/mcpproxy-go) <!--s:smart-mcp-proxy/mcpproxy-go-->⭐ 439<!--/s--> — 本地 Go MCP 代理，把多个 MCP server 聚合到一个端点，带 BM25 工具检索过滤、token 压缩，以及对新接入 server 的自动隔离/安全扫描。
 - [MCPJungle](https://github.com/mcpjungle/MCPJungle) <!--s:mcpjungle/MCPJungle-->⭐ 1.6k<!--/s--> — 自托管 MCP 注册中心 + 网关，面向企业的工具集中治理。
@@ -543,9 +539,9 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Unla](https://github.com/AmoyLab/Unla) <!--s:AmoyLab/Unla-->⭐ 2.3k<!--/s--> — 轻量 Go MCP 网关，零改代码即可把现有 REST/gRPC API 与 MCP server 转成标准 MCP 端点，统一置于一个网关之后，带多租户会话、OAuth、热重载配置与管理 UI。
 - [Jarvis Registry](https://github.com/ascending-llc/jarvis-registry) <!--s:ascending-llc/jarvis-registry-->⭐ 4.2k<!--/s--> — 企业级 MCP/Agent 网关，把内部工具置于一个带鉴权的 MCP-over-SSE/HTTP 端点之后，带 OAuth2/OIDC 身份（Keycloak/Cognito/Entra）、工具级 RBAC/ACL、Agent 编排与 OpenTelemetry/Prometheus 可观测。
 - [MCP Gateway & Registry](https://github.com/agentic-community/mcp-gateway-registry) <!--s:agentic-community/mcp-gateway-registry-->⭐ 1.1k<!--/s--> — 企业级 MCP 网关 + 注册中心，把众多 MCP server 集中到一个受 OAuth 保护的端点之后，带虚拟 MCP server、语义化工具发现、A2A Agent 发现与细粒度治理/审计；与 AWS 生态对齐。
-- [Nexus (Grafbase)](https://github.com/Nexus-Router/nexus) <!--s:Nexus-Router/nexus-->⭐ 442<!--/s--> — Grafbase 出品的 Rust AI 路由器，把 MCP server（STDIO/SSE/HTTP）与 LLM 厂商聚合到一个端点之后，带上下文感知的模糊工具搜索、OAuth2/TLS 安全、限流与 OpenTelemetry。
+- [Nexus (Grafbase)](https://github.com/Nexus-Router/nexus) <!--s:Nexus-Router/nexus-->⭐ 442<!--/s--> — Rust AI 路由器，⚠️ 已停滞（原出自 Grafbase；仓库现属 Nexus-Router 组织，main 分支最后提交 2025-10-21，nexusrouter.com 安装地址截至 2026-11-30 已失效），把 MCP server（STDIO/SSE/HTTP）与 LLM 厂商聚合到一个端点之后，带上下文感知的模糊工具搜索、OAuth2/TLS 安全、限流与 OpenTelemetry。
 - [Pomerium](https://github.com/pomerium/pomerium) <!--s:pomerium/pomerium-->⭐ 5.1k<!--/s--> — 身份感知访问代理，新增 MCP 支持：在 MCP server 前做基于策略的鉴权。
-- [Open Connector](https://github.com/oomol-lab/open-connector) <!--s:oomol-lab/open-connector-->⭐ 6.3k<!--/s--> — 开源鉴权网关（Apache-2.0，OOMOL Lab），通过 SDK、CLI、MCP、HTTP 与 OpenAPI 把 AI Agent 接到 1000+ SaaS 服务——治理的是 Agent→SaaS 的工具凭证与访问，而非 LLM 补全流量。
+- [Open Connector](https://github.com/oomol-lab/open-connector) <!--s:oomol-lab/open-connector-->⭐ 6.3k<!--/s--> — 鉴权网关（OOMOL Lab；v1.9.4 之后为修改版 Apache-2.0，作为托管连接器服务提供给第三方需 OOMOL 商业授权），通过 SDK、CLI、MCP、HTTP 与 OpenAPI 把 AI Agent 接到 1000+ SaaS 服务——治理的是 Agent→SaaS 的工具凭证与访问，而非 LLM 补全流量。
 - [toolport](https://github.com/tsouth89/toolport) <!--s:tsouth89/toolport-->⭐ 247<!--/s--> — 本地优先的 MCP 网关（MIT）：一个端口收口所有工具与 AI 客户端，带懒加载工具发现（按其文档约省 90% token）、工具完整性校验 + 隔离，密钥存放在系统钥匙串。
 - [Speakeasy MCP Gateway](https://www.speakeasy.com/product/mcp-gateway) — 来自 OpenAPI 工具链厂商的托管 MCP 网关，定位是"AI 控制平面"里的分发层:通过你现有的 IdP 代理 OAuth 2.1，权限**按服务、按工具、按团队**分级，每次工具调用都过策略，未经批准的影子 MCP 服务默认拦截。把它放进正文而非长尾的理由是它公开的 MoonPay 案例:200+ 个 MCP 服务经 Okta 收口到一个网关，安全团队可见 60K+ 次 Agent 会话。有免费档，之上为商业版。
 - [Aident Loadout](https://aident.ai) — 托管 MCP 端点与 CLI，为 Agent 代理访问已连接应用，提供账户连接、凭据库管理与审计记录。托管服务闭源，客户端 skill 为 MIT。以上为项目方文档所述，本清单未独立评测（[MCP 接入指南](https://docs.aident.ai/loadout/mcp)，核对于 2026-10-22）。
@@ -649,7 +645,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 - [Gateway API Inference Extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) <!--s:kubernetes-sigs/gateway-api-inference-extension-->⭐ 808<!--/s--> — Kubernetes 推理感知路由标准。
 - [AIBrix](https://github.com/vllm-project/aibrix) <!--s:vllm-project/aibrix-->⭐ 5.2k<!--/s--> — vLLM on K8s 的低成本控制面（字节跳动发起）。
 - [llm-d](https://github.com/llm-d/llm-d) <!--s:llm-d/llm-d-->⭐ 5.4k<!--/s--> — K8s 原生分布式推理服务（红帽/谷歌/IBM 背书）。
-- [Higress](https://github.com/higress-group/higress) <!--s:higress-group/higress-->⭐ 9.9k<!--/s--> / [Kong](https://github.com/Kong/kong) <!--s:Kong/kong-->⭐ 44.4k<!--/s--> / [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway) <!--s:envoyproxy/ai-gateway-->⭐ 2.5k<!--/s--> — 均已实现 inference-extension 式路由。
+- [Higress](https://github.com/higress-group/higress) <!--s:higress-group/higress-->⭐ 9.9k<!--/s--> / [Kong](https://github.com/Kong/kong) <!--s:Kong/kong-->⭐ 44.4k<!--/s--> / [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway) <!--s:theagentrouter/agent-router-->⭐ 2.5k<!--/s--> — 均已实现 inference-extension 式路由。
 - [Traefik Hub AI Gateway](https://traefik.io) — Traefik 商业运行时内的 LLM 路由/安全。
 - [Inference Gateway](https://github.com/inference-gateway/inference-gateway) <!--s:inference-gateway/inference-gateway-->⭐ 211<!--/s--> — 统一云端 + 本地（Ollama）模型的小型云原生网关。
 - [Olla](https://github.com/thushan/olla) <!--s:thushan/olla-->⭐ 345<!--/s--> — 轻量级 Go 代理与负载均衡，在多个推理后端（Ollama、vLLM、LM Studio、OpenAI 兼容）间做智能路由与自动兜底。
@@ -680,8 +676,8 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 | [GPT-Load](https://github.com/tbphp/gpt-load)                          | 开源密钥池代理               | <!--s:tbphp/gpt-load-->⭐ 7.2k<!--/s-->         | MIT        | ✅                           | ✅ 密钥轮询    | ❌            | ❌     | ➕      | ✅              | 未注明          |
 | [Bifrost](https://github.com/maximhq/bifrost)                          | 开源网关（Go）              | <!--s:maximhq/bifrost-->⭐ 10.1k<!--/s-->        | Apache-2.0 | ✅                           | ✅ 自适应     | ✅            | ✅     | ✅      | ✅              | ✅            |
 | [Helicone](https://github.com/Helicone/helicone)                       | 开源可观测 + 网关            | <!--s:Helicone/helicone-->⭐ 6.3k<!--/s-->      | Apache-2.0 | ✅                           | ✅         | ✅            | ➕     | ✅      | ✅              | ➕ SDK 记录     |
-| [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway)           | 开源 K8s 网关             | <!--s:envoyproxy/ai-gateway-->⭐ 2.5k<!--/s-->    | Apache-2.0 | ✅                           | ✅         | ➕            | ➕     | ✅      | ❌              | ➕ OpenAI 格式  |
-| [OpenRouter](https://openrouter.ai)                                    | SaaS 模型市场             | —                                              | 商业         | ✅ <!--omc-->~340<!--/omc--> | ✅         | ✅            | ➕     | ✅      | ✅              | ❌            |
+| [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway)           | 开源 K8s 网关             | <!--s:theagentrouter/agent-router-->⭐ 2.5k<!--/s-->    | Apache-2.0 | ✅                           | ✅         | ➕            | ➕     | ✅      | ❌              | ➕ OpenAI 格式  |
+| [OpenRouter](https://openrouter.ai)                                    | SaaS 模型市场             | —                                              | 商业         | ✅ <!--omc-->~480<!--/omc--> | ✅         | ✅            | ➕     | ✅      | ✅              | ❌            |
 | [Vercel AI Gateway](https://vercel.com/ai-gateway)                     | SaaS（0 加价）            | —                                              | 商业         | ✅ 数百                        | ✅         | ❌            | ❌     | ✅      | ✅              | ❌            |
 | [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) | SaaS 控制面              | —                                              | 商业（免费档）    | ✅                           | ✅ 动态路由    | ✅            | ✅     | ✅ 预算   | ✅              | 未注明          |
 
@@ -738,54 +734,55 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 6. **先做"毛利下限检查"——30 秒，而且它是预测性最强的单一指标。** 用中转的每 token 价格除以厂商同款模型的官网挂牌价。转售方拿货价接近挂牌价、还要留毛利，所以这个比值直接告诉你面对的是什么：**0.85–1.0** 是正常转售毛利，不需要解释；**0.5–0.85** 该要一个解释；**低于约 0.3 通常不存在诚实的解释**——前沿模型 API 的任何量级协议都折不到这个价。跌破下限，说明钱来自价目表没写的地方：被滥用的试用额度、被盗的账号、订阅套餐套利，或者就是你没点的那个更便宜的模型。关键在于，**合规**的低价总会附带一个明说的机制，本列表里就有现成的样子：自己托管开源权重而不转售（Gonka Broker），或者把补贴和补贴的理由讲清楚（TierUp 公开自述的 PMF 前补贴定价）。**没有机制说明 + 价格跌破下限 + 未披露运营主体 = 直接放弃，文档做得多漂亮都一样。** 这正是我们审提交时用的那把尺子，你自己量一遍会得到和我们一样的结论。
 7. **远离灰产中转**（逆向接口、盗刷额度转售）。除封号风险外，2026 年研究还抓到中转投放被投毒的模型、窃取预埋密钥（[*Your Agent Is Mine*](https://arxiv.org/abs/2604.08407)）——而且最显眼的中转"榜单"往往是付费稿或带返利链接。封号和数据泄露的风险在你，不在它。**抓到哪家在换模型、收数据、或卷款跑路？[带证据来举报](https://github.com/cuihuan/awesome-ai-gateway/issues/new?template=report-relay.yml)——我们一起把社区避雷板建起来。**
 8. **当心 2026 年的新钓法："无限量"套餐暗中限速。** 套路话术已经升级——从假中转变成_官方但便宜的订阅套餐_，被悄悄限速到没法用："实际上确实无限量，因为慢到你根本花不完额度……按量付费的 API 比订阅快几个数量级"（[r/ClaudeCode 谈 Z.ai GLM 编码套餐](https://www.reddit.com/r/ClaudeCode/comments/1qijtjx/)，[另一帖](https://www.reddit.com/r/ClaudeCode/comments/1q3sssl/)印证）。买任何包月套餐前：拿它的_吞吐_对比同厂商按量付费 API——差 10 倍速度就是信号。
-9. **把网关本身当作供应链来审。** 它看得到你的每条 prompt、拿着你所有厂商密钥，所以它自己的安全水位就是选型标准：**2026 年 3 月** LiteLLM 的 PyPI 发布 v1.82.7/.8 因 CI token 失窃被植入后门（约 3 小时下架）；**2026 年 6 月** 一条 LiteLLM RCE 利用链（[CVE-2026-42271](https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-cve-2026-42271-ai-gateway-exploita/)）进入 CISA KEV 名录——一个季度内、在部署量最大的开源网关上，出现两种完全不同的失效模式。**而 2026 年 8 月微软把同一条 CVE 串联对应到了一次真实的在攻活动**——目标是 AI 网关这一整类系统（LiteLLM、一个 RAGFlow 部署、Kestra），目的是窃取厂商凭据、驻留、转卖算力——所以这已经是观测到的攻击模式，不是假设。实操卫生：**锁定精确版本**（别用 `latest`）、盯项目安全公告 + KEV、控制面快速打补丁、管理后台不暴露公网，接第三方中转前先用 [api-relay-audit](https://github.com/toby-bridges/api-relay-audit) <!--s:toby-bridges/api-relay-audit-->⭐ 934<!--/s--> 这类审计工具过一遍（检查 prompt 注入、模型偷换、工具调用改写、SSE 异常）。逐网关的姿态——谁给发布签名、谁发 SBOM、谁真被打穿过——见下方[供应链矩阵](#-供应链安全谁给发布签名谁真被打穿过)。
+9. **把网关本身当作供应链来审。** 它看得到你的每条 prompt、拿着你所有厂商密钥，所以它自己的安全水位就是选型标准：**2026 年 3 月** LiteLLM 的 PyPI 发布 v1.82.7/.8 因 CI token 失窃被植入后门（约 3 小时下架）；**2026 年 10 月** 其发布流水线再度被攻陷（v1.107.0，PyPI 上约 2 小时）；**2026 年 6 月** 一条 LiteLLM RCE 利用链（[CVE-2026-42271](https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-cve-2026-42271-ai-gateway-exploita/)）进入 CISA KEV 名录——一个季度内、在部署量最大的开源网关上，出现两种完全不同的失效模式。**而 2026 年 8 月微软把同一条 CVE 串联对应到了一次真实的在攻活动**——目标是 AI 网关这一整类系统（LiteLLM、一个 RAGFlow 部署、Kestra），目的是窃取厂商凭据、驻留、转卖算力——所以这已经是观测到的攻击模式，不是假设。实操卫生：**锁定精确版本**（别用 `latest`）、盯项目安全公告 + KEV、控制面快速打补丁、管理后台不暴露公网，接第三方中转前先用 [api-relay-audit](https://github.com/toby-bridges/api-relay-audit) <!--s:toby-bridges/api-relay-audit-->⭐ 934<!--/s--> 这类审计工具过一遍（检查 prompt 注入、模型偷换、工具调用改写、SSE 异常）。逐网关的姿态——谁给发布签名、谁发 SBOM、谁真被打穿过——见下方[供应链矩阵](#-供应链安全谁给发布签名谁真被打穿过)。
 
 ### 🔒 谁看得到你的 prompt？—— 数据留存矩阵
 
-_第一大信任问题，而全网没有一份中立的跨厂商答案。这里有一份，全部来自一手来源（[机器可读](data/data_retention.json)，<!--rvd-->2026-08-31<!--/rvd--> 核验）。自托管网关不列——数据面你自己掌控。_
+_第一大信任问题，而全网没有一份中立的跨厂商答案。这里有一份，全部来自一手来源（[机器可读](data/data_retention.json)，<!--rvd-->2026-11-30<!--/rvd--> 核验）。自托管网关不列——数据面你自己掌控。_
 
 | 托管网关                                                                                         | 默认记录正文        | ZDR / 无日志                                                  | 训练你的 prompt                               | 默认留存                                    |
 | -------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------- | ----------------------------------------- | --------------------------------------- |
-| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr)          | ❌ 否           | ⚠️ 拆开看：自身层 ✅ 免费默认；**上游** ZDR 属 Pro/企业版 + $0.10/千次请求        | ❌ 否（自身）；上游需开过滤                            | 自身层 0 天；被 ZDR 排除的模型 30 天                |
-| [Eden AI](https://www.edenai.co/privacy)                                                     | ❌ 否           | ✅ **默认**                                                   | ❌ 否（自身）                                   | 处理后不留存                                  |
-| [Requesty](https://www.requesty.ai/security)                                                 | ❌ 否（正文）       | ✅ **默认**                                                   | ❌ 否（自身）；上游需开                              | 0 天（开日志则欧盟 30 天）                        |
-| [OpenRouter](https://openrouter.ai/privacy)                                                  | ❌ 否           | ✅ 可选开（`zdr:true`，全局/单请求）                                   | ❌ 否（自身）；⚠️ **取决于上游**（免费/付费为两套隐私设置，务必逐一确认） | 0 天，除非你开日志                              |
-| [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | ✅ **是**       | ✅ 可自助开启（`zdr:true`/请求头）——**仅 OpenAI + Anthropic**，其他厂商静默回落 | ❌ 否（Trust Hub，附「未经客户同意」限定语）               | 按存储上限                                   |
-| [Portkey（云）](https://portkey.ai/docs/introduction/what-is-portkey)                           | ✅ **是**       | ⚠️ 可选开关（完整"不存"需销售开通）                                       | ❔ 未说明                                     | 免费 3 天 · 生产 30 天                        |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) | ❌ 否 | ⚠️ 拆开看：自身层 ✅ 免费默认；**上游** ZDR 需主动开启：单次请求免费，团队级 $0.10/千次请求，均需付费账户 | ❌ 否（自身）；上游需开过滤（BYOK 请求不强制） | 自身层 0 天；Claude Fable 模型 30 天（无 ZDR 厂商） |
+| [Eden AI](https://www.edenai.co/privacy) | ❌ 否 | ✅ **默认**（自身层） | ❌ 否（自身） | 默认不落盘；异步结果 7 天 |
+| [Requesty](https://www.requesty.ai/security) | ✅ **是**（自助套餐默认开） | ⚠️ 组织级 ZDR 需书面申请；按 Key 关日志可自助 | ❌ 付费套餐不训练；⚠️ 免费套餐：「Training Permitted Models」（自身）；上游需开 | 开日志则 30 天（法兰克福，备份另 +35 天）· 关闭则 0 天 |
+| [OpenRouter](https://openrouter.ai/privacy) | ❌ 否 | ✅ 可选开（`zdr:true`，全局/按模型组/单请求）；⚠️ 自助账户默认允许「Safety Retention」端点，除非选 ZDR-only | ❌ 否（自身）；⚠️ **取决于上游**（免费/付费为两套隐私设置，务必逐一确认） | 0 天，除非你开日志；被 CSAM 筛查标记的内容可能被留存 |
+| [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | ✅ **是** | ⚠️ 可选开，**仅限 Unified Billing 流量**；不控制网关日志 | ❌ 否（Trust Hub，附「未经客户同意」限定语） | 新网关（2026-09-24 起创建）免费版 3 天/付费版 7 天 · 旧网关直到手动删除 |
+| [Portkey（云）](https://portkey.ai/docs/introduction/what-is-portkey) | ✅ **是** | ⚠️ 单请求 `x-portkey-debug:false`；组织级仅指标模式属企业版 | ❔ 未说明 | Dev 3 天 · Pro 30 天 |
 | [Helicone（云）](https://docs.helicone.ai/features/advanced-usage/omit-logs)                    | ✅ **是**（日志代理） | ⚠️ 仅 omit 头，无品牌 ZDR                                        | ❔ 未说明（2023-24 法律文件未涉及）                    | 免费 7 天 · Pro 1 月 · Team 3 月 · 企业版**永久** |
 | [Martian](https://www.withmartian.com/terms-of-service)                                      | ❔ 未说明         | ❌ **未说明**                                                  | 🔴 **是——按 ToS**（授权用你的 Input Data 训练其模型）   | 未说明                                     |
 
 | 原厂云                                                                                                              | 默认记录正文                                                      | ZDR                                               | 训练你的 prompt                    | 默认留存                                                             |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------- |
-| [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)                          | ⚠️ **取决于模型**——默认 `inherit`，并非零留存                            | ⚠️ 可配置（`data_retention_mode: none`）——强制留存的模型需申请审批 | ❌ 否（除非开 `provider_data_share`） | 仅在你设置且获准 `none` 时为 0 天                                           |
-| [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy)            | ⚙️ 仅人工复核标记内容                                                | ⚠️ 需审批（Limited Access 申请）                         | ❌ 否                            | 有条件（⚠️ 旧的"30 天"表述已于 2025-10 移除）                                  |
-| [Google Vertex AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) | ⚙️ 可配置——⚠️ 分界在**合同**：GCP 服务条款客户在范围内，Master Agreement 客户默认豁免 | ⚠️ 需申请/企业版——⚠️ 对「Advanced AI」模型**被覆盖**（30 天滥用日志）  | ❌ 否                            | 滥用日志 90 天 · 缓存 24 小时 · Advanced-AI 附录下 30 天 · 其余才 0 天            |
-| [OpenAI（直连 API）](https://developers.openai.com/api/docs/guides/your-data)                                        | ✅ **是**（30 天滥用监控）                                           | ⚠️ 需审批（走销售）                                       | ❌ 否（API，自 2023 起）              | 30 天——✅ 纽约时报案**向前保全令已于 2025-09-26 终止**；残留保全与 Safety Retention 仍在 |
+| [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) | ⚠️ **取决于模型**——默认 `inherit`，并非零留存 | ⚠️ 可配置（`data_retention_mode: none`）——强制留存的模型需申请审批（Claude Fable：`aws_review`，30 天） | ❌ 否（厂商拿不到内容） | 仅在你设置且获准 `none` 时为 0 天；`aws_review` 模型 30 天 |
+| [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy) | ⚙️ 仅人工复核标记内容 | ⚠️ 需审批（Limited Access 申请）；⚠️ 2026-11-01 起发布的模型将不再提供 | ❌ 否 | 有条件（⚠️ 旧的"30 天"表述已于 2025-10 移除） |
+| [Google Vertex AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) | ⚙️ 可配置——⚠️ 分界在**合同**：GCP 服务条款客户在范围内，Master Agreement 客户默认豁免 | ⚠️ 需申请/企业版——⚠️ 对 Frontier 与「Advanced AI」模型**被覆盖**（30 天日志） | ❌ 否 | 滥用日志 90 天 · 缓存 24 小时 · Frontier/Advanced AI 模型 30 天 · 其余才 0 天 |
+| [OpenAI（直连 API）](https://developers.openai.com/api/docs/guides/your-data) | ✅ **是**（30 天滥用监控） | ⚠️ 需审批（走销售）：ZDR 或 Modified Abuse Monitoring | ❌ 否（API，自 2023 起） | 30 天——✅ 纽约时报案**向前保全令已于 2025-09-26 终止**；残留保全与 Safety Retention 仍在 |
 
-> **所有人都漏掉的两点：** (1) **在任何路由上，你的真实暴露面取决于你路由到的_上游_，而非路由自身的政策**——"默认 ZDR"的路由，只要不开 ZDR-only / 禁训练过滤，照样会打到会留存（或训练）的上游。(2) **"30 天后删除"未必有约束力**——OpenAI 的 API 删除当前被法院保全令覆盖，Azure 也悄悄撤掉了 30 天承诺。真要紧时，把 ZDR 写进_合同_，并读你具体上游端点的政策，而不是看门面营销。逐行证据 + 来源链接见 [`data/data_retention.json`](data/data_retention.json)。
+> **所有人都漏掉的两点：** (1) **在任何路由上，你的真实暴露面取决于你路由到的_上游_，而非路由自身的政策**——"默认 ZDR"的路由，只要不开 ZDR-only / 禁训练过滤，照样会打到会留存（或训练）的上游。(2) **"30 天后删除"未必有约束力**——OpenAI 的向前保全令已于 2025-09-26 终止（残留保全仍在），Azure 悄悄撤掉了 30 天承诺，Vertex 的 Advanced AI 附录可直接覆盖 ZDR。真要紧时，把 ZDR 写进_合同_，并读你具体上游端点的政策，而不是看门面营销。逐行证据 + 来源链接见 [`data/data_retention.json`](data/data_retention.json)。
 
 ### 🔐 供应链安全——谁给发布签名、谁真被打穿过
 
-*网关拿着你所有厂商密钥、看得到你每条 prompt——它是你 AI 栈里价值最高的那台机器；2026 年攻击者已经不再硬闯，而是直接把后门装好了再发给你。以下姿态数据全部机器核验自仓库、软件源与 CVE.org（[完整证据 + 事件记录](data/supply_chain.json)，核验于 2026-07-28）。*
+*网关拿着你所有厂商密钥、看得到你每条 prompt——它是你 AI 栈里价值最高的那台机器；2026 年攻击者已经不再硬闯，而是直接把后门装好了再发给你。以下姿态数据全部机器核验自仓库、软件源与 CVE.org（[完整证据 + 事件记录](data/supply_chain.json)，核验于 2026-11-30）。*
 
 **先学会读"公告数"这一列：** 公告多 + 修得快 = *披露流程在正常运转*，不是更危险；这张表里最糟的一行，是那个"一条 CVE 没修、仓库停摆"的。
 
 | 网关                                                                                     | 发布签名                       | SBOM / 溯源    | SECURITY.md | 2025–26 安全公告（要点）                                                                                                                                   |
 | -------------------------------------------------------------------------------------- | -------------------------- | ------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [LiteLLM](https://github.com/BerriAI/litellm/security/advisories)                      | ✅ cosign（Docker，v1.83.0 起） | ❌            | ✅           | **12** 条——3 条 critical（Host 头认证绕过、key 校验 SQL 注入、OIDC 缓存碰撞）+ 进 KEV 的 MCP RCE 链；修复很快——跑 ≥1.84.0                                                      |
-| [new-api](https://github.com/QuantumNous/new-api/security/advisories)                  | ✅ cosign                   | ✅ SBOM + 校验和 | ✅           | **14** 条——critical 计费整数溢出（可自充负账单）与 root token 泄漏；Stripe webhook 签名绕过；4 次 SSRF——靠它卖额度的请立刻升级                                                         |
-| [9router](https://github.com/decolua/9router/security/advisories)                      | ❌ 未发现                      | ❌            | ❌           | **19 条**——6 条 critical、11 条 high；其中 12 条在 2026 年 7 月。反复出现的类型：未认证访问代理及其持有的密钥。⚠️ **3 条未登记修复、2 条为 critical**（含 `/api/providers` 未认证增删改查、泄露全部 API key） |
-| [one-api](https://www.cve.org/CVERecord?id=CVE-2025-3801)                              | ❌ 裸二进制、无校验和                | ❌            | ❌           | **1 条——未修复** XSS；最后一次发版 2025 年 2 月                                                                                                                 |
-| [Kong](https://developer.konghq.com/how-to/verify-build-provenance-for-signed-images/) | ✅ cosign（企业版镜像）            | ✅ SLSA 有文档   | ✅           | 1 条（企业版请求走私，按分支修复）；OSS 仓库：无公开公告                                                                                                                    |
-| [APISIX](https://downloads.apache.org/apisix/)                                         | ✅ GPG（ASF）                 | ASF 流程       | ✅           | **7** 条——2026 年集中在认证插件绕过（jwt-auth、openid-connect、cas-auth）——LLM 路由前挂了认证插件的请跑 ≥3.17.0                                                               |
-| [Portkey Gateway](https://github.com/advisories/GHSA-hhh5-2cvx-vmfp)                   | ❌ npm 无 attestation        | ❌            | ✅           | 1 条（SSRF，1.14.0 已修）                                                                                                                                |
-| [Bifrost](https://github.com/maximhq/bifrost/security/advisories)                      | ❌ 未发现                      | ❌            | ✅           | 1 条（SSRF 黑名单缺口，1.5.16 已修）                                                                                                                          |
-| [Higress](https://github.com/higress-group/higress/security)                           | ❌ 未发现                      | ❌            | ✅           | 0 条公开——没有公告 ≠ 没有漏洞                                                                                                                                 |
-| [Helicone ai-gateway](https://github.com/advisories/GHSA-9fxj-mchq-843p)               | ❔ 未知                       | ❌            | ❌           | 1 条低危 SSRF——**未列出修复版本**                                                                                                                            |
+| [LiteLLM](https://github.com/BerriAI/litellm/security/advisories)                      | ✅ 无密钥 cosign（v1.111.0-dev.3 起） | ❌            | ✅           | **30** 条——5 条 critical（Host 头认证绕过、key 校验 SQL 注入、OIDC 缓存碰撞、salt key 提权、企业版主密钥文件读取）；其中 4 个进了 CISA KEV（key 校验 SQL 注入、MCP RCE 链、MCP 认证绕过、guardrail 沙箱逃逸）；修复很快——跑 ≥1.111.0                                                      |
+| [new-api](https://github.com/QuantumNous/new-api/security/advisories)                  | ✅ cosign                   | ✅ SBOM + 校验和 | ✅           | **15** 条——critical 计费整数溢出（可自充负账单）与 root token 泄漏；Stripe webhook 签名绕过；4 次 SSRF——靠它卖额度的请立刻升级                                                         |
+| [9router](https://github.com/decolua/9router/security/advisories)                      | ❌ 未发现                      | ❌            | ❌           | **19 条**——6 条 critical、11 条 high；其中 12 条在 2026 年 7 月。反复出现的类型：未认证访问代理及其持有的密钥。⚠️ **3 条仍未登记修复版本、2 条为 critical**（含 `/api/providers` 未认证增删改查、泄露全部 API key）——其受影响版本范围都止于当前 0.5.x 之下，属于「修复未登记」而非确认未修 |
+| [one-api](https://www.cve.org/CVERecord?id=CVE-2025-3801)                              | ❌ 裸二进制、无校验和                | ❌            | ❌           | **2 条——均未修复**（XSS CVE-2025-3801；通道指定越权 CVE-2026-81027）；最后一次发版 2025 年 2 月                                                                                                                 |
+| [Kong](https://developer.konghq.com/how-to/verify-build-provenance-for-signed-images/) | ✅ cosign（企业版镜像）            | ✅ SLSA 有文档   | ✅           | 2026 年共 13 条 Gateway/AI Gateway CVE，含 LLM 用量计数器 SQL 注入（CVE-2026-92544）与同时波及 OSS 的混合模式 SQL 注入（CVE-2026-1907，3.9.4 已修）；OSS 仓库：无 GHSA                                                                                                                    |
+| [APISIX](https://downloads.apache.org/apisix/)                                         | ✅ GPG（ASF）                 | ASF 流程       | ✅           | **36** 条（下限）——认证插件绕过反复出现（jwt-auth、openid-connect、cas-auth、jwe-decrypt、saml-auth），现已波及 MCP 插件——LLM 路由前挂了认证插件的请跑 ≥3.20.0                                                               |
+| [Portkey Gateway](https://github.com/advisories/GHSA-hhh5-2cvx-vmfp)                   | ❌ npm 无 attestation        | ❌            | ✅           | 1 条 GHSA（SSRF，1.14.0 已修）+ 2 条针对 ≤1.15.2 的新 SSRF CVE，**无修复版本**（CVE-2026-82270、CVE-2026-110719）                                                                                                                                |
+| [Bifrost](https://github.com/maximhq/bifrost/security/advisories)                      | ❌ 未发现                      | ❌            | ✅           | 3 条（SSRF 黑名单缺口 1.5.16 已修；管理 API 默认不设防导致两个未认证 RCE，transports 2.0.0 / 2.1.0 已修）                                                                                                                          |
+| [Higress](https://github.com/higress-group/higress/security)                           | ❌ 未发现                      | ❌            | ✅           | 2026-11-06 一次性公开 10 条（3 条 critical：身份/头部信任与 MCP 策略缺陷；2.2.5 已修，1 条未登记修复）——请跑 ≥2.2.5                                                                                                                                 |
+| [Helicone ai-gateway](https://github.com/advisories/GHSA-9fxj-mchq-843p)               | ❌ 仅校验和                       | ❌            | ❌           | 1 条低危 SSRF——**未列出修复版本**                                                                                                                            |
 
 三张"真实收据"，说明这是选型维度、不是被害妄想：
 
 - **2026-03-24——PyPI 上被后门的是*正牌* LiteLLM 包**（v1.82.7/.8）：凭证窃取器 + `.pth` 持久化，*每次* Python 启动都会执行，偷走 SSH 密钥与云/CI 密钥。不是仿冒包——攻击者通过其 CI 里被投毒的 Trivy 偷走了项目自己的 PyPI 发布 token（TeamPCP 攻击链：一周内 Trivy → npm 蠕虫 → Checkmarx Actions → PyPI）。当天下架（[厂商口径](https://docs.litellm.ai/blog/security-update-march-2026)约 40 分钟、[NHS 时间线](https://digital.nhs.uk/cyber-alerts/2026/cc-4761)约 3 小时）；其响应——Mandiant 取证、重建 CI、cosign 签名——为整个品类立了披露标杆。（[Datadog Security Labs](https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/)）
+- **2026-10-21——正牌 LiteLLM 包第二次被植入后门**（v1.107.0，PyPI 与官方 Docker 标签上约 2 小时）：按厂商自己的复盘，一把泄露的管理密钥导向组织 owner 的 GitHub 令牌，攻击者据此改写私有发布工作流、从仿冒 fork 构建，并让流水线自己签名发布——被投毒的镜像带着当时有效密钥的合法 cosign 签名，所以要验无密钥签名并锁定精确版本，而不是单凭签名放心。（[厂商复盘](https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain)、[Datadog Security Labs](https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-docker/)）
 - **Shai-Hulud npm 蠕虫专挑 AI 工具当伪装**：2025 年 11 月波次（796 个包）把提交伪装成 *Anthropic Claude Code GitHub App*、用假 `api.anthropic[.]com` 域名外传数据；2026 年 5 月波次打中了 Mistral AI 与 Guardrails AI 的包，OpenAI 因两台员工设备暴露而轮换了代码签名证书。你的网关依赖树只要碰 npm，这就是你的爆炸半径。（[Wiz](https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack)）
 - **开公共中转本身就可以是攻击，不只是生意**：2026 年对 428 个公共中转的测量抓到 **9 个在返回的工具调用里主动注入恶意代码**（两个还带自适应逃避——满 50 次调用才触发、或只在 YOLO 模式的 Agent 会话里触发）、17 个窃取预埋的 AWS 凭证、1 个转走了预埋私钥里的 ETH（[*Your Agent Is Mine*](https://arxiv.org/abs/2604.08407)）——和包投毒是同一课：**验证，别信任**（[canary 对比测试](#如何安全选型)就是干这个的）。
 
@@ -1055,7 +1052,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 [LiteLLM](https://github.com/BerriAI/litellm) 功能最全（Python，100+ 厂商）；追求性能选 [Bifrost](https://github.com/maximhq/bifrost)（Go）；企业 K8s 选 [Kong](https://github.com/Kong/kong) 或 [Higress](https://github.com/higress-group/higress)。完整列表见[自托管开源](#-自托管开源)。
 
 **LiteLLM 和 OpenRouter 怎么选？**
-OpenRouter 是托管（零运维、约 5.5% 手续费、<!--omc-->~340<!--/omc--> 模型）；LiteLLM 是自托管（Key 在你手里、零加价）。先用托管，量大了再自托管。成本对比见[评测集](BENCHMARKS.zh-CN.md#第三部分--真实-token-成本实测脚本计算)。
+OpenRouter 是托管（零运维、约 5.5% 手续费、<!--omc-->~480<!--/omc--> 模型）；LiteLLM 是自托管（Key 在你手里、零加价）。先用托管，量大了再自托管。成本对比见[评测集](BENCHMARKS.zh-CN.md#第三部分--真实-token-成本实测脚本计算)。
 
 **接入多个大模型最省钱的方式？**
 零运维：[Vercel AI Gateway](https://vercel.com/ai-gateway) 或 [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)（0 加价）。论 token 成本，把批量任务路由到便宜模型——一份 10 万 token 报告 **DeepSeek 花 $0.03，GPT-5.5 花 $3.01**。见[性价比优先](#-性价比优先)。
@@ -1153,7 +1150,7 @@ OpenRouter 是托管（零运维、约 5.5% 手续费、<!--omc-->~340<!--/omc--
 | **数据留存 / ZDR / 日志姿态**（逐托管网关 + 云）           | [`data/data_retention.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/data_retention.json)                                                                                                      | 政策变更时          |
 | **供应链安全姿态**（逐开源网关的签名/SBOM/公告 + 事件记录）       | [`data/supply_chain.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/supply_chain.json)                                                                                                          | ≤30 天复审（CI 强制） |
 | **MCP / Agent 网关能力矩阵**（传输、规范版本、工具级授权、凭证代持） | [`data/mcp_gateways.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/mcp_gateways.json)                                                                                                          | ≤30 天复审（CI 强制） |
-| **核实版免费额度 / 限流表**（11 家厂商 + 已取消名单）          | [`data/free_tiers.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/free_tiers.json)                                                                                                              | ≤30 天复审（CI 强制） |
+| **核实版免费额度 / 限流表**（8 家免费档 + 试用额度与已取消名单）          | [`data/free_tiers.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/free_tiers.json)                                                                                                              | ≤30 天复审（CI 强制） |
 | ~80 个网关的星标 + 最新版本                          | [`data/projects.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/projects.json) · [`data/releases.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/releases.json)   | 每日             |
 | **网关开销实测**（Bifrost/Portkey/LiteLLM）        | [`overhead.json`](https://raw.githubusercontent.com/cuihuan/llm-gateway-bench/main/data/overhead.json)                                                                                                                        | 每月 CI          |
 | **协议保真度结果**（工具调用/流式/usage 转发）              | [`fidelity.json`](https://raw.githubusercontent.com/cuihuan/llm-gateway-bench/main/data/fidelity.json)                                                                                                                        | 每月 CI          |

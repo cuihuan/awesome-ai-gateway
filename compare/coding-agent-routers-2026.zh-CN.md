@@ -2,7 +2,7 @@
 
 *更新于 2026-07-27 · [Awesome AI Gateway](../README.zh-CN.md) 的一部分——唯一带[可复算成本基准](../BENCHMARKS.zh-CN.md)和诚实安全记分卡的 AI 网关榜单。[⭐ 点个 Star](https://github.com/cuihuan/awesome-ai-gateway)。*
 
-> 📊 **关键数字** · 省钱的来源不是路由器本身——同一个编码 Agent 会话,换个模型成本就从 **$0.021 到 $1.75**,差 **~83 倍**([实测](../BENCHMARKS.zh-CN.md),单测脚本可复算)。风险的来源也不是路由器的牌子,而是**机制**:自带 API key(BYOK)是官方支持的用法;把自己订阅的 OAuth 路由给第三方工具,**Anthropic 自 2026-02-20 起明确禁止**([政策变更](https://alternativeto.net/news/2026/2/anthropic-officially-bans-using-subscription-authentication-for-third-party-claude-use));而拼车倒卖订阅额度,正是 Anthropic 明说在主动封禁的行为([2026-02-19 澄清](https://piunikaweb.com/2026/02/19/anthropic-claude-max-ban-agent-sdk-clarification/))。
+> 📊 **关键数字** · 省钱的来源不是路由器本身——同一个编码 Agent 会话,换个模型成本就从 **$0.075 到 $1.75**,差 **~23 倍**([实测](../BENCHMARKS.zh-CN.md),单测脚本可复算)。风险的来源也不是路由器的牌子,而是**机制**:自带 API key(BYOK)是官方支持的用法;把自己订阅的 OAuth 路由给第三方工具,**Anthropic 自 2026-02-20 起明确禁止**([政策变更](https://alternativeto.net/news/2026/2/anthropic-officially-bans-using-subscription-authentication-for-third-party-claude-use));而拼车倒卖订阅额度,正是 Anthropic 明说在主动封禁的行为([2026-02-19 澄清](https://piunikaweb.com/2026/02/19/anthropic-claude-max-ban-agent-sdk-clarification/))。
 
 重度 Claude Code / Codex / Cursor 用户迟早会去找路由器——claude-code-router、OmniRoute、9router、CLIProxyAPI、sub2api、opencodex、freellmapi——问的都是同两个问题:到底能省多少?**会不会封我号?** 诚实的答案几乎完全取决于工具用的是三种机制中的哪一种,而不是它有多少 star。下面按每个工具**自己 README 的原文**分类,配上真实的 ToS 条款和有日期的封号报告——不凭感觉。
 
@@ -60,7 +60,7 @@
 | sub2api | 无省钱数字——卖点是池化额度拼车 | 无记录 |
 | opencodex | 无省钱数字 | 无记录 |
 
-再看本仓库自己的单测基准怎么说:**同一个编码 Agent 会话**(输入 50K / 输出 20K / +30K 思考),DeepSeek V4-Flash 花 **$0.021**,GPT-5.5 花 **$1.75**——**约 83 倍**([Part 3.3](../BENCHMARKS.zh-CN.md))。按每美元能力算,**DeepSeek V4 Pro 在 SWE-bench Verified 上追平 Gemini 3.1 Pro(80.6%),价格约 1/11**;95% 天花板模型的价格约是"最便宜且过 80%"模型的 46 倍。换句话说:**用一个普普通通的第 1 档 BYOK 路由器做模型选择,就能拿到这些工具宣传的绝大部分省钱——ToS 风险为零。** 如果要把 Claude Code 跨格式路由到 OpenAI 风格上游,选实测扛得住协议翻译的网关:我们的[独立保真度测试](../BENCHMARKS.zh-CN.md)里 LiteLLM 和 Bifrost 都是 3/3(工具调用 + 流式 + usage);记得锁版本。
+再看本仓库自己的单测基准怎么说:**同一个编码 Agent 会话**(输入 50K / 输出 20K / +30K 思考),DeepSeek V4-Flash 花 **$0.075**,GPT-5.5 花 **$1.75**——**约 23 倍**([Part 3.3](../BENCHMARKS.zh-CN.md))。按每美元能力算,**DeepSeek V4 Pro 在 SWE-bench Verified 上追平 Gemini 3.1 Pro(80.6%),价格约 1/11**;95% 天花板模型的价格约是"最便宜且过 80%"模型的 46 倍。换句话说:**用一个普普通通的第 1 档 BYOK 路由器做模型选择,就能拿到这些工具宣传的绝大部分省钱——ToS 风险为零。** 如果要把 Claude Code 跨格式路由到 OpenAI 风格上游,选实测扛得住协议翻译的网关:我们的[独立保真度测试](../BENCHMARKS.zh-CN.md)里 LiteLLM 和 Bifrost 都是 3/3(工具调用 + 流式 + usage);记得锁版本。
 
 ## 我们会怎么选
 

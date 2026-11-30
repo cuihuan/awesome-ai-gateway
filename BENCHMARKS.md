@@ -25,41 +25,41 @@ Every number here is **sourced and dated**. Cost cells are *computed* from a pub
 
 How capable is each model? These are the most-cited public benchmarks as of the review date. **Read them with the [caveats](#methodology--caveats)** — leaderboards get gamed and contaminated; pair them with the human-preference Arena and the real-world cost tables below.
 
-Ranked by the **Artificial Analysis Intelligence Index** (the most-cited one-number composite), on the current **v4.1** scale (rebased 2026-06-15, re-weighted toward agentic work — scores sit ~5 points below v4.0, so **never compare across scales**). Sourcing is deliberately single-source per column: GPQA♦ and HLE are AA's own independent runs; SWE-bench Verified is the independent [BenchLM](https://benchlm.ai/benchmarks/sweVerified) harness (board dated 2026-07-27) — where a vendor card claims a score but the independent board doesn't carry the model, we show `—`, not the vendor's number. Reasoning models appear in their highest-effort config (what AA headline-lists). `♦` = GPQA Diamond.
+Where Artificial Analysis publishes one, the **Intelligence Index** (the most-cited one-number composite) is shown on the current **v5.0.2** scale. AA rebased again after v4.1: v4.2 dropped GPQA Diamond, v5.0 swapped HLE for HLE-Diamond and added agentic-science and FrontierCode-AA 2.0 tasks, and v5.0.1/v5.0.2 regraded models. Claude Opus 5 fell from 60.7 on v4.1 to 44.2 on v5.0.2, so **never compare across scales**. A dash means AA shows no v5.0.2 score for that configuration; the old v4.1 numbers were removed, not converted, and rows keep the previous review's order because the index no longer sorts the table. Sourcing is deliberately single-source per column: GPQA♦ and HLE are AA's own independent runs (re-read 2026-11-30); SWE-bench Verified comes from the [BenchLM](https://benchlm.ai/benchmarks/sweVerified) board (data dated 2026-11-27), which relays **lab-reported** scores (BenchLM states that none of its rows is an independent run), so read them as vendor-run. Where the board doesn't carry the model we show `—`, not a vendor card's number. Arena Elo is the text/overall style-control board published 2026-11-22. Reasoning models appear in their highest-effort config (what AA headline-lists). `♦` = GPQA Diamond.
 
 | # | Model | Provider | Weights | Context | GPQA♦ | SWE-bench Verified | HLE | Arena Elo | AA Index |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **Claude Opus 5** | Anthropic | Closed | 1M | 93.2% | **96.0%** 🥇 | 52.6% | 1495ˢ | **60.7** 🥇 |
-| 2 | **Claude Fable 5** | Anthropic | Closed | 1M | 92.6% | 95.0% | **53.3%** 🥇 | **1508** 🥇 | **59.9** |
-| 3 | **GPT-5.6 Sol** | OpenAI | Closed | ~1M | 94.1% | — | 47.2% | 1485 | **58.9** |
-| 4 | **Kimi K3** | Moonshot | 🔓 Open | 1M | 93.5% | — | 44.4% | 1486ˢ | **57.1** |
-| 5 | **Claude Opus 4.8** | Anthropic | Closed | 1M | 92.0% | 88.6% | 45.7% | 1484 | **55.7** |
-| 6 | **GPT-5.5** | OpenAI | Closed | ~1M | 93.5% | — | 44.3% | 1482 | **54.8** |
-| 7 | **Grok 4.5** | xAI | Closed | 500K | 93.1% | — | 40.3% | 1468 | **53.8** |
-| 8 | **GLM-5.2** | Z.ai (Zhipu) | 🔓 Open · MIT | 1M | 89.5% | — | 40.1% | 1469 | **51.1** |
-| 9 | **Muse Spark 1.1** | Meta | Closed | 262K | 89.8% | — | 45.1% | 1491 | **50.6** |
-| 10 | **Gemini 3.5 Flash** | Google | Closed | 1M | 92.2% | — | 41.0% | 1476 | **50.2** |
-| 11 | **Gemini 3.6 Flash** | Google | Closed | 1M | 92.8% | — | 38.3% | 1482 | **50.1** |
-| 12 | **Gemini 3.1 Pro** | Google | Closed | 1M | 94.1% | — | 44.7% | 1486 | **46.5** |
-| 13 | **Qwen3.7 Max** | Alibaba | Closed | 1M | 92.3% | 80.4%⁴ | 38.1% | 1475 | **46.0** |
-| 14 | **DeepSeek V4 Pro** | DeepSeek | 🔓 Open · MIT | 1M | 88.8% | 80.6% | 35.9% | 1457 | **44.3** |
-| 15 | **Kimi K2.6** | Moonshot | 🔓 Open | 256K | 91.1% | 80.2% | 35.9% | 1461 | **44.2** |
-| 16 | **GLM-5.1** | Z.ai (Zhipu) | 🔓 Open | 200K | 86.8% | — | 28.0% | 1469 | **40.2** |
-| 17 | **Grok 4.3** | xAI | Closed | 1M | 90.1% | — | 35.0% | 1443 | **37.6** |
-| 18 | **Claude Haiku 4.5** | Anthropic | Closed | 200K | 67.2% | 73.3% | 9.7% | 1412 | **29.6** |
-| 19 | **Mistral Large 3** | Mistral | 🔓 Open | 256K | 68.0% | — | 4.1% | 1415 | **15.9** |
+| 1 | **Claude Opus 5** | Anthropic | Closed | 1M | 93.2% | **96.0%** 🥇 | 54.9% | 1490 | **44.2** 🥇 |
+| 2 | **Claude Fable 5** | Anthropic | Closed | 1M | 92.6% | 95.0% | **55.5%** 🥇 | **1504** 🥇 | — |
+| 3 | **GPT-5.6 Sol** | OpenAI | Closed | ~1M | 94.1% | — | 49.5% | 1485 | — |
+| 4 | **Kimi K3** | Moonshot | 🔓 Open | 1M | 93.5% | — | 46.9% | 1488 | — |
+| 5 | **Claude Opus 4.8** | Anthropic | Closed | 1M | 92.0% | 88.6% | 48.7% | 1482 | — |
+| 6 | **GPT-5.5** | OpenAI | Closed | ~1M | 93.5% | — | 45.8% | 1481 | — |
+| 7 | **Grok 4.5** | xAI | Closed | 500K | 93.1% | — | 42.7% | 1466 | — |
+| 8 | **GLM-5.2** | Z.ai (Zhipu) | 🔓 Open · MIT | 1M | 89.5% | — | 41.1% | 1475 | — |
+| 9 | **Muse Spark 1.1** | Meta | Closed | 262K | 89.8% | — | 46.2% | 1491 | — |
+| 10 | **Gemini 3.5 Flash** | Google | Closed | 1M | 92.2% | — | 42.7% | 1478 | — |
+| 11 | **Gemini 3.6 Flash** | Google | Closed | 1M | 92.8% | — | 40.8% | 1482 | — |
+| 12 | **Gemini 3.1 Pro** | Google | Closed | 1M | 94.1% | — | 47.0% | 1487 | — |
+| 13 | **Qwen3.7 Max** | Alibaba | Closed | 1M | 92.3% | 80.4% | 40.5% | 1474 | — |
+| 14 | **DeepSeek V4 Pro** | DeepSeek | 🔓 Open · MIT | 1M | 92.8% | 80.6% | 41.0% | 1464 | **23.1** |
+| 15 | **Kimi K2.6** | Moonshot | 🔓 Open | 256K | 91.1% | 80.2% | 37.5% | 1461 | — |
+| 16 | **GLM-5.1** | Z.ai (Zhipu) | 🔓 Open | 200K | 86.8% | — | 30.1% | 1465 | — |
+| 17 | **Grok 4.3** | xAI | Closed | 1M | 90.1% | — | 37.2% | 1442 | — |
+| 18 | **Claude Haiku 4.5** | Anthropic | Closed | 200K | 67.2% | 73.3% | 10.4% | 1414 | **7.4** |
+| 19 | **Mistral Large 3** | Mistral | 🔓 Open | 256K | 68.0% | — | 4.2% | 1415 | — |
 
-ˢ Arena Elo still settling — Claude Opus 5 has only ~2.4K votes (±12), Kimi K3 ~3.6K; read those two as provisional. Fable 5's 1508 (±6, 16K votes) is settled.
-⁴ BenchLM marks the Qwen3.7 Max (and Gemini 3.5 Flash Pro-board) rows as lower-confidence.
+Arena Elo: Arena text/overall style-control board published 2026-11-22 (read from the first-party lmarena-ai dataset); where a model has several effort entries the best-rated entry of the same model is shown. Votes: Claude Opus 5 73K, Kimi K3 45K, Fable 5 45K, so the July 'still settling' caveat no longer applies.
 
-> 🛡️ **Contamination-resistant cross-check.** On **SWE-bench Pro** (harder to game than Verified, [BenchLM](https://benchlm.ai/benchmarks/swePro)): Fable 5 **80.0%** 🥇 · Opus 5 79.2% · Opus 4.8 69.2% · Grok 4.5 64.7% · GPT-5.6 Sol 64.6% · GLM-5.2 62.1% · Muse Spark 1.1 61.5% · GPT-5.5 / Kimi K2.6 58.6% · GLM-5.1 58.4%. (Claude Mythos 5, limited availability, posts 80.3% — the figure sometimes misattributed to Fable 5.) The frontier clusters at 89–94% on GPQA — at that ceiling, 1–2 point gaps are noise; **HLE is the column that still separates** (4–53% spread).
+
+> 🛡️ **Contamination-resistant cross-check.** On **SWE-bench Pro** (harder to game than Verified, [BenchLM](https://benchlm.ai/benchmarks/swePro), lab-reported): Fable 5.2 **93.0%** 🥇 · Opus 5.5 89.9% · Sonnet 5.5 81.3% · Fable 5.1 81.2% · Fable 5 80.0% · Opus 5 79.2% · Opus 4.8 69.2% · Grok 4.5 64.7% · GPT-5.6 Sol 64.6% · GPT-5.6 Terra 63.4% · GPT-5.6 Luna 62.7% · GLM-5.2 62.1% · Muse Spark 1.1 61.5% · GPT-5.5 / Kimi K2.6 58.6% · GLM-5.1 58.4%. (Claude Mythos 5, limited availability, posts 80.3% — the figure sometimes misattributed to Fable 5.) The frontier clusters at 89–94% on GPQA — at that ceiling, 1–2 point gaps are noise; **HLE is the column that still separates** (4–56% spread).
 
 **What each column means**
 - **GPQA Diamond** — graduate-level science questions, Google-proof by design (AA independent runs).
-- **SWE-bench Verified** — fixes real GitHub issues; the headline *agentic coding* score (BenchLM independent harness).
+- **SWE-bench Verified** — fixes real GitHub issues; the headline *agentic coding* score (BenchLM board of lab-reported scores).
 - **HLE (Humanity's Last Exam)** — frontier-difficulty closed-book exam; the strongest remaining separator (AA independent runs).
 - **Arena Elo** — blind human preference on [Arena (ex-LMArena)](https://arena.ai/leaderboard); the hardest metric to game.
-- **AA Index** — [Artificial Analysis](https://artificialanalysis.ai) Intelligence Index v4.1, a composite across agentic/coding/reasoning/knowledge benchmarks.
+- **AA Index** — [Artificial Analysis](https://artificialanalysis.ai) Intelligence Index v5.0.2 (2026-11), a composite of nine agentic-work, coding, science and knowledge evaluations; shown as a dash where AA publishes no v5.0.2 score.
 - AIME math figures (where published) remain in [`data/models.json`](data/models.json); the column was retired here for sparse coverage.
 
 ---
@@ -71,11 +71,11 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 | Your job | 🏆 Capability pick | 💸 Value pick (good-enough, far cheaper) | Why |
 |---|---|---|---|
 | **Agentic coding** (SWE-bench) | Claude Opus 5 (96.0) / Fable 5 | Kimi K2.6 · DeepSeek V4 Pro | Open models hit ~80% SWE-bench Verified at a fraction of flagship cost |
-| **Long-context / RAG** (100K+) | Gemini 3.1 Pro (1M ctx) | DeepSeek V4-Flash (1M ctx) | Cost floor on input-heavy work; mind Gemini's >200K surcharge |
-| **Hard reasoning / math** | Gemini 3.1 Pro (98.2 AIME'26) | GLM-5.1 · Kimi K2.6 | Open models reach 95%+ AIME — math is the most commoditized frontier skill |
+| **Long-context / RAG** (100K+) | Gemini 3.1 Pro (1M ctx) | GPT-5.6 Luna (1M ctx) | Cost floor on input-heavy work ($0.0224 per 100K-token summary vs $0.0324 on DeepSeek V4-Flash); mind Gemini's >200K surcharge |
+| **Hard reasoning / math** | Gemini 3.1 Pro (98.2 AIME'26, not re-verified 2026-11-30) | GLM-5.2 (99.2 AIME'26) · Kimi K2.6 · GLM-5.1 (lab-reported, BenchLM aime2026) | Open models reach 95%+ AIME — math is the most commoditized frontier skill |
 | **Bulk generation** (emails, content) | Claude Haiku 4.5 | DeepSeek V4-Flash · GPT-5.4 nano | Output-heavy → output price dominates; see [3.1](#31-write-a-100k-token-report-generation-heavy) |
-| **Cheapest acceptable chat** | GPT-5.4 nano | DeepSeek V4-Flash | ~$0.21 per 1M-token chatbot month vs $17.50 for GPT-5.5 |
-| **Open-ended chat** (human pref) | Claude Fable 5 (Arena 1508, #1) · Muse Spark 1.1 | GLM-5.2 (1469 at $1.40/M in) | Arena Elo is the metric that tracks "feels good to use" |
+| **Cheapest acceptable chat** | GPT-5.6 Luna | DeepSeek V4-Flash · GPT-5.4 nano (deprecated, shutdown 2027-04-01) | ~$0.70 per 1M-token chatbot month vs $17.50 for GPT-5.5 |
+| **Open-ended chat** (human pref) | Claude Fable 5 (Arena 1504, highest in this table) · Muse Spark 1.1 | GLM-5.2 (1475 at $1.40/M in) | Arena Elo is the metric that tracks "feels good to use" |
 | **On-prem / data-sovereign** | Kimi K3 · DeepSeek V4 Pro (MIT) | GLM-5.2 (MIT) · Kimi K2.6 | Open weights you can run inside your own VPC — zero data egress |
 | **Compliance-bound enterprise** | Claude Opus 4.8 / GPT-5.5 via Azure / Bedrock / Vertex | — | Route flagships through a [first-party cloud](#part-4--gateway-scorecard-compliance--price--security--stability--observability) with HIPAA/FedRAMP |
 
@@ -94,8 +94,8 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 
 | # | Model | Provider | Cost |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.028 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.12 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.12 |
+| 2 | DeepSeek V4-Flash | DeepSeek | $0.12 |
 | 3 | GPT-5.4 nano | OpenAI | $0.13 |
 | 4 | Mistral Large 3 | Mistral | $0.15 |
 | 5 | Kimi K2.6 | Moonshot | $0.40 |
@@ -113,7 +113,7 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 | 17 | GPT-6 Astra | OpenAI | $5.02 |
 | 18 | Claude Fable 5.1 | Anthropic | $5.02 |
 
-> 📊 Cheapest is **~178×** less than the most expensive for this task.
+> 📊 Cheapest is **~42×** less than the most expensive for this task.
 <!-- COST:email:END -->
 
 ### 3.2 Summarize a 100K-token document (input-heavy)
@@ -123,9 +123,9 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 
 | # | Model | Provider | Cost |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.015 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.022 |
-| 3 | GPT-5.4 nano | OpenAI | $0.023 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.022 |
+| 2 | GPT-5.4 nano | OpenAI | $0.023 |
+| 3 | DeepSeek V4-Flash | DeepSeek | $0.032 |
 | 4 | Mistral Large 3 | Mistral | $0.053 |
 | 5 | Kimi K2.6 | Moonshot | $0.10 |
 | 6 | Claude Haiku 4.5 | Anthropic | $0.11 |
@@ -142,26 +142,26 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 | 17 | GPT-6 Astra | OpenAI | $1.10 |
 | 18 | Claude Fable 5.1 | Anthropic | $1.10 |
 
-> 📊 Cheapest is **~76×** less than the most expensive for this task.
+> 📊 Cheapest is **~49×** less than the most expensive for this task.
 <!-- COST:summarize:END -->
 
 ### 3.3 Coding-agent session (mixed + reasoning tokens)
 
 <p align="center">
-  <img src="assets/coding-value.png" alt="Coding capability vs. cost: SWE-bench Verified against the cost of one coding-agent session. Open-weight DeepSeek V4 Pro and Kimi K2.6 reach ~80% at a fraction of flagship cost; the 96% ceiling (Claude Opus 5) costs ~23x the cheapest model that still clears 80%." width="820">
+  <img src="assets/coding-value.png" alt="Coding capability vs. cost: SWE-bench Verified against the cost of one coding-agent session. Open-weight DeepSeek V4 Pro and Kimi K2.6 reach ~80% at a fraction of flagship cost; the 96% ceiling (Claude Opus 5) costs ~12x the cheapest model that still clears 80%." width="820">
 </p>
 
-> **Capability *and* cost on one axis.** Every model with both an independent SWE-bench Verified score (BenchLM) and a price, plotted on the shared coding-agent session. Open weights (green) hit ~80% — flagship-*tier* coding — for a fraction of the spend: **DeepSeek V4 Pro (80.6%) costs ~$0.07 a session**, while the 96% ceiling (Claude Opus 5) runs ~23× that and Arena-topping Fable 5 ~46×. The cost axis reuses the unit-tested engine below; capability is the dated `swe_bench_verified` figure (models without an independent score — e.g. Gemini 3.1 Pro, absent from the BenchLM board — don't appear). Rendered by [`scripts/make_coding_chart.py`](scripts/make_coding_chart.py) — re-run it and you get the same picture.
+> **Capability *and* cost on one axis.** Every model with both a lab-reported SWE-bench Verified score (carried on BenchLM) and a price, plotted on the shared coding-agent session. Open weights (green) hit ~80% — flagship-*tier* coding — for a fraction of the spend: **DeepSeek V4 Pro (80.6%) costs ~$0.26 a session**, while the 96% ceiling (Claude Opus 5) runs ~5.7× that and Arena-topping Fable 5 ~11×. The cost axis reuses the unit-tested engine below; capability is the dated `swe_bench_verified` figure (models without a board score — e.g. Gemini 3.1 Pro, absent from the BenchLM board — don't appear). Rendered by [`scripts/make_coding_chart.py`](scripts/make_coding_chart.py) — re-run it and you get the same picture.
 
 <!-- COST:coding:START -->
 **Coding-agent session** (input 50,000 tok · output 20,000 tok · +30,000 thinking for reasoning models)
 
 | # | Model | Provider | Cost |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.021 |
-| 2 | Mistral Large 3 | Mistral | $0.055 |
-| 3 | GPT-5.6 Luna | OpenAI | $0.07 |
-| 4 | GPT-5.4 nano | OpenAI | $0.073 |
+| 1 | Mistral Large 3 | Mistral | $0.055 |
+| 2 | GPT-5.6 Luna | OpenAI | $0.07 |
+| 3 | GPT-5.4 nano | OpenAI | $0.073 |
+| 4 | DeepSeek V4-Flash | DeepSeek | $0.075 |
 | 5 | Kimi K2.6 | Moonshot | $0.13 |
 | 6 | Claude Haiku 4.5 | Anthropic | $0.15 |
 | 7 | GLM-5.2 | Z.ai (Zhipu) | $0.29 |
@@ -177,7 +177,7 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 | 17 | GPT-6 Astra | OpenAI | $3.00 |
 | 18 | Claude Fable 5.1 | Anthropic | $3.00 |
 
-> 📊 Cheapest is **~143×** less than the most expensive for this task.
+> 📊 Cheapest is **~55×** less than the most expensive for this task.
 <!-- COST:coding:END -->
 
 ### 3.4 1M-token chatbot month (balanced)
@@ -187,9 +187,9 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 
 | # | Model | Provider | Cost |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.21 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.70 |
-| 3 | GPT-5.4 nano | OpenAI | $0.72 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.70 |
+| 2 | GPT-5.4 nano | OpenAI | $0.72 |
+| 3 | DeepSeek V4-Flash | DeepSeek | $0.75 |
 | 4 | Mistral Large 3 | Mistral | $1.00 |
 | 5 | Kimi K2.6 | Moonshot | $2.48 |
 | 6 | GLM-5.2 | Z.ai (Zhipu) | $2.90 |
@@ -206,7 +206,7 @@ Benchmarks rank capability in the abstract; most teams have one concrete job. Th
 | 17 | GPT-6 Astra | OpenAI | $30.00 |
 | 18 | Claude Fable 5.1 | Anthropic | $30.00 |
 
-> 📊 Cheapest is **~143×** less than the most expensive for this task.
+> 📊 Cheapest is **~43×** less than the most expensive for this task.
 <!-- COST:chatbot:END -->
 
 **Pricing gotchas a gateway buyer must know**
@@ -238,23 +238,23 @@ This is the part buyers actually lose sleep over. Models are interchangeable; th
 
 | Gateway | Compliance | Markup | Security | Stability | Obsv | One-line |
 |---|---|---|---|---|---|---|
-| **Cloudflare AI Gateway** | ★★★★½ | **0%** | ★★★★ | ★★★★½ | ★★★★★ | CF holds SOC 2 II / ISO 27001 / PCI; free DLP + fallback; 100% SLA at Business+ |
-| **Portkey** (cloud) | ★★★★½ | usage-based | ★★★★½ | ★★★★ | ★★★★★ | SOC 2 II + ISO + HIPAA; 50+ guardrail marketplace, RBAC/SSO; 99.99% SLA |
-| **Vercel AI Gateway** | ★★★★ | **0%** | ★★★½ | ★★★★ | ★★★★ | SOC 2 II + 99.99% SLA (Enterprise); true 0% even on BYOK |
-| **Helicone** (cloud) | ★★★½ | **0%** passthrough | ★★★½ | ★★★ | ★★★★½ | SOC 2 + HIPAA (Team); PII detection; OSS core → VPC/self-host option |
-| **Requesty** | ★★★½ | ~5% | ★★★½ | ★★★ | ★★★ | EU residency + PII masking + ZDR; SOC 2 Type II "in progress — expected Q3 2026" (slipped from Q2; the vendor's own FAQ markup contradicts the badge). Q3 is the current quarter — re-verify before relying on it |
-| **OpenRouter** | ★★★½ | ~5.5% credit fee | ★★★ | ★★★ | ★★★★½ | ~90 providers, auto-failover, free ZDR; **no public SLA** (enterprise only) |
-| **Eden AI** | ★★★½ | ~5.5% platform fee | ★★★ | ★★★½ | ★★★ | France-based, EU-default residency, GDPR-first; SOC 2 UNVERIFIED |
+| **Cloudflare AI Gateway** | ★★★★½ | **0%** tokens (5% on Unified Billing credits) | ★★★★ | ★★★★ | ★★★★★ | Company-level SOC 2 / ISO 27001 / PCI; free DLP + fallback; the 100% Business-plan SLA is CDN-scoped and does not name AI Gateway |
+| **Portkey** (cloud) | ★★★★ | Dev free; Pro $49/mo; Enterprise custom | ★★★★½ | ★★★★ | ★★★★★ | Now branded Prisma AIRS AI Gateway (Palo Alto Networks); docs claim SOC 2 + ISO 27001 + HIPAA but the linked trust portal returned 404 on 2026-11-30; RBAC/SSO/KMS/audit logs; 99.9% SLA in plan table |
+| **Vercel AI Gateway** | ★★★★½ | **0%** tokens (opt-in add-on fees) | ★★★½ | ★★★★ | ★★★★½ | Company-level SOC 2 II + ISO 27001 + HIPAA BAA; 0% even on BYOK; OTLP trace drains; the 99.99% Enterprise SLA does not name AI Gateway |
+| **Helicone** (cloud) | ★★★½ | **0%** passthrough | ★★★ | ★★½ | ★★★★½ | SOC 2 + HIPAA (Team); ⚠️ site banner says "now part of Experiential Labs" (details unpublished), changelog silent since 2025-11-26, tenant-isolation fixes Sep-Oct 2026; OSS core → VPC/self-host option |
+| **Requesty** | ★★★½ | ~5% | ★★★½ | ★★★ | ★★★½ | EU residency + PII masking + org-wide ZDR on written request (logging is on by default, 30d); SOC 2 Type II "in progress" (the "expected Q3 2026" date no longer appears on the vendor's security page, 2026-11-30); OTLP metrics export on Enterprise |
+| **OpenRouter** | ★★★★ | 5.5% credit fee (8% Business) | ★★★½ | ★★★ | ★★★★★ | 80+ providers, auto-failover, ZDR + EU/US in-region routing; SOC 2 Type 2 per its trust center (2026-11-30); **no public SLA** (enterprise only); Nov 2026: 3 providers off-boarded, 125 endpoints dropped from ZDR |
+| **Eden AI** | ★★★½ | ~5.5% platform fee | ★★★½ | ★★★½ | ★★★★ | France-based, EU-default residency, GDPR-first; trust center: SOC 2 / ISO 27001 audits in progress (marketing says certified); OTLP trace export |
 | **Martian** | ★★★ | volume (undisclosed) | ★★★½ | ★★★ | ★★½ | "Airlock" compliance vetting + cost-routing; certs UNVERIFIED |
 
 #### First-party clouds (single-vendor, strongest certs)
 
 | Gateway | Compliance | Markup | Security | Stability | Obsv | One-line |
 |---|---|---|---|---|---|---|
-| **Azure OpenAI** | ★★★★★ | N/A | ★★★★★ | ★★★★½ | ★★★★½ | SOC 2 / ISO / HIPAA-BAA / **FedRAMP High**, region pinning, ZDR endpoints |
-| **AWS Bedrock** | ★★★★★ | N/A | ★★★★★ | ★★★★½ | ★★★★ | ISO / SOC / CSA STAR / HIPAA / FedRAMP High; multi-model within Bedrock |
-| **Google Vertex AI** | ★★★★½ | N/A | ★★★★★ | ★★★★½ | ★★★★ | First GenAI platform to FedRAMP High (2025); SOC 2 / ISO / HIPAA |
-| **OpenAI** (direct) | ★★★★ | N/A | ★★★★ | ★★★★ | ★★★★ | SOC 2 II, HIPAA-BAA, ZDR; but single-vendor = no cross-provider failover |
+| **Azure OpenAI** | ★★★★★ | N/A | ★★★★★ | ★★★★½ | ★★★★½ | SOC 2 / ISO / HIPAA-BAA / **FedRAMP High**, region pinning, approval-gated Modified Abuse Monitoring |
+| **AWS Bedrock** | ★★★★★ | N/A | ★★★★★ | ★★★★½ | ★★★★ | ISO / SOC / CSA STAR / HIPAA eligible / FedRAMP High (GovCloud US-West only); multi-model within Bedrock |
+| **Google Vertex AI** | ★★★★½ | N/A | ★★★★★ | ★★★★ | ★★★★ | Now "Gemini Enterprise Agent Platform"; SOC 1/2/3 + ISO 27001/17/18 + PCI in scope; Gemini API SLA 99.5%; FedRAMP High (2025) not re-verified |
+| **OpenAI** (direct) | ★★★★½ | N/A | ★★★★½ | ★★★★ | ★★★★ | SOC 2 II + ISO 27001/27017/27018/27701, HIPAA BAA, EU residency, ZDR (approval required); single-vendor = no cross-provider failover |
 
 > ⚠️ First-party clouds win compliance but **can't survive a provider outage** — that cross-vendor failover is exactly what a gateway in front of them buys you.
 
@@ -262,19 +262,19 @@ This is the part buyers actually lose sleep over. Models are interchangeable; th
 
 | Gateway | Compliance | Security | Stability | Obsv | One-line |
 |---|---|---|---|---|---|
-| **Portkey Gateway** (OSS) | ★★★🏠 | ★★★★ | ★★★★ | ★★ | MIT; full guardrails, MCP OAuth, fallbacks free; 2.65 ms measured overhead (the marketed <1 ms did not reproduce) |
-| **Kong AI Gateway** | ★★★½ | ★★★★ | ★★★★ | ★★★½ | Prompt Guard + mature general security plugins (OSS); PII sanitization, Model Armor and RBAC are Enterprise-only (verified absent from the OSS tree, 2026-07-28) |
-| **Envoy AI Gateway** | ★★★🏠 | ★★★★ | ★★★★ | ★★★★ | Multi-provider + MCP gateway w/ OAuth+CEL authz; native K8s/Istio |
-| **Bifrost** (Maxim) | ★★★🏠 | ★★★½ | ★★★★½ | ★★★★★ | Go; measured 0.62 ms overhead (the ~11µs figure is the vendor's own benchmark); cluster mode; one high SSRF advisory, fixed 1.5.16 |
-| **TensorZero** | ★★★🏠 | ★★★ | ★★★★ | ★★★★½ | Rust; <1ms p99 at 10k+ QPS; routing + built-in observability; ⚠️ archived Jun 2026 |
-| **Higress** | ★★★🏠 | ★★★½ | ★★★★ | ★★★★½ | Istio/Envoy AI-native, Wasm plugins, console; Alibaba-backed |
-| **Apache APISIX** | ★★★🏠 | ★★★ | ★★★★ | ★★★½ | ai-proxy / ai-prompt-guard plugins on mature ASF gateway |
-| **LiteLLM** | ★★★🏠 | ★★½ ⚠️ | ★★★★ | ★★★★★ | SOC 2 I + ISO (Enterprise); **run ≥1.84.0** — 12 advisories published in 2026, 3 of them critical (one RCE chain on CISA's KEV list); all fixed, but the floor moved past 1.83.7 |
-| **GPT-Load** | ★★🏠 | ★★½ | ★★★½ | ★½ | Go key-pool rotation + encrypted key store + dual auth; proxy-level only |
-| **new-api** | ★★🏠 | ★½ ⚠️ | ★★★ | ★★½ | Active, but **cluster of 2026 CVEs** (IDOR/SSRF/SQLi) — sandbox + patch fast |
-| **one-api** | ★★🏠 | ★★ | ★★½ | ★★ | The MIT original; maintenance slowed — new-api is the more active successor |
+| **Portkey Gateway** (OSS) | ★★★🏠 | ★★★ | ★★★ | ★★ | MIT; guardrail plugins and fallbacks free (the OSS tree has no MCP gateway and no circuit-breaker implementation); ⚠️ repo frozen since 2026-05-25 with an unpatched high SSRF (CVE-2026-110719); 2.65 ms measured overhead (the marketed <1 ms did not reproduce) |
+| **Kong AI Gateway** | ★★★½ | ★★★★ | ★★★★ | ★★★½ | Prompt Guard + mature general security plugins (OSS); PII sanitization, Model Armor and RBAC are Enterprise-only (verified absent from the OSS tree at 3.9.5, 2026-11-30; the OSS line is 3.9.x patch-only) |
+| **Envoy AI Gateway** | ★★★🏠 | ★★★½ | ★★★★ | ★★★★ | Multi-provider + MCP gateway w/ OAuth+CEL authz; native K8s/Istio; token QuotaPolicy budgets (complete since v1.3.0); renamed Agent Router (Agentic AI Foundation, same repo); 23 advisories 2026-09-26 to 2026-11-06, fixed by 1.2.1 |
+| **Bifrost** (Maxim) | ★★★🏠 | ★★★ | ★★★★½ | ★★★★★ | Go; measured 0.62 ms overhead in 2026-07 and 0.71 ms in 2026-10 (the ~11µs figure is the vendor's own benchmark); clustering, adaptive routing, RBAC and guardrails are Enterprise-only; three 2026 advisories incl. one critical unauthenticated RCE (the management API ships with auth off), fixed 2.1.0 |
+| **TensorZero** | ★★★🏠 | ★★½ | ★★ | ★★★★½ | Rust; <1ms p99 at 10k+ QPS; routing + built-in observability; ⚠️ archived Jun 2026 |
+| **Higress** | ★★★🏠 | ★★★ | ★★★★ | ★★★★½ | Istio/Envoy AI-native, Wasm plugins, console; Alibaba-backed; 10 advisories on 2026-11-06 (3 critical), one high still without a patched version; run ≥2.2.5 |
+| **Apache APISIX** | ★★★🏠 | ★★★ | ★★★★ | ★★★½ | ai-proxy / ai-prompt-guard plugins plus a semantic ai-cache on a mature ASF gateway; 14 CVEs published 2026-10 to 2026-11 (none critical), run ≥3.20.0 |
+| **LiteLLM** | ★★★🏠 | ★★ ⚠️ | ★★★★ | ★★★★★ | SOC 2 Type II + ISO 27001 (Enterprise; ISO is vendor-stated); **run ≥1.111.0** — 30 advisories published in 2026, 5 of them critical, and 4 LiteLLM CVEs on CISA's KEV list; all fixed, but the floor keeps rising |
+| **GPT-Load** | ★★🏠 | ★★½ | ★★★½ | ★★½ | Go key-pool rotation + encrypted key store + per-key cost limits and a usage/cost UI; proxy-level only; 2.0 still release candidates |
+| **new-api** | ★★🏠 | ★½ ⚠️ | ★★★ | ★★★ | Active (AGPL-3.0), but **cluster of 2026 CVEs** (IDOR/SSRF/SQLi plus two critical billing/credential flaws) — sandbox + patch fast |
+| **one-api** | ★★🏠 | ★½ ⚠️ | ★½ | ★★ | The MIT original; ⚠️ stale (no commit since 2025-02-21) with two unpatched CVEs — new-api is the more active successor |
 
-> ⚠️ **CVE honesty.** Popularity makes OSS gateways targets. LiteLLM (pre-auth SQLi + unauth RCE) and new-api (IDOR/SSRF/SQLi) both had serious 2026 advisories — *patched*, but the lesson is: pin to current stable, restrict egress, and don't expose the admin panel publicly. Absence of found CVEs (TensorZero, Higress, Envoy, GPT-Load) ≠ proven-secure; it can mean less scrutiny.
+> ⚠️ **CVE honesty.** Popularity makes OSS gateways targets. LiteLLM (pre-auth SQLi + a KEV-listed command injection) and new-api (IDOR/SSRF/SQLi) both had serious 2026 advisories — *patched*, but the lesson is: pin to current stable, restrict egress, and don't expose the admin panel publicly. A short advisory list (TensorZero, GPT-Load) ≠ proven-secure, and quiet projects get loud: Higress, Envoy AI Gateway, Bifrost and Apache APISIX each published a batch of advisories between September and November 2026.
 
 > 📊 **Obsv column** = the five-pillar observability score from the rubric; per-gateway evidence (which pillars, which docs) is machine-readable in [`data/gateways_eval.json`](data/gateways_eval.json). Standouts: **LiteLLM / Bifrost / Cloudflare / Portkey cloud** cover all five pillars; **Portkey OSS v1.x ships near-zero observability** (its telemetry lands in the unreleased 2.0 branch); **Envoy AI Gateway** is the strongest standards-first pick (OTel GenAI-semconv, no UI); CN-panel gateways (new-api/one-api/GPT-Load) invert — strong billing UI, no Prometheus/OTel.
 
@@ -299,7 +299,7 @@ Benchmarks rank capability; this ranks **what actually breaks once a gateway is 
 | **Cloudflare AI Gateway** | Zero-infra observability / caching / rate-limiting on CF's edge; dollar spend limits | Limited request-placement / routing control | Newer entrant; independent production-review depth is still thin. |
 | **Kong AI Gateway** | Inherits a battle-tested data plane + broad plugin ecosystem | Open-core: several important plugins are Enterprise-only (some prefer Apache APISIX for predictable OSS) | The AI Gateway is newer; most Kong-vs-LiteLLM/Portkey benchmarks are vendor-published — reproduce before trusting. |
 | **TensorZero** | Ambitious OSS gateway + observability + optimization "flywheel" | — | ⚠️ **Archived June 2026** — company wound down; Apache-2.0 code and community forks remain, but plan for self-support, not a vendor roadmap. [GitHub](https://github.com/tensorzero/tensorzero) |
-| **Helicone** | ~2-minute onboarding; fast cost/usage and token-limit debugging | As a proxy it sits in the request path (a SPOF unless you use async logging) | **Acquired by Mintlify (Mar 2026), now maintenance mode** — security fixes, bug fixes and new models keep shipping; Mintlify supports migration. [Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) · [Helicone](https://www.helicone.ai/blog/joining-mintlify) |
+| **Helicone** | ~2-minute onboarding; fast cost/usage and token-limit debugging | As a proxy it sits in the request path (a SPOF unless you use async logging) | **Acquired by Mintlify (Mar 2026), now maintenance mode** — security fixes keep shipping (repo commits to 2026-11-17); as of 2026-11-30 the site banner says "Helicone is now part of Experiential Labs. Details to come soon" and the newest changelog entry is 2025-11-26. [Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) · [Helicone](https://www.helicone.ai/blog/joining-mintlify) |
 | **Bifrost** | Markets itself as a fast Go drop-in for LiteLLM | Independent production evidence is still thin | Its 50–90× lower-p99 claims are **vendor-reported** — reproduce on your own workload before betting on them. |
 
 > **How to read this.** Every gateway here is a *legitimate* project with a real maintainer or company — the kind this list includes. We surface their warts on purpose: a gateway with *no* public criticism usually just has no public users. These notes are point-in-time and dated; sources move fast, so verify before you sign.
@@ -357,7 +357,7 @@ Benchmarks rank capability; this ranks **what actually breaks once a gateway is 
 
 ## Part 7 — Identity & governance: the SSO-tax table
 
-Enterprise evaluations burn hours on four unglamorous questions — **SSO, SCIM, RBAC, audit logs** — and no neutral party has published the tier gates on one page. Here they are, from primary vendor docs only ([machine-readable with per-cell quotes + URLs](data/identity_matrix.json), verified **2026-07-27**). Control-plane features only: data-plane auth plugins (APISIX `openid-connect`, Higress `key-auth`, …) protect *proxied* traffic, not the gateway's own console, and don't count. "Not documented" = the vendor's docs are silent, **not** a confirmed "no". The recurring pattern is the **SSO tax**: identity and governance are precisely where open source and low tiers stop and the enterprise contract begins.
+Enterprise evaluations burn hours on four unglamorous questions — **SSO, SCIM, RBAC, audit logs** — and no neutral party has published the tier gates on one page. Here they are, from primary vendor docs only ([machine-readable with per-cell quotes + URLs](data/identity_matrix.json), verified **2026-11-30**). Control-plane features only: data-plane auth plugins (APISIX `openid-connect`, Higress `key-auth`, …) protect *proxied* traffic, not the gateway's own console, and don't count. "Not documented" = the vendor's docs are silent, **not** a confirmed "no". The recurring pattern is the **SSO tax**: identity and governance are precisely where open source and low tiers stop and the enterprise contract begins.
 
 **Legend:** ✅ available at the stated tier · 💰 paid/enterprise gate · ❌ absent · ❔ not documented
 
@@ -365,10 +365,10 @@ Enterprise evaluations burn hours on four unglamorous questions — **SSO, SCIM,
 
 | Vendor | SSO (admin / control plane) | SCIM provisioning | RBAC | Audit logs |
 |---|---|---|---|---|
-| **LiteLLM** | ✅ OIDC + SAML, **free ≤5 users** (v1.76.0+) · 💰 Enterprise beyond | 💰 Enterprise (`/scim`, 6 IdPs; deprovision also deletes the user's API keys) | ✅ global roles + teams/keys free · 💰 org/team-admin roles Enterprise | 💰 Enterprise (key/team/user/model changes; UI + S3 JSON export) |
-| **Portkey** | 💰 Enterprise (OIDC + SAML, hosted control plane) · ❌ not in OSS gateway | ✅ users + groups→workspaces (Azure AD, Okta) · tier ❔ (docs sit under "Enterprise Offering") | ⚠️ vendor self-conflict: pricing says Production $49/mo, docs banner says Enterprise · ❌ not in OSS | 💰 Enterprise (admin actions, indefinite retention, JSON Admin API; no bulk file export) |
-| **Kong** | 💰 Konnect Enterprise (OIDC + SAML) · ❌ none in OSS | ❔ not documented for the gateway (Kong's SCIM is Insomnia-only) | 💰 Konnect Plus+ / Gateway Enterprise · ❌ zero `rbac` keys in OSS `kong.conf.default` | 💰 Enterprise (Konnect SIEM webhook, CEF/JSON — ⚠️ **7-day retention**, then deleted) |
-| **Apache APISIX / API7** | ❌ OSS (single shared admin key) · 💰 API7 Enterprise (OIDC/SAML/LDAP) | ❔ OSS · 💰 API7 Enterprise (Okta, Entra ID) | ❌ OSS · 💰 API7 Enterprise (custom roles + IAM-style policies) | ❔ OSS · 💰 API7 Enterprise (180-day default, JSON/CSV export) |
+| **LiteLLM** | ✅ OIDC + SAML, **free ≤5 users** (v1.76.0+) · 💰 Enterprise beyond | 💰 Enterprise (`/scim/v2`, 6 IdPs; deprovision blocks the user's keys and deletes the user record, keys stay for spend history) | ✅ global roles + teams/keys free · 💰 org/team-admin roles Enterprise | 💰 Enterprise (key/team/user/model/guardrail changes; none written without a license; UI + S3 JSON export) |
+| **Portkey** | 💰 Enterprise (OIDC + SAML, hosted control plane) · ❌ not in OSS gateway | ✅ users + groups→workspaces (Azure AD, Okta) · 💰 Enterprise only per the docs plan matrix | ⚠️ vendor docs conflict: plan matrix lists RBAC on Pro ($49/mo) and Advanced on Enterprise, access-control page banner says Enterprise · ❌ not in OSS | 💰 Enterprise only per the docs plan matrix (admin actions, JSON Admin API; retention not documented; no bulk file export) |
+| **Kong** | 💰 Konnect Enterprise (OIDC + SAML) · ❌ none in OSS | ❔ not documented for the gateway (docs cover SCIM for Insomnia only; the pricing page's Enterprise bullet lists SCIM, unverified) | ❔ Konnect Plus contested on Kong's own pricing page (2 tables say included, 2 say Enterprise only) · 💰 Gateway Enterprise · ❌ zero `rbac` keys in OSS `kong.conf.default` | 💰 Enterprise (Konnect SIEM webhook, CEF/JSON — ⚠️ **7-day retention**, then deleted) |
+| **Apache APISIX / API7** | ❌ OSS (static Admin API keys, no user logins) · 💰 API7 Enterprise (OIDC/SAML/LDAP/CAS) | ❔ OSS · 💰 API7 Enterprise (Okta, Entra ID) | ❌ OSS (only static admin/viewer key roles) · 💰 API7 Enterprise (custom roles + IAM-style policies) | ❔ OSS · 💰 API7 Enterprise (60-day default, configurable; JSON/CSV export) |
 | **Higress (OSS)** | ❌ single local admin account (console login mgmt is a roadmap item) | ❔ not documented | ❌ single-admin model, no console roles | ❔ not documented |
 | **Kaeso** | ✅ free, every organization (OIDC; each org admin connects its own IdP) · no paid edition (project-stated) | ✅ free (SCIM 2.0; deprovisioning removes the member from the org and its projects and archives their API keys) | ✅ free (6 org roles + project roles + single rights per member; Auditor role never sees prompts or outputs) | ✅ free (org, project and instance audit logs; JSON Lines export) |
 
@@ -376,12 +376,12 @@ Enterprise evaluations burn hours on four unglamorous questions — **SSO, SCIM,
 
 | Vendor | SSO | SCIM | RBAC | Audit logs |
 |---|---|---|---|---|
-| **OpenRouter** | 💰 Enterprise (SAML: Okta, Entra ID, Google Workspace, custom) | 💰 Enterprise (group→workspace mappings; IdP deactivation kills org-scoped keys) | ✅ 2 roles only (Admin/Member) + per-workspace assignment · tier ❔ | ❔ **no admin-action audit log documented** — only usage CSV/PDF export |
+| **OpenRouter** | 💰 Enterprise (SAML: Okta, Entra ID, Google Workspace, custom) | 💰 Enterprise (self-serve once SSO is on; group→workspace mappings; IdP deactivation kills org-scoped keys) | ✅ 2 roles only (Admin/Member) + per-workspace assignment · paid plan (pricing table "Admin Controls": No on Free, Yes from Standard; docs: workspace roles need a paid plan) · not Enterprise-only, mapping inferred | ❔ **no admin-action audit log documented** — only usage CSV/PDF export |
 | **Vercel AI Gateway** | 💰 Enterprise, or Pro add-on at **$300/month** (SAML, 20+ IdPs) | 💰 Enterprise only (Directory Sync — not purchasable on Pro at any price) | ✅ Pro team-level · 💰 Enterprise adds project-level | 💰 Enterprise (CSV + SIEM streaming / Audit Log Drains) |
-| **Cloudflare AI Gateway** | ✅ **free on all plans** (dashboard SSO, any Cloudflare One IdP, SAML incl.) | 💰 Enterprise only (Okta, Entra ID, Authentik) | ✅ 70+ account roles + domain/resource scoping (domain-scoped shipped to Enterprise; docs silent on tier today) | ✅ all plans, 18-month retention, CSV/API · 💰 Logpush export Enterprise |
-| **Higress hosted (Alibaba Cloud APIG)** | ✅ free (RAM SAML 2.0, account plane) | ✅ CloudSSO SCIM 2.0 (Okta, Entra ID, Keycloak) | ✅ RAM roles + custom JSON policies, resource-level (service code `apig`) | ✅ ActionTrail (90-day free, SLS/OSS delivery) |
+| **Cloudflare AI Gateway** | ✅ **free on all plans** (dashboard SSO, any Cloudflare One IdP, SAML incl.) | 💰 Enterprise only (Okta, Entra ID, Authentik) | ✅ 97 account roles + 14 domain-scoped and 9 Beta resource-scoped roles (domain-scoped tier not re-verified; docs silent on tier) | ✅ all plans, 18-month retention, CSV/API · 💰 Logpush export Enterprise |
+| **Higress hosted (Alibaba Cloud APIG)** | ✅ free (RAM SAML 2.0, account plane) | ✅ CloudSSO SCIM 2.0 (Okta, Entra ID, Keycloak) | ✅ RAM roles + custom JSON policies, resource-level (service code `apig`) | ✅ ActionTrail (90-day default retention; SLS/OSS/MaxCompute delivery billed at the destination's rates) |
 
-> **How to read the SSO tax.** (1) **Six of the ten vendors gate SSO behind a paid or enterprise tier.** Among the original nine, Cloudflare is the only gateway vendor shipping dashboard SSO free on every plan; Vercel is the only one with a public sticker price for the tax ($300/month on Pro); LiteLLM has the only OSS carve-out among the original nine (free up to 5 users since v1.76.0), while Kaeso, a pre-1.0 single-maintainer project added 2026-11-30, documents all four controls as free with no paid edition (project-stated); Higress OSS has no console SSO at any price. (2) **Don't confuse data-plane auth with control-plane identity.** APISIX's `openid-connect`/`saml-auth` and Higress's auth plugins protect *proxied* APIs — the OSS consoles behind them are single-admin with no SSO, RBAC, or audit trail documented at all. (3) **Audit-log fine print bites hardest.** Kong Konnect keeps audit logs **7 days** then deletes them (the SIEM webhook is effectively mandatory); OpenRouter documents no admin-action audit log at all; LiteLLM and Portkey put audit logs behind Enterprise. (4) **Check *where* the feature lives.** Portkey's OSS repo is the data plane only — every identity feature requires the hosted/enterprise control plane; Cloudflare, Vercel and Alibaba Cloud inherit identity from the platform account, not the gateway product — fine if you're all-in on that platform, an extra dependency if not. Per-cell vendor quotes and source URLs: [`data/identity_matrix.json`](data/identity_matrix.json).
+> **How to read the SSO tax.** (1) **Six of the ten vendors gate SSO behind a paid or enterprise tier.** Among the original nine, Cloudflare is the only gateway vendor shipping dashboard SSO free on every plan; Vercel is the only one with a public sticker price for the tax ($300/month on Pro); LiteLLM has the only OSS carve-out among the original nine (free up to 5 users since v1.76.0), while Kaeso, a pre-1.0 single-maintainer project added 2026-11-30, documents all four controls as free with no paid edition (project-stated); Higress OSS has no console SSO at any price. (2) **Don't confuse data-plane auth with control-plane identity.** APISIX's `openid-connect`/`saml-auth` and Higress's auth plugins protect *proxied* APIs — the OSS consoles behind them are single-admin with no SSO, RBAC, or audit trail documented at all. (3) **Audit-log fine print bites hardest.** Kong Konnect keeps audit logs **7 days** then deletes them (the SIEM webhook is effectively mandatory); OpenRouter documents no admin-action audit log at all; LiteLLM (which writes none without a license) and Portkey put audit logs behind Enterprise. (4) **Check *where* the feature lives.** Portkey's OSS repo is the data plane only — every identity feature requires the hosted/enterprise control plane; Cloudflare, Vercel and Alibaba Cloud inherit identity from the platform account, not the gateway product — fine if you're all-in on that platform, an extra dependency if not. Per-cell vendor quotes and source URLs: [`data/identity_matrix.json`](data/identity_matrix.json).
 
 ---
 
@@ -411,4 +411,4 @@ Per-cell sources are listed in [`data/models.json`](data/models.json) and the ga
 
 *Maintained as part of [Awesome AI Gateway](README.md). Model scores and prices change fast; this set is reviewed on a published cadence and every figure is dated at its source.*
 
-**Last reviewed: 2026-07-28** · benchmark & pricing snapshot in [`data/models.json`](data/models.json), gateway scores in [`data/gateways_eval.json`](data/gateways_eval.json).
+**Last reviewed: 2026-11-30** · benchmark & pricing snapshot in [`data/models.json`](data/models.json), gateway scores in [`data/gateways_eval.json`](data/gateways_eval.json).

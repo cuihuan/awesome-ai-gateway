@@ -39,7 +39,7 @@ _[清单](README.zh-CN.md)的配套页。清单告诉你**该选哪个**;这一�
 
 - **LiteLLM** 继续复利增长，是自托管的默认选择，也是多数客户端实际对标测试的参考实现。
 - **Bifrost** 靠一个数字而非一套叙事取胜:实测的单请求开销最低。
-- **Envoy AI Gateway** 于 2026-06-23 发布 v1.0——第一个 CNCF 背书、生产级稳定的开源选项，这对需要基金会背书的买家很重要。
+- **Envoy AI Gateway** 于 2026-06-23 发布 v1.0——第一个有基金会背书、生产级稳定的开源选项（当时是 Envoy 子项目，2026-09-10 起成为 Agentic AI Foundation 项目 Agent Router），这对需要基金会背书的买家很重要。
 - **编码 Agent 这一档**——CLIProxyAPI、OmniRoute、sub2api、9router——星数已超过多数「正经」网关基础设施。无论你怎么看其中的 ToS 风险，用户确实去了那里。
 - **Token 压缩代理**（headroom、Paritok）是上升最快的品类，而它们压根不是路由。它们从 token 侧而非价格侧攻击账单。
 

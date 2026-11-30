@@ -48,10 +48,9 @@ The rumor is already covered correctly (README "What's new", 2026-07 entry, mark
 
 > Some context on what the fee landscape looks like around OpenRouter, since "will Stripe raise the take
 > rate" is the obvious question: OpenRouter adds ~5.5% on credit purchases; Vercel AI Gateway, Cloudflare
-> AI Gateway and Helicone pass through at 0% markup; Requesty ~5% (Frankfurt residency + ZDR); Eden AI
+> AI Gateway and Helicone pass through at 0% markup; Requesty ~5% (Frankfurt residency, ZDR on written request); Eden AI
 > ~5.5% (EU-default). On reliability: OpenRouter has no public SLA outside enterprise, and its Feb 17/19
-> 2026 outages hit ~80–90% request-failure rates (their own postmortem) — vs Cloudflare's 100% SLA on
-> Business+ and Vercel/Portkey at 99.99% enterprise. Numbers from an independent CC0 comparison I maintain
+> 2026 outages hit ~80–90% request-failure rates (their own postmortem) — vs Cloudflare's 100% Business-plan SLA (CDN-scoped), Vercel's 99.99% Enterprise platform SLA and Portkey's 99.9% plan SLA (none of the first two names AI Gateway). Numbers from an independent CC0 comparison I maintain
 > (no vendor money, sources per row): [openrouter-alternatives page]. Disclosure: I maintain that list.
 
 ### 1b. Major outage / incident (a top-listed gateway or provider goes down hard)

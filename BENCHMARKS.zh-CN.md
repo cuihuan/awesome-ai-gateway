@@ -25,41 +25,41 @@
 
 模型有多强？以下是审阅日最被引用的公开基准。**务必结合[注意事项](#方法论与注意事项)阅读**——榜单会被刷分和数据污染，请与人类盲评（Arena）和下面的真实成本表交叉验证。
 
-按 **Artificial Analysis 智能指数**（最常被引用的综合分）排序，采用当前 **v4.1** 口径（2026-06-15 重定标、加重 Agent 任务权重——分数普遍比 v4.0 低约 5 分，**绝不可跨口径比较**）。每列刻意单一来源：GPQA♦ 与 HLE 为 AA 独立复测；SWE-bench Verified 取独立的 [BenchLM](https://benchlm.ai/benchmarks/sweVerified) 榜（榜单日期 2026-07-27）——厂商模型卡自报分数但独立榜未收录时，显示 `—` 而非厂商数字。推理模型按其最高推理档展示（AA 头条口径）。`♦` = GPQA Diamond。
+凡 Artificial Analysis 有发布的，展示其**智能指数**（最常被引用的综合分），采用当前 **v5.0.2** 口径。AA 在 v4.1 之后又重定标了几次：v4.2 移除 GPQA Diamond，v5.0 用 HLE-Diamond 取代 HLE 并加入智能体科学与 FrontierCode-AA 2.0 任务，v5.0.1/v5.0.2 对模型重新评分。Claude Opus 5 从 v4.1 的 60.7 降到 v5.0.2 的 44.2，所以**绝不可跨口径比较**。破折号表示 AA 对该配置没有 v5.0.2 分数；旧 v4.1 数字已删除而非换算，行序沿用上次复核，因为该指数已不再能给表排序。每列刻意单一来源：GPQA♦ 与 HLE 为 AA 独立复测（2026-11-30 重新读取）；SWE-bench Verified 取自 [BenchLM](https://benchlm.ai/benchmarks/sweVerified) 榜（数据日期 2026-11-27），该榜转载的是**厂商自报**分数（BenchLM 明确说其所有行都不是独立复测），请按厂商自跑数据看待。榜上未收录的模型显示 `—`，而不是厂商模型卡的数字。Arena Elo 取 text/overall 样式控制榜（2026-11-22 发布）。推理模型按其最高推理档展示（AA 头条口径）。`♦` = GPQA Diamond。
 
 | # | 模型 | 厂商 | 权重 | 上下文 | GPQA♦ | SWE-bench Verified | HLE | Arena Elo | AA 指数 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **Claude Opus 5** | Anthropic | 闭源 | 1M | 93.2% | **96.0%** 🥇 | 52.6% | 1495ˢ | **60.7** 🥇 |
-| 2 | **Claude Fable 5** | Anthropic | 闭源 | 1M | 92.6% | 95.0% | **53.3%** 🥇 | **1508** 🥇 | **59.9** |
-| 3 | **GPT-5.6 Sol** | OpenAI | 闭源 | ~1M | 94.1% | — | 47.2% | 1485 | **58.9** |
-| 4 | **Kimi K3** | 月之暗面 | 🔓 开源 | 1M | 93.5% | — | 44.4% | 1486ˢ | **57.1** |
-| 5 | **Claude Opus 4.8** | Anthropic | 闭源 | 1M | 92.0% | 88.6% | 45.7% | 1484 | **55.7** |
-| 6 | **GPT-5.5** | OpenAI | 闭源 | ~1M | 93.5% | — | 44.3% | 1482 | **54.8** |
-| 7 | **Grok 4.5** | xAI | 闭源 | 500K | 93.1% | — | 40.3% | 1468 | **53.8** |
-| 8 | **GLM-5.2** | 智谱 Z.ai | 🔓 开源·MIT | 1M | 89.5% | — | 40.1% | 1469 | **51.1** |
-| 9 | **Muse Spark 1.1** | Meta | 闭源 | 262K | 89.8% | — | 45.1% | 1491 | **50.6** |
-| 10 | **Gemini 3.5 Flash** | Google | 闭源 | 1M | 92.2% | — | 41.0% | 1476 | **50.2** |
-| 11 | **Gemini 3.6 Flash** | Google | 闭源 | 1M | 92.8% | — | 38.3% | 1482 | **50.1** |
-| 12 | **Gemini 3.1 Pro** | Google | 闭源 | 1M | 94.1% | — | 44.7% | 1486 | **46.5** |
-| 13 | **Qwen3.7 Max** | 阿里 | 闭源 | 1M | 92.3% | 80.4%⁴ | 38.1% | 1475 | **46.0** |
-| 14 | **DeepSeek V4 Pro** | 深度求索 | 🔓 开源·MIT | 1M | 88.8% | 80.6% | 35.9% | 1457 | **44.3** |
-| 15 | **Kimi K2.6** | 月之暗面 | 🔓 开源 | 256K | 91.1% | 80.2% | 35.9% | 1461 | **44.2** |
-| 16 | **GLM-5.1** | 智谱 Z.ai | 🔓 开源 | 200K | 86.8% | — | 28.0% | 1469 | **40.2** |
-| 17 | **Grok 4.3** | xAI | 闭源 | 1M | 90.1% | — | 35.0% | 1443 | **37.6** |
-| 18 | **Claude Haiku 4.5** | Anthropic | 闭源 | 200K | 67.2% | 73.3% | 9.7% | 1412 | **29.6** |
-| 19 | **Mistral Large 3** | Mistral | 🔓 开源 | 256K | 68.0% | — | 4.1% | 1415 | **15.9** |
+| 1 | **Claude Opus 5** | Anthropic | 闭源 | 1M | 93.2% | **96.0%** 🥇 | 54.9% | 1490 | **44.2** 🥇 |
+| 2 | **Claude Fable 5** | Anthropic | 闭源 | 1M | 92.6% | 95.0% | **55.5%** 🥇 | **1504** 🥇 | — |
+| 3 | **GPT-5.6 Sol** | OpenAI | 闭源 | ~1M | 94.1% | — | 49.5% | 1485 | — |
+| 4 | **Kimi K3** | 月之暗面 | 🔓 开源 | 1M | 93.5% | — | 46.9% | 1488 | — |
+| 5 | **Claude Opus 4.8** | Anthropic | 闭源 | 1M | 92.0% | 88.6% | 48.7% | 1482 | — |
+| 6 | **GPT-5.5** | OpenAI | 闭源 | ~1M | 93.5% | — | 45.8% | 1481 | — |
+| 7 | **Grok 4.5** | xAI | 闭源 | 500K | 93.1% | — | 42.7% | 1466 | — |
+| 8 | **GLM-5.2** | 智谱 Z.ai | 🔓 开源·MIT | 1M | 89.5% | — | 41.1% | 1475 | — |
+| 9 | **Muse Spark 1.1** | Meta | 闭源 | 262K | 89.8% | — | 46.2% | 1491 | — |
+| 10 | **Gemini 3.5 Flash** | Google | 闭源 | 1M | 92.2% | — | 42.7% | 1478 | — |
+| 11 | **Gemini 3.6 Flash** | Google | 闭源 | 1M | 92.8% | — | 40.8% | 1482 | — |
+| 12 | **Gemini 3.1 Pro** | Google | 闭源 | 1M | 94.1% | — | 47.0% | 1487 | — |
+| 13 | **Qwen3.7 Max** | 阿里 | 闭源 | 1M | 92.3% | 80.4% | 40.5% | 1474 | — |
+| 14 | **DeepSeek V4 Pro** | 深度求索 | 🔓 开源·MIT | 1M | 92.8% | 80.6% | 41.0% | 1464 | **23.1** |
+| 15 | **Kimi K2.6** | 月之暗面 | 🔓 开源 | 256K | 91.1% | 80.2% | 37.5% | 1461 | — |
+| 16 | **GLM-5.1** | 智谱 Z.ai | 🔓 开源 | 200K | 86.8% | — | 30.1% | 1465 | — |
+| 17 | **Grok 4.3** | xAI | 闭源 | 1M | 90.1% | — | 37.2% | 1442 | — |
+| 18 | **Claude Haiku 4.5** | Anthropic | 闭源 | 200K | 67.2% | 73.3% | 10.4% | 1414 | **7.4** |
+| 19 | **Mistral Large 3** | Mistral | 🔓 开源 | 256K | 68.0% | — | 4.2% | 1415 | — |
 
-ˢ Arena Elo 尚未稳定——Claude Opus 5 仅约 2,400 票（±12）、Kimi K3 约 3,600 票；这两行按临时值看待。Fable 5 的 1508（±6，1.6 万票）已稳定。
-⁴ BenchLM 将 Qwen3.7 Max（及 Pro 榜的 Gemini 3.5 Flash）行标记为较低置信度。
+Arena Elo：取自 text/overall 样式控制榜（2026-11-22 发布，读自 lmarena-ai 官方数据集）；同一模型有多个推理档条目时取评分最高的条目。票数：Claude Opus 5 约 7.3 万、Kimi K3 约 4.5 万、Fable 5 约 4.5 万，7 月份“尚未稳定”的提示不再适用。
 
-> 🛡️ **抗污染交叉验证。** 在更难刷分的 **SWE-bench Pro** 上（[BenchLM](https://benchlm.ai/benchmarks/swePro)）：Fable 5 **80.0%** 🥇 · Opus 5 79.2% · Opus 4.8 69.2% · Grok 4.5 64.7% · GPT-5.6 Sol 64.6% · GLM-5.2 62.1% · Muse Spark 1.1 61.5% · GPT-5.5 / Kimi K2.6 58.6% · GLM-5.1 58.4%。（限量供应的 Claude Mythos 5 为 80.3%——常被误记到 Fable 5 头上的正是这个数字。）前沿模型在 GPQA 上已挤在 89–94%——这个天花板下 1–2 分的差距属于噪声；**真正还能拉开差距的是 HLE**（4–53% 的跨度）。
+
+> 🛡️ **抗污染交叉验证。** 在更难刷分的 **SWE-bench Pro** 上（[BenchLM](https://benchlm.ai/benchmarks/swePro)，厂商自报）：Fable 5.2 **93.0%** 🥇 · Opus 5.5 89.9% · Sonnet 5.5 81.3% · Fable 5.1 81.2% · Fable 5 80.0% · Opus 5 79.2% · Opus 4.8 69.2% · Grok 4.5 64.7% · GPT-5.6 Sol 64.6% · GPT-5.6 Terra 63.4% · GPT-5.6 Luna 62.7% · GLM-5.2 62.1% · Muse Spark 1.1 61.5% · GPT-5.5 / Kimi K2.6 58.6% · GLM-5.1 58.4%。（限量供应的 Claude Mythos 5 为 80.3%——常被误记到 Fable 5 头上的正是这个数字。）前沿模型在 GPQA 上已挤在 89–94%——这个天花板下 1–2 分的差距属于噪声；**真正还能拉开差距的是 HLE**（4–56% 的跨度）。
 
 **各列含义**
 - **GPQA Diamond** — 研究生级科学题，设计上"搜不到答案"（AA 独立复测）。
-- **SWE-bench Verified** — 修复真实 GitHub issue；最具代表性的*智能体编码*分（BenchLM 独立复测）。
+- **SWE-bench Verified** — 修复真实 GitHub issue；最具代表性的*智能体编码*分（BenchLM 榜单，厂商自报分数）。
 - **HLE（Humanity's Last Exam）** — 前沿难度闭卷考试；目前区分度最强的一列（AA 独立复测）。
 - **Arena Elo** — [Arena（原 LMArena）](https://arena.ai/leaderboard) 上的盲测人类偏好；最难刷的指标。
-- **AA 指数** — [Artificial Analysis](https://artificialanalysis.ai) 智能指数 v4.1，跨智能体/编码/推理/知识的综合分。
+- **AA 指数** — [Artificial Analysis](https://artificialanalysis.ai) 智能指数 v5.0.2（2026-11），由九项智能体工作、编码、科学与知识评测组成的综合分；AA 未发布 v5.0.2 分数时显示破折号。
 - AIME 数学分（如有官方发布）保留在 [`data/models.json`](data/models.json)；因覆盖太稀，此表撤下该列。
 
 ---
@@ -71,11 +71,11 @@
 | 你的任务 | 🏆 能力之选 | 💸 性价比之选（够用又便宜） | 原因 |
 |---|---|---|---|
 | **智能体编码**（SWE-bench） | Claude Opus 5（96.0）/ Fable 5 | Kimi K2.6 · DeepSeek V4 Pro | 开源模型以零头成本达到 ~80% SWE-bench Verified |
-| **长上下文 / RAG**（10 万+） | Gemini 3.1 Pro（1M 上下文） | DeepSeek V4-Flash（1M 上下文） | 输入密集任务的成本地板；注意 Gemini >20 万的加价 |
-| **硬核推理 / 数学** | Gemini 3.1 Pro（98.2 AIME'26） | GLM-5.1 · Kimi K2.6 | 开源模型 AIME 已达 95%+——数学是最被"平民化"的前沿能力 |
+| **长上下文 / RAG**（10 万+） | Gemini 3.1 Pro（1M 上下文） | GPT-5.6 Luna（1M 上下文） | 输入密集任务的成本地板（10 万 token 摘要 $0.0224，DeepSeek V4-Flash 为 $0.0324）；注意 Gemini >20 万的加价 |
+| **硬核推理 / 数学** | Gemini 3.1 Pro（98.2 AIME'26，2026-11-30 未能复核） | GLM-5.2（99.2 AIME'26）· Kimi K2.6 · GLM-5.1（厂商自报，BenchLM aime2026 榜） | 开源模型 AIME 已达 95%+——数学是最被"平民化"的前沿能力 |
 | **批量生成**（邮件、内容） | Claude Haiku 4.5 | DeepSeek V4-Flash · GPT-5.4 nano | 输出密集→输出价格主导，见 [3.1](#31-写一封-10-万-token-的报告输出密集) |
-| **最便宜的可用对话** | GPT-5.4 nano | DeepSeek V4-Flash | 百万 token 月成本约 $0.21，GPT-5.5 要 $17.50 |
-| **开放式对话**（人类偏好） | Claude Fable 5（Arena 1508，第 1）· Muse Spark 1.1 | GLM-5.2（1469，输入 $1.40/M） | Arena Elo 是最贴合"用着舒服"的指标 |
+| **最便宜的可用对话** | GPT-5.6 Luna | DeepSeek V4-Flash · GPT-5.4 nano（已弃用，2027-04-01 停服） | 百万 token 月成本约 $0.70，GPT-5.5 要 $17.50 |
+| **开放式对话**（人类偏好） | Claude Fable 5（Arena 1504，本表最高）· Muse Spark 1.1 | GLM-5.2（1475，输入 $1.40/M） | Arena Elo 是最贴合"用着舒服"的指标 |
 | **私有化 / 数据主权** | Kimi K3 · DeepSeek V4 Pro（MIT） | GLM-5.2（MIT）· Kimi K2.6 | 开源权重可跑在自己 VPC 内——零数据出境 |
 | **强合规企业** | Claude Opus 4.8 / GPT-5.5 经 Azure / Bedrock / Vertex | — | 让旗舰模型走[原厂云](#第四部分--网关五维评分合规价格安全稳定可观测)，拿 HIPAA/FedRAMP |
 
@@ -94,8 +94,8 @@
 
 | # | 模型 | 厂商 | 成本 |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.028 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.12 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.12 |
+| 2 | DeepSeek V4-Flash | DeepSeek | $0.12 |
 | 3 | GPT-5.4 nano | OpenAI | $0.13 |
 | 4 | Mistral Large 3 | Mistral | $0.15 |
 | 5 | Kimi K2.6 | Moonshot | $0.40 |
@@ -113,7 +113,7 @@
 | 17 | GPT-6 Astra | OpenAI | $5.02 |
 | 18 | Claude Fable 5.1 | Anthropic | $5.02 |
 
-> 📊 最便宜的比最贵的低约 **178×**。
+> 📊 最便宜的比最贵的低约 **42×**。
 <!-- COST:email:END -->
 
 ### 3.2 总结一份 10 万 token 的文档（输入密集）
@@ -123,9 +123,9 @@
 
 | # | 模型 | 厂商 | 成本 |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.015 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.022 |
-| 3 | GPT-5.4 nano | OpenAI | $0.023 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.022 |
+| 2 | GPT-5.4 nano | OpenAI | $0.023 |
+| 3 | DeepSeek V4-Flash | DeepSeek | $0.032 |
 | 4 | Mistral Large 3 | Mistral | $0.053 |
 | 5 | Kimi K2.6 | Moonshot | $0.10 |
 | 6 | Claude Haiku 4.5 | Anthropic | $0.11 |
@@ -142,26 +142,26 @@
 | 17 | GPT-6 Astra | OpenAI | $1.10 |
 | 18 | Claude Fable 5.1 | Anthropic | $1.10 |
 
-> 📊 最便宜的比最贵的低约 **76×**。
+> 📊 最便宜的比最贵的低约 **49×**。
 <!-- COST:summarize:END -->
 
 ### 3.3 编码 Agent 会话（混合 + 推理 token）
 
 <p align="center">
-  <img src="assets/coding-value.png" alt="编码能力 vs. 成本：SWE-bench Verified 对单次编码 Agent 会话成本。开源的 DeepSeek V4 Pro 与 Kimi K2.6 拿到约 80%，成本只是旗舰零头；96% 的天花板（Claude Opus 5）比最便宜的 80% 档模型贵约 23 倍。" width="820">
+  <img src="assets/coding-value.png" alt="编码能力 vs. 成本：SWE-bench Verified 对单次编码 Agent 会话成本。开源的 DeepSeek V4 Pro 与 Kimi K2.6 拿到约 80%，成本只是旗舰零头；96% 的天花板（Claude Opus 5）比最便宜的 80% 档模型贵约 12 倍。" width="820">
 </p>
 
-> **能力与成本放在同一张图上。** 图中是所有"同时有独立 SWE-bench Verified 分数（BenchLM）和价格"的模型，统一按编码 Agent 会话计价。开源模型（绿色）拿到约 80%——旗舰**级**编码能力——花费却只是零头：**DeepSeek V4 Pro（80.6%）单次会话约 $0.07**，而 96% 的天花板（Claude Opus 5）要贵约 23×、Arena 榜首的 Fable 5 约 46×。成本轴复用下方带单测的引擎计算，能力轴取自带日期的 `swe_bench_verified`（无独立分数的模型不入图——如 BenchLM 榜上缺席的 Gemini 3.1 Pro）。由 [`scripts/make_coding_chart.py`](scripts/make_coding_chart.py) 渲染——重跑一次得到同一张图。
+> **能力与成本放在同一张图上。** 图中是所有"同时有 SWE-bench Verified 分数（BenchLM 榜，厂商自报）和价格"的模型，统一按编码 Agent 会话计价。开源模型（绿色）拿到约 80%——旗舰**级**编码能力——花费却只是零头：**DeepSeek V4 Pro（80.6%）单次会话约 $0.26**，而 96% 的天花板（Claude Opus 5）要贵约 5.7×、Arena 榜首的 Fable 5 约 11×。成本轴复用下方带单测的引擎计算，能力轴取自带日期的 `swe_bench_verified`（榜上无分数的模型不入图——如 BenchLM 榜上缺席的 Gemini 3.1 Pro）。由 [`scripts/make_coding_chart.py`](scripts/make_coding_chart.py) 渲染——重跑一次得到同一张图。
 
 <!-- COST:coding:START -->
 **编码 Agent 会话** (输入 50,000 tok · 输出 20,000 tok · 推理模型另计 30,000 思考 token)
 
 | # | 模型 | 厂商 | 成本 |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.021 |
-| 2 | Mistral Large 3 | Mistral | $0.055 |
-| 3 | GPT-5.6 Luna | OpenAI | $0.07 |
-| 4 | GPT-5.4 nano | OpenAI | $0.073 |
+| 1 | Mistral Large 3 | Mistral | $0.055 |
+| 2 | GPT-5.6 Luna | OpenAI | $0.07 |
+| 3 | GPT-5.4 nano | OpenAI | $0.073 |
+| 4 | DeepSeek V4-Flash | DeepSeek | $0.075 |
 | 5 | Kimi K2.6 | Moonshot | $0.13 |
 | 6 | Claude Haiku 4.5 | Anthropic | $0.15 |
 | 7 | GLM-5.2 | Z.ai (Zhipu) | $0.29 |
@@ -177,7 +177,7 @@
 | 17 | GPT-6 Astra | OpenAI | $3.00 |
 | 18 | Claude Fable 5.1 | Anthropic | $3.00 |
 
-> 📊 最便宜的比最贵的低约 **143×**。
+> 📊 最便宜的比最贵的低约 **55×**。
 <!-- COST:coding:END -->
 
 ### 3.4 百万 token 的聊天机器人月度（均衡）
@@ -187,9 +187,9 @@
 
 | # | 模型 | 厂商 | 成本 |
 |---|---|---|---|
-| 1 | DeepSeek V4-Flash | DeepSeek | $0.21 |
-| 2 | GPT-5.6 Luna | OpenAI | $0.70 |
-| 3 | GPT-5.4 nano | OpenAI | $0.72 |
+| 1 | GPT-5.6 Luna | OpenAI | $0.70 |
+| 2 | GPT-5.4 nano | OpenAI | $0.72 |
+| 3 | DeepSeek V4-Flash | DeepSeek | $0.75 |
 | 4 | Mistral Large 3 | Mistral | $1.00 |
 | 5 | Kimi K2.6 | Moonshot | $2.48 |
 | 6 | GLM-5.2 | Z.ai (Zhipu) | $2.90 |
@@ -206,7 +206,7 @@
 | 17 | GPT-6 Astra | OpenAI | $30.00 |
 | 18 | Claude Fable 5.1 | Anthropic | $30.00 |
 
-> 📊 最便宜的比最贵的低约 **143×**。
+> 📊 最便宜的比最贵的低约 **43×**。
 <!-- COST:chatbot:END -->
 
 **买网关前必须知道的计价陷阱**
@@ -238,23 +238,23 @@
 
 | 网关 | 合规 | 加价 | 安全 | 稳定 | 可观测 | 一句话 |
 |---|---|---|---|---|---|---|
-| **Cloudflare AI Gateway** | ★★★★½ | **0%** | ★★★★ | ★★★★½ | ★★★★★ | CF 持 SOC 2 II / ISO 27001 / PCI；免费 DLP + 故障转移；Business+ 100% SLA |
-| **Portkey**（云） | ★★★★½ | 按量 | ★★★★½ | ★★★★ | ★★★★★ | SOC 2 II + ISO + HIPAA；50+ 护栏市场、RBAC/SSO；99.99% SLA |
-| **Vercel AI Gateway** | ★★★★ | **0%** | ★★★½ | ★★★★ | ★★★★ | SOC 2 II + 99.99% SLA（企业版）；BYOK 也真 0 加价 |
-| **Helicone**（云） | ★★★½ | **0%** 直通 | ★★★½ | ★★★ | ★★★★½ | SOC 2 + HIPAA（Team）；PII 检测；开源内核 → 可 VPC/自托管 |
-| **Requesty** | ★★★½ | ~5% | ★★★½ | ★★★ | ★★★ | 欧盟驻留 + PII 脱敏 + ZDR；SOC 2 Type II"进行中——预计 2026 Q3"（已从 Q2 推迟；厂商 FAQ 的标注与其徽章自相矛盾）。Q3 已是当前季度，采信前请自行核实最新状态 |
-| **OpenRouter** | ★★★½ | ~5.5% 充值费 | ★★★ | ★★★ | ★★★★½ | ~90 厂商、自动故障转移、免费 ZDR；**无公开 SLA**（仅企业版） |
-| **Eden AI** | ★★★½ | ~5.5% 平台费 | ★★★ | ★★★½ | ★★★ | 法国公司、欧盟默认驻留、GDPR 优先；SOC 2 未核实 |
+| **Cloudflare AI Gateway** | ★★★★½ | **0%**（token）；统一计费充值收 5% | ★★★★ | ★★★★ | ★★★★★ | CF 公司级 SOC 2 / ISO 27001 / PCI；免费 DLP + 故障转移；Business 套餐的 100% SLA 针对 CDN，未点名 AI Gateway |
+| **Portkey**（云） | ★★★★ | Dev 免费；Pro $49/月；Enterprise 定制 | ★★★★½ | ★★★★ | ★★★★★ | 现更名 Prisma AIRS AI Gateway（Palo Alto Networks）；文档称 SOC 2 + ISO 27001 + HIPAA，但其信任门户 2026-11-30 返回 404；RBAC/SSO/KMS/审计日志；套餐表为 99.9% SLA |
+| **Vercel AI Gateway** | ★★★★½ | **0%**（token；可选附加费） | ★★★½ | ★★★★ | ★★★★½ | 公司级 SOC 2 II + ISO 27001 + HIPAA BAA；BYOK 也 0 加价；OTLP trace drain；企业版 99.99% SLA 未点名 AI Gateway |
+| **Helicone**（云） | ★★★½ | **0%** 直通 | ★★★ | ★★½ | ★★★★½ | SOC 2 + HIPAA（Team）；⚠️ 官网横幅称"现属 Experiential Labs"（细节未公布），changelog 自 2025-11-26 无更新，2026-09/10 修复多项租户隔离问题；开源内核 → 可 VPC/自托管 |
+| **Requesty** | ★★★½ | ~5% | ★★★½ | ★★★ | ★★★½ | 欧盟驻留 + PII 脱敏 + 组织级 ZDR 需书面申请（默认开日志，30 天）；SOC 2 Type II"进行中"（厂商安全页 2026-11-30 已不再写"预计 2026 Q3"）；Enterprise 提供 OTLP 指标导出 |
+| **OpenRouter** | ★★★★ | 5.5% 充值费（Business 8%） | ★★★½ | ★★★ | ★★★★★ | 80+ 厂商、自动故障转移、ZDR + 欧/美区域内路由；信任中心列有 SOC 2 Type 2（2026-11-30）；**无公开 SLA**（仅企业版）；2026-11 下线 3 家供应商、125 个端点移出 ZDR |
+| **Eden AI** | ★★★½ | ~5.5% 平台费 | ★★★½ | ★★★½ | ★★★★ | 法国公司、欧盟默认驻留、GDPR 优先；信任中心：SOC 2 / ISO 27001 审计进行中（营销页称已认证）；支持 OTLP trace 导出 |
 | **Martian** | ★★★ | 按量（未公开） | ★★★½ | ★★★ | ★★½ | "Airlock"合规审查 + 成本路由；认证细节未核实 |
 
 #### 原厂云（单厂商，认证最强）
 
 | 网关 | 合规 | 加价 | 安全 | 稳定 | 可观测 | 一句话 |
 |---|---|---|---|---|---|---|
-| **Azure OpenAI** | ★★★★★ | 无 | ★★★★★ | ★★★★½ | ★★★★½ | SOC 2 / ISO / HIPAA-BAA / **FedRAMP High**，区域锁定，ZDR 端点 |
-| **AWS Bedrock** | ★★★★★ | 无 | ★★★★★ | ★★★★½ | ★★★★ | ISO / SOC / CSA STAR / HIPAA / FedRAMP High；Bedrock 内多模型 |
-| **Google Vertex AI** | ★★★★½ | 无 | ★★★★★ | ★★★★½ | ★★★★ | 首个达 FedRAMP High 的 GenAI 平台（2025）；SOC 2 / ISO / HIPAA |
-| **OpenAI**（直连） | ★★★★ | 无 | ★★★★ | ★★★★ | ★★★★ | SOC 2 II、HIPAA-BAA、ZDR；但单厂商=无跨厂商故障转移 |
+| **Azure OpenAI** | ★★★★★ | 无 | ★★★★★ | ★★★★½ | ★★★★½ | SOC 2 / ISO / HIPAA-BAA / **FedRAMP High**，区域锁定，需审批的 Modified Abuse Monitoring |
+| **AWS Bedrock** | ★★★★★ | 无 | ★★★★★ | ★★★★½ | ★★★★ | ISO / SOC / CSA STAR / HIPAA eligible / FedRAMP High（仅 GovCloud US-West）；Bedrock 内多模型 |
+| **Google Vertex AI** | ★★★★½ | 无 | ★★★★★ | ★★★★ | ★★★★ | 现名"Gemini Enterprise Agent Platform"；SOC 1/2/3 + ISO 27001/17/18 + PCI 在范围内；Gemini API SLA 99.5%；FedRAMP High（2025）未重新核实 |
+| **OpenAI**（直连） | ★★★★½ | 无 | ★★★★½ | ★★★★ | ★★★★ | SOC 2 II + ISO 27001/27017/27018/27701、HIPAA BAA、欧盟驻留、ZDR（需审批）；单厂商=无跨厂商故障转移 |
 
 > ⚠️ 原厂云合规最强，但**扛不住厂商自己宕机**——在它们前面架一个网关，买的正是这份跨厂商故障转移。
 
@@ -262,19 +262,19 @@
 
 | 网关 | 合规 | 安全 | 稳定 | 可观测 | 一句话 |
 |---|---|---|---|---|---|
-| **Portkey Gateway**（开源） | ★★★🏠 | ★★★★ | ★★★★ | ★★ | MIT；完整护栏、MCP OAuth、故障转移免费；实测开销 2.65 ms（宣称的 <1ms 未能复现） |
-| **Kong AI Gateway** | ★★★½ | ★★★★ | ★★★★ | ★★★½ | 开源版安全 = Prompt Guard + Kong 成熟的通用插件（认证/mTLS/限流）；PII 脱敏（20+ 类）、Model Armor 与 RBAC 均为企业版专属——已于 2026-07-28 核实开源代码树中不存在 |
-| **Envoy AI Gateway** | ★★★🏠 | ★★★★ | ★★★★ | ★★★★ | 多厂商 + MCP 网关（OAuth+CEL 鉴权）；原生 K8s/Istio |
-| **Bifrost**（Maxim） | ★★★🏠 | ★★★½ | ★★★★½ | ★★★★★ | Go；实测开销 0.62 ms（~11µs 是厂商自测数字）；集群模式；一条高危 SSRF 公告，1.5.16 已修 |
-| **TensorZero** | ★★★🏠 | ★★★ | ★★★★ | ★★★★½ | Rust；万级 QPS 下 <1ms p99；路由 + 内置可观测；⚠️ 2026-06 已归档 |
-| **Higress** | ★★★🏠 | ★★★½ | ★★★★ | ★★★★½ | Istio/Envoy AI 原生、Wasm 插件、控制台；阿里背书 |
-| **Apache APISIX** | ★★★🏠 | ★★★ | ★★★★ | ★★★½ | 成熟 ASF 网关上的 ai-proxy / ai-prompt-guard 插件 |
-| **LiteLLM** | ★★★🏠 | ★★½ ⚠️ | ★★★★ | ★★★★★ | SOC 2 I + ISO（企业版）；**请跑 ≥1.84.0**——2026 年共 12 条安全公告、3 条 critical（含一条进了 CISA KEV 的 RCE 链），均已修，但版本下限已越过 1.83.7 |
-| **GPT-Load** | ★★🏠 | ★★½ | ★★★½ | ★½ | Go 密钥池轮询 + 加密密钥存储 + 双重鉴权；仅代理层 |
-| **new-api** | ★★🏠 | ★½ ⚠️ | ★★★ | ★★½ | 活跃，但 **2026 年一串 CVE**（IDOR/SSRF/SQLi）——隔离 + 尽快打补丁 |
-| **one-api** | ★★🏠 | ★★ | ★★½ | ★★ | MIT 元祖；维护放缓——new-api 是更活跃的继任者 |
+| **Portkey Gateway**（开源） | ★★★🏠 | ★★★ | ★★★ | ★★ | MIT；护栏插件与故障转移免费（开源代码树中没有 MCP 网关，也没有熔断实现）；⚠️ 仓库自 2026-05-25 起冻结，且有一个未修复的高危 SSRF（CVE-2026-110719）；实测开销 2.65 ms（宣称的 <1ms 未能复现） |
+| **Kong AI Gateway** | ★★★½ | ★★★★ | ★★★★ | ★★★½ | 开源版安全 = Prompt Guard + Kong 成熟的通用插件（认证/限流）；PII 脱敏（20+ 类）、Model Armor 与 RBAC 均为企业版专属——已于 2026-11-30 在 3.9.5 开源代码树中核实不存在；开源线仅发 3.9.x 补丁版 |
+| **Envoy AI Gateway** | ★★★🏠 | ★★★½ | ★★★★ | ★★★★ | 多厂商 + MCP 网关（OAuth+CEL 鉴权）；原生 K8s/Istio；token 配额 QuotaPolicy（v1.3.0 起完整）；已更名 Agent Router（Agentic AI Foundation 项目，同一仓库）；2026-09-26 至 11-06 共 23 条公告，1.2.1 已全部修复 |
+| **Bifrost**（Maxim） | ★★★🏠 | ★★★ | ★★★★½ | ★★★★★ | Go；实测开销 2026-07 为 0.62 ms、2026-10 为 0.71 ms（~11µs 是厂商自测数字）；集群、自适应路由、RBAC 与护栏仅企业版；2026 年三条公告，含一条未鉴权 RCE（critical，管理 API 默认不开鉴权），2.1.0 已修 |
+| **TensorZero** | ★★★🏠 | ★★½ | ★★ | ★★★★½ | Rust；万级 QPS 下 <1ms p99；路由 + 内置可观测；⚠️ 2026-06 已归档 |
+| **Higress** | ★★★🏠 | ★★★ | ★★★★ | ★★★★½ | Istio/Envoy AI 原生、Wasm 插件、控制台；阿里背书；2026-11-06 一次发布 10 条公告（3 条 critical），其中一条 high 尚无修复版本；请跑 ≥2.2.5 |
+| **Apache APISIX** | ★★★🏠 | ★★★ | ★★★★ | ★★★½ | 成熟 ASF 网关上的 ai-proxy / ai-prompt-guard 插件，另有语义缓存 ai-cache；2026-10 至 11 月发布 14 条 CVE（均非 critical），请跑 ≥3.20.0 |
+| **LiteLLM** | ★★★🏠 | ★★ ⚠️ | ★★★★ | ★★★★★ | SOC 2 Type II + ISO 27001（企业版；ISO 为厂商自述）；**请跑 ≥1.111.0**——2026 年共 30 条安全公告、5 条 critical，另有 4 个 CVE 进了 CISA KEV；均已修，但版本下限仍在上移 |
+| **GPT-Load** | ★★🏠 | ★★½ | ★★★½ | ★★½ | Go 密钥池轮询 + 加密密钥存储 + 按 key 的费用上限与用量/费用界面；仅代理层；2.0 仍为候选版 |
+| **new-api** | ★★🏠 | ★½ ⚠️ | ★★★ | ★★★ | 活跃（AGPL-3.0），但 **2026 年一串 CVE**（IDOR/SSRF/SQLi，另有两条 critical 的计费/凭据漏洞）——隔离 + 尽快打补丁 |
+| **one-api** | ★★🏠 | ★½ ⚠️ | ★½ | ★★ | MIT 元祖；⚠️ 已停更（2025-02-21 后无提交），有两个未修复的 CVE——new-api 是更活跃的继任者 |
 
-> ⚠️ **CVE 诚实披露。** 越流行的开源网关越是攻击目标。LiteLLM（2026 年 12 条公告、3 条 critical,含预鉴权 SQLi 与进了 CISA KEV 的未鉴权 RCE）和 new-api（IDOR/SSRF/SQLi）都有严重通告——*已修复*，但教训是：锁定到最新 stable、限制出站、别把管理后台暴露到公网。没发现 CVE（TensorZero、Higress、Envoy、GPT-Load）≠ 已证明安全,也可能只是关注度低。
+> ⚠️ **CVE 诚实披露。** 越流行的开源网关越是攻击目标。LiteLLM（2026 年 30 条公告、5 条 critical，含预鉴权 SQLi 与进了 CISA KEV 的 RCE）和 new-api（IDOR/SSRF/SQLi）都有严重通告——*已修复*，但教训是：锁定到最新 stable、限制出站、别把管理后台暴露到公网。公告列表很短（TensorZero、GPT-Load）≠ 已证明安全，安静的项目也会突然密集出公告：Higress、Envoy AI Gateway、Bifrost 与 Apache APISIX 在 2026 年 9 至 11 月各发布了一批安全公告。
 
 > ⏱️ **网关开销,独立实测。** 厂商们的开销宣传互相矛盾（微秒级 vs 毫秒级）且无第三方数据——本项目直接测：可复现基准（mock OpenAI 上游、轮次交错、中位数的中位数；无需任何 API key），每月在同一中立 CI 跑机上跑。2026-07 结果，每请求增加：**Bifrost 0.62 ms**（IQR 0.59–0.78）· **Portkey Gateway OSS v1.15.2 2.65 ms**（2.57–2.83）· **LiteLLM v1.91.1 5.83 ms**（5.55–5.86）。对照营销读：Bifrost「最快」方向属实（比 LiteLLM 低 ~10×——不是宣传的 50×，那说的是负载吞吐）；Portkey「<1ms」在共享 CI 硬件上未复现（快桌面机上能到 0.47ms）。数据：[`llm-gateway-bench/data/overhead.json`](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json) · [方法学](https://github.com/cuihuan/llm-gateway-bench/blob/main/docs/methodology.md)——欢迎 PR 加测 Kong/Envoy/Higress。
 
@@ -297,7 +297,7 @@
 | **Cloudflare AI Gateway** | CF 边缘上零基础设施的可观测/缓存/限流；美元消费上限 | 请求落点/路由控制有限 | 较新；独立生产评测深度仍稀薄。 |
 | **Kong AI Gateway** | 继承久经考验的数据面 + 庞大插件生态 | 开放内核：若干重要插件仅企业版（部分人转向 APISIX 求可预期的开源） | AI Gateway 较新；多数 Kong vs LiteLLM/Portkey 跑分为厂商自发布——先自行复现。 |
 | **TensorZero** | 雄心勃勃的开源 网关+可观测+优化"飞轮" | — | ⚠️ **2026 年 6 月已归档**——公司关停；Apache-2.0 代码与社区分支尚存，但请按自助维护规划。[GitHub](https://github.com/tensorzero/tensorzero) |
-| **Helicone** | 约 2 分钟上手；快速排查成本/用量与 token 上限 | 作为代理处于请求链路上（除非用异步日志，否则是单点） | **被 Mintlify 收购（2026-03），转维护模式**——安全/缺陷修复与新模型继续发布；Mintlify 协助迁移。[Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) · [Helicone](https://www.helicone.ai/blog/joining-mintlify) |
+| **Helicone** | 约 2 分钟上手；快速排查成本/用量与 token 上限 | 作为代理处于请求链路上（除非用异步日志，否则是单点） | **被 Mintlify 收购（2026-03），转维护模式**——安全修复仍在发布（仓库提交至 2026-11-17）；截至 2026-11-30 官网横幅写明"Helicone 现属 Experiential Labs，细节稍后公布"，changelog 最新一条为 2025-11-26。[Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) · [Helicone](https://www.helicone.ai/blog/joining-mintlify) |
 | **Bifrost** | 主打 LiteLLM 的 Go 高速直替 | 独立生产证据仍偏少 | 50–90× 更低 p99 的说法属**厂商自报**——下注前请在自己的负载上复现。 |
 
 > **怎么读这张表。** 这里每一项都是*正经*项目——有真实维护者或公司，正是本清单收录的那类。我们故意摆出它们的疮疤：一个*毫无*公开批评的网关，通常只是没有公开用户。这些是时点信息且带日期；来源变动很快，签约前请自行核实。
@@ -355,7 +355,7 @@
 
 ## 第七部分 — 身份与治理：SSO 税对照表
 
-企业选型最耗时的是四个不起眼的问题——**SSO、SCIM、RBAC、审计日志**——而没有任何中立方把各家的付费门槛整理到一页上。这里是答案，全部来自厂商一手文档（[机器可读版含逐格原文引用 + 链接](data/identity_matrix.json)，核实于 **2026-07-27**）。只统计控制面能力：数据面认证插件（APISIX `openid-connect`、Higress `key-auth` 等）保护的是*被代理的流量*，不是网关自己的控制台，不计入。"未见文档记载" = 厂商文档没写，**不等于**确认没有。反复出现的模式就是 **SSO 税**：身份与治理恰恰是开源版和低价档止步、企业合同开始的地方。
+企业选型最耗时的是四个不起眼的问题——**SSO、SCIM、RBAC、审计日志**——而没有任何中立方把各家的付费门槛整理到一页上。这里是答案，全部来自厂商一手文档（[机器可读版含逐格原文引用 + 链接](data/identity_matrix.json)，核实于 **2026-11-30**）。只统计控制面能力：数据面认证插件（APISIX `openid-connect`、Higress `key-auth` 等）保护的是*被代理的流量*，不是网关自己的控制台，不计入。"未见文档记载" = 厂商文档没写，**不等于**确认没有。反复出现的模式就是 **SSO 税**：身份与治理恰恰是开源版和低价档止步、企业合同开始的地方。
 
 **图例：** ✅ 所述档位可用 · 💰 付费/企业档门槛 · ❌ 没有 · ❔ 未见文档记载
 
@@ -363,10 +363,10 @@
 
 | 厂商 | SSO（管理/控制面） | SCIM 自动开通 | RBAC | 审计日志 |
 |---|---|---|---|---|
-| **LiteLLM** | ✅ OIDC + SAML，**≤5 用户免费**（v1.76.0+）· 💰 超出需企业版 | 💰 企业版（`/scim`，6 家 IdP；SCIM 移除用户会连带删其 API key） | ✅ 全局角色 + 团队/虚拟 key 免费 · 💰 组织/团队管理员角色企业版 | 💰 企业版（key/团队/用户/模型变更；UI + S3 JSON 导出） |
-| **Portkey** | 💰 企业版（OIDC + SAML，托管控制面）· ❌ 开源网关没有 | ✅ 用户 + 组→工作区（Azure AD、Okta）· 档位 ❔（文档挂在"Enterprise Offering"下） | ⚠️ 厂商自相矛盾：定价页写 Production $49/月，文档横幅写企业版 · ❌ 开源版没有 | 💰 企业版（管理操作、无限期留存、JSON Admin API；无批量文件导出） |
-| **Kong** | 💰 Konnect 企业版（OIDC + SAML）· ❌ 开源版没有 | ❔ 网关侧未见文档记载（Kong 的 SCIM 只属于 Insomnia 产品） | 💰 Konnect Plus 起 / Gateway 企业版 · ❌ 开源 `kong.conf.default` 里零个 `rbac` 配置项 | 💰 企业版（Konnect SIEM webhook，CEF/JSON——⚠️ **仅留存 7 天**即删） |
-| **Apache APISIX / API7** | ❌ 开源版（单一共享 admin key）· 💰 API7 企业版（OIDC/SAML/LDAP） | ❔ 开源版 · 💰 API7 企业版（Okta、Entra ID） | ❌ 开源版 · 💰 API7 企业版（自定义角色 + IAM 式策略） | ❔ 开源版 · 💰 API7 企业版（默认 180 天，JSON/CSV 导出） |
+| **LiteLLM** | ✅ OIDC + SAML，**≤5 用户免费**（v1.76.0+）· 💰 超出需企业版 | 💰 企业版（`/scim/v2`，6 家 IdP；SCIM 移除用户会封禁其 key 并删除用户记录，key 保留以留存历史花费） | ✅ 全局角色 + 团队/虚拟 key 免费 · 💰 组织/团队管理员角色企业版 | 💰 企业版（key/团队/用户/模型/护栏变更；无许可证则不写入；UI + S3 JSON 导出） |
+| **Portkey** | 💰 企业版（OIDC + SAML，托管控制面）· ❌ 开源网关没有 | ✅ 用户 + 组→工作区（Azure AD、Okta）· 💰 仅企业版（官方功能对照表） | ⚠️ 厂商文档自相矛盾：功能对照表把 RBAC 列在 Pro（$49/月），企业版为高级版；访问控制页横幅写企业版 · ❌ 开源版没有 | 💰 仅企业版（官方功能对照表；管理操作、JSON Admin API；留存期未见文档记载；无批量文件导出） |
+| **Kong** | 💰 Konnect 企业版（OIDC + SAML）· ❌ 开源版没有 | ❔ 网关侧未见文档记载（文档只有 Insomnia 的 SCIM；定价页企业版条目列了 SCIM，未核实） | ❔ Konnect Plus 是否含 RBAC 在 Kong 自家定价页上自相矛盾（2 张表写包含、2 张写仅企业版）· 💰 Gateway 企业版 · ❌ 开源 `kong.conf.default` 里零个 `rbac` 配置项 | 💰 企业版（Konnect SIEM webhook，CEF/JSON——⚠️ **仅留存 7 天**即删） |
+| **Apache APISIX / API7** | ❌ 开源版（静态 Admin API key，无用户登录）· 💰 API7 企业版（OIDC/SAML/LDAP/CAS） | ❔ 开源版 · 💰 API7 企业版（Okta、Entra ID） | ❌ 开源版（仅静态 admin/viewer key 角色）· 💰 API7 企业版（自定义角色 + IAM 式策略） | ❔ 开源版 · 💰 API7 企业版（默认 60 天，可配置；JSON/CSV 导出） |
 | **Higress（开源）** | ❌ 单一本地管理员账号（控制台登录管理还在路线图上） | ❔ 未见文档记载 | ❌ 单管理员模型，控制台无角色 | ❔ 未见文档记载 |
 | **Kaeso** | ✅ 免费，每个组织均可（OIDC；各组织管理员自行接入 IdP）· 无付费版（项目自述） | ✅ 免费（SCIM 2.0；停用时将成员移出组织及其项目并归档其 API Key） | ✅ 免费（6 个组织角色 + 项目角色 + 按成员的单项权限；Auditor 角色看不到提示词和输出） | ✅ 免费（组织、项目与实例审计日志；JSON Lines 导出） |
 
@@ -374,12 +374,12 @@
 
 | 厂商 | SSO | SCIM | RBAC | 审计日志 |
 |---|---|---|---|---|
-| **OpenRouter** | 💰 企业版（SAML：Okta、Entra ID、Google Workspace、自定义） | 💰 企业版（组→工作区映射；IdP 停用即失效其组织级 key） | ✅ 仅 2 种角色（Admin/Member）+ 按工作区分配 · 档位 ❔ | ❔ **未见管理操作审计日志的文档**——只有用量 CSV/PDF 导出 |
+| **OpenRouter** | 💰 企业版（SAML：Okta、Entra ID、Google Workspace、自定义） | 💰 企业版（SSO 开通后可自助启用；组→工作区映射；IdP 停用即失效其组织级 key） | ✅ 仅 2 种角色（Admin/Member）+ 按工作区分配 · 付费档（定价表"Admin Controls"：Free 无、Standard 起有；文档：工作区角色需付费档）· 并非仅企业版，对应关系为推断 | ❔ **未见管理操作审计日志的文档**——只有用量 CSV/PDF 导出 |
 | **Vercel AI Gateway** | 💰 企业版，或 Pro 付费加购 **$300/月**（SAML，20+ IdP） | 💰 仅企业版（Directory Sync——Pro 加钱也买不到） | ✅ Pro 团队级 · 💰 企业版加项目级 | 💰 仅企业版（CSV + SIEM 流式 / Audit Log Drains） |
-| **Cloudflare AI Gateway** | ✅ **所有套餐免费**（仪表盘 SSO，任意 Cloudflare One IdP，含 SAML） | 💰 仅企业版（Okta、Entra ID、Authentik） | ✅ 70+ 账号角色 + 域名/资源级作用域（域名级当年面向企业版发布；现文档未写档位） | ✅ 所有套餐，留存 18 个月，CSV/API · 💰 Logpush 导出企业版 |
-| **Higress 托管（阿里云 APIG）** | ✅ 免费（RAM SAML 2.0，账号面） | ✅ CloudSSO SCIM 2.0（Okta、Entra ID、Keycloak） | ✅ RAM 角色 + 自定义 JSON 策略，资源级（服务代码 `apig`） | ✅ ActionTrail（90 天免费，可投递 SLS/OSS） |
+| **Cloudflare AI Gateway** | ✅ **所有套餐免费**（仪表盘 SSO，任意 Cloudflare One IdP，含 SAML） | 💰 仅企业版（Okta、Entra ID、Authentik） | ✅ 97 个账号角色 + 14 个域名级与 9 个资源级（Beta）角色（域名级档位未能复核；文档未写档位） | ✅ 所有套餐，留存 18 个月，CSV/API · 💰 Logpush 导出企业版 |
+| **Higress 托管（阿里云 APIG）** | ✅ 免费（RAM SAML 2.0，账号面） | ✅ CloudSSO SCIM 2.0（Okta、Entra ID、Keycloak） | ✅ RAM 角色 + 自定义 JSON 策略，资源级（服务代码 `apig`） | ✅ ActionTrail（默认留存 90 天；可投递 SLS/OSS/MaxCompute，按目的端计费） |
 
-> **怎么读这张 SSO 税表。**（1）**十家里六家把 SSO 关在付费/企业档后面。** 最初九家里，Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；最初九家里 LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费），而 2026-11-30 加入的 Kaeso（1.0 之前、单人维护）称四项能力均免费、无付费版（项目自述）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 干脆没有管理操作审计日志的文档；LiteLLM 和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
+> **怎么读这张 SSO 税表。**（1）**十家里六家把 SSO 关在付费/企业档后面。** 最初九家里，Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；最初九家里 LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费），而 2026-11-30 加入的 Kaeso（1.0 之前、单人维护）称四项能力均免费、无付费版（项目自述）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 干脆没有管理操作审计日志的文档；LiteLLM（无许可证则不写入）和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
 
 ---
 
@@ -409,4 +409,4 @@
 
 *作为 [Awesome AI Gateway](README.zh-CN.md) 的一部分维护。模型分数与价格变化很快；本评测集按公开节奏审阅，每个数字都在其来源处标注日期。*
 
-**最近审阅：2026-07-28** · 基准与价格快照见 [`data/models.json`](data/models.json)，网关评分见 [`data/gateways_eval.json`](data/gateways_eval.json)。
+**最近审阅：2026-11-30** · 基准与价格快照见 [`data/models.json`](data/models.json)，网关评分见 [`data/gateways_eval.json`](data/gateways_eval.json)。

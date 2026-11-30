@@ -1,130 +1,161 @@
 {
-  "_comment": "Supply-chain security posture per major OSS gateway, from primary sources (repo files, release assets, registry attestations, published security advisories — machine-checked via the GitHub API and CVE.org). Answers 'who signs their releases, publishes SBOMs, runs a disclosure process — and what actually got exploited?'. IMPORTANT reading rule: a high advisory count with fast fixes signals a working disclosure process (transparency), NOT extra danger; the worst posture is an unpatched advisory on a dormant repo. 'none found' = we searched the repo, workflows, release assets and registries and found no evidence — not proof of absence.",
-  "as_of": "2026-08-31",
-  "review_note": "本轮复核 2026-08-31(上一版 2026-07-29)。**这是部分复核,不是全量重验**:实际回查了 6/10 条记录,依据各条自带的 sources 重新取证。结果:2 条已更正、3 条经取证确认不变、1 条取证后仍无法判定。 **未复核(7 项)**:Portkey-AI/gateway、maximhq/bifrost、higress-group/higress、Helicone/ai-gateway、all rows、incidents list、debunked list——这些条目的值仍是上一版的,下一轮优先补。 LiteLLM 与 new-api 的顾问数经 GitHub security-advisories API 独立复核(14 / 15),非仅页面抓取。",
+  "_comment": "Supply-chain security posture per major OSS gateway, from primary sources (repo files, release assets, registry attestations, published security advisories, CISA KEV — machine-checked via the GitHub API, CVE.org and NVD). Answers 'who signs their releases, publishes SBOMs, runs a disclosure process — and what actually got exploited?'. IMPORTANT reading rule: a high advisory count with fast fixes signals a working disclosure process (transparency), NOT extra danger; the worst posture is an unpatched advisory on a dormant repo. 'none found' = we searched the repo, workflows, release assets and registries and found no evidence — not proof of absence.",
+  "as_of": "2026-11-30",
+  "review_note": "Full re-review 2026-11-30 (previous version 2026-08-31, which was partial). All 10 gateway rows were re-checked on 2026-11-29/30 against the GitHub API (security advisories, releases, community profile, workflows), CVE.org records, NVD, the CISA KEV feed, PyPI and npm registries, and vendor docs. 7 rows changed in a material way (LiteLLM signing and 16 new GHSAs plus two KEV additions, Kong 12 new CVEs, APISIX 14 new CVEs and a corrected count, Portkey two unpatched CVEs, Bifrost two RCEs, Higress 10 new GHSAs, one-api a second unpatched CVE); 3 rows were re-confirmed with small corrections (new-api no new GHSAs, 9router GHSA list unchanged but latest-release and 'unpatched' claims revised, Helicone ai-gateway signing status resolved from unknown to none found). 3 new incidents added (the 2026-10-21 LiteLLM v1.107.0 compromise and two KEV additions); the 4 existing incidents are kept as historical and were not re-researched. Both debunked items still hold. Not re-verified: Shai-Hulud May 2026 wave details and the NHS timeline (nhs.uk blocks automated fetches, 403), Kong's 'since EE 3.5.0.2' wording (replaced by the docs page's current minimum version), new-api cosign signatures were read from the workflow rather than verified on the registry. Counts from NVD keyword searches (APISIX, Kong) are lower bounds. web search was unavailable, so incidents outside the gateway repos' own advisory feeds, KEV and CVE.org were not swept.",
   "legend": {
     "signed_releases": "release artifacts cryptographically signed (cosign/GPG): yes (how) | none found | unknown",
     "provenance_sbom": "SLSA provenance and/or SBOM published: yes (how) | none found",
     "security_md": "a SECURITY.md / disclosure policy in the repo: yes | no",
-    "advisories_2025_26": "count of security advisories published 2025-2026 (repo GHSAs + CNA records verified at CVE.org), with the notable ones",
+    "advisories_2025_26": "count of security advisories published 2025-2026 (repo GHSAs + CNA records verified at CVE.org; counts taken from an NVD keyword search are lower bounds), with the notable ones",
     "posture_note": "one-line honest read of the row"
   },
   "gateways": [
     {
       "repo": "BerriAI/litellm",
-      "signed_releases": "yes — cosign-signed Docker images since v1.83.0 (introduced after the March 2026 PyPI compromise; fixed public key cosign.pub, verify commands embedded in every release)",
-      "provenance_sbom": "none found (no SLSA, no SBOM)",
+      "signed_releases": "yes — keyless cosign (Sigstore certificate bound to the BerriAI/project-releaser release.yml workflow, signature in the Rekor log) on release images and the Helm chart, for every release since v1.111.0-dev.3 (2026-11-15); verify with `cosign verify --certificate-identity ... --certificate-oidc-issuer https://token.actions.githubusercontent.com`, not `--key`. Releases before that carry key-based cosign signatures (key introduced after the March 2026 compromise, rotated 2026-10-23 after the October compromise). A signature proves which pipeline built an image, not that the pipeline was uncompromised: the poisoned v1.107.0 images carried a valid signature from the then-current key (vendor post, 2026-10-21)",
+      "provenance_sbom": "partial — PyPI publish attestations (PEP 740, GitHub trusted publisher BerriAI/project-releaser release.yml) are served for litellm 1.110.0 and 1.111.1 but not for 1.106.2 (pypi.org/integrity, checked 2026-11-29); no SLSA build provenance and no SBOM found",
       "security_md": "yes",
-      "advisories_2025_26": "14 published GHSAs, all 2026 — 3 critical: auth bypass via Host header injection (CVE-2026-49468, 9.8, fixed 1.84.0), SQL injection in proxy key verification (CVE-2026-42208, 9.8, fixed 1.83.7), OIDC cache-key-collision auth bypass (CVE-2026-35030, fixed 1.83.0); plus the KEV-listed MCP command-exec chain (CVE-2026-42271, fixed 1.83.7) | +2 published 2026-08-26 (moderate): GHSA-3cv6-jpf6-8222 'Authenticated SSRF and provider-credential exfiltration via unvalidated request-body routing parameters' and CVE-2026-59823 / GHSA-hx8v-g79f-8w5f 'SSRF via the user_config request parameter'. Moderate by CVSS, but credential exfiltration from the component that holds every provider key is worth weighing above its score.",
-      "posture_note": "Most-deployed OSS gateway = most-attacked; disclosure process works and fixes land fast — pin >=1.84.0 and keep the control plane off the public internet",
+      "advisories_2025_26": "30 published repo GHSAs, all 2026 (5 critical, 9 high, 13 medium, 3 low; GitHub security-advisories API, 2026-11-29); 16 of them published after the previous review (2026-08-31..2026-11-24). Earlier set (unchanged): 3 critical — Host-header auth bypass (CVE-2026-49468, 9.8, fixed 1.84.0), SQL injection in proxy key verification (CVE-2026-42208, 9.8, fixed 1.83.7), OIDC cache-key-collision auth bypass (CVE-2026-35030, fixed 1.83.0) — plus the KEV-listed MCP command-exec chain (CVE-2026-42271, fixed 1.83.7) and two moderate SSRF/credential-exfiltration advisories of 2026-08-26 (GHSA-3cv6-jpf6-8222 = CVE-2026-84377, fixed 1.88.6 and backports up to 1.96.2; CVE-2026-59823 / GHSA-hx8v-g79f-8w5f, fixed 1.83.9). New critical: CVE-2026-114612 / GHSA-7hp6-4w63-5g45 (privilege escalation to Proxy Admin through cross-domain reuse of the salt key, CVSS 9.9; the GHSA range starts at 1.91.0 but the CVE record says >=1.87.0; fixed 1.100.4 / 1.101.3 / 1.102.2 / 1.103.1 / 1.104.0rc2; GHSA 2026-09-30, CVE 2026-10-22) and GHSA-w4c7-34wj-hqm8 (unauthenticated file read leaks the master key, Enterprise-licensed proxies only, fixed 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5; 2026-10-27). New high: GHSA-g5ff-637f-6q2m (Vertex credentials to /utils/transform_request allow local file read and command execution, fixed 1.88.6 and backports; 2026-10-01), GHSA-2rwg-2wh4-7c4f (secret exfiltration via Azure Entra parameters in the request body, fixed 1.106.9 / 1.108.6 / 1.109.1 / 1.110.0-rc.2; 2026-11-12), GHSA-m8fp-3f3g-j5p7 (persistent deployment poisoning via client-side api_base, fixed 1.103.0; 2026-11-23), GHSA-w5h5-479w-p5hx (JWT/SSO email fallback signs in as another user, fixed 1.111.0; 2026-11-24; the GHSA carries no CVE id, and the VulnCheck record CVE-2026-93355 appears to describe the same flaw but lists affected versions through 1.102.1 with no fix, so that link is matched by description only). Another 9 medium and 1 low in the same window (cross-tenant spend/tag reads, plaintext passwords on bulk update, unhashed keys in spend logs). CISA KEV additions in the window: CVE-2026-59822 (2026-09-02) and CVE-2026-40217 (2026-11-18), see incidents; four LiteLLM CVEs are KEV-listed in total (CVE-2026-42208 on 2026-05-08 and CVE-2026-42271 on 2026-06-08 came earlier). Six ZDI-assigned CVEs (CVE-2026-136535..136540, 2026-11-24, two of them code-execution, CVSS 7.2) also appeared at CVE.org; we did not map them to GHSAs. Count caveat: LiteLLM's SECURITY.md says new GHSA submissions are closed from 2026-11-11 and reports go to a HackerOne-triaged form, so the GHSA count will under-report from here on.",
+      "posture_note": "Most-deployed OSS gateway = most-attacked, and its release pipeline was compromised twice in 2026 (March; and 2026-10-21, v1.107.0 built from a lookalike fork). The disclosure process works and fixes land fast, but pin exact versions, never track `latest`, verify the keyless cosign signature, run >=1.111.0 (the highest fixed version in any published GHSA; latest stable 1.111.1, 2026-11-29) and keep the control plane off the public internet",
       "sources": [
         "https://github.com/BerriAI/litellm/security/advisories",
-        "https://github.com/BerriAI/litellm/blob/litellm_internal_staging/security.md",
-        "https://docs.litellm.ai/blog/security-update-march-2026"
+        "https://github.com/BerriAI/litellm/blob/main/.github/SECURITY.md",
+        "https://docs.litellm.ai/blog/security-update-march-2026",
+        "https://docs.litellm.ai/blog/security-incident-oct-21-2026",
+        "https://pypi.org/integrity/litellm/1.111.1/litellm-1.111.1.tar.gz/provenance",
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       ]
     },
     {
       "repo": "QuantumNous/new-api",
-      "signed_releases": "yes — cosign-signed Docker images + manifests",
-      "provenance_sbom": "yes — buildx SBOM enabled; release binaries ship checksums",
+      "signed_releases": "yes — cosign signing of the image digest and tag manifests (calciumion/new-api) in .github/workflows/docker-build.yml; latest release v1.0.0-rc.52 (2026-11-27). Workflow read 2026-11-29; the signature itself was not verified against the registry",
+      "provenance_sbom": "yes — buildx `provenance: mode=max` and `sbom: true` in the docker-build workflow; release binaries ship sha256 checksum files (checksums-linux/macos/windows.txt on v1.0.0-rc.52)",
       "security_md": "yes",
-      "advisories_2025_26": "15 published GHSAs — critical: quota-billing integer overflow enabling negative charges / self-crediting (GHSA-8r8v-xf7q-rcpr, fixed 1.0.0-rc.18), User-List API leaking the root access token (CVE-2026-64859, fixed v1.0.0-rc.7); high: Stripe webhook signature bypass = unlimited quota fraud (CVE-2026-41432, fixed 0.12.10), unauthenticated payment-webhook DoS, four separate SSRF bypasses (2025-10 through 2026-07) | +1 published 2026-08-07 (high): GHSA-j6gc-4893-qwmp 'Redis user quota cache overwrite via PUT /api/user/self allows quota bypass' — lands directly in the billing surface this row already flags.",
-      "posture_note": "Strong release hygiene (cosign + SBOM), but the billing/webhook attack surface is where its critical bugs cluster — if you sell quota through it, patch immediately and egress-restrict",
+      "advisories_2025_26": "15 published GHSAs (2 critical, 9 high, 4 medium; 2 in 2025, 13 in 2026) — none published since the previous review: the newest is still GHSA-j6gc-4893-qwmp (2026-08-07). Critical: quota-billing integer overflow enabling negative charges / self-crediting (GHSA-8r8v-xf7q-rcpr, now CVE-2026-71479, fixed 1.0.0-rc.18), User-List API leaking the root access token (CVE-2026-64859, fixed v1.0.0-rc.7); high: Stripe webhook signature bypass = unlimited quota fraud (CVE-2026-41432, fixed 0.12.10), unauthenticated payment-webhook DoS, four separate SSRF bypasses (2025-10 through 2026-07), Redis user quota cache overwrite via PUT /api/user/self allowing quota bypass (GHSA-j6gc-4893-qwmp / CVE-2026-64865, fixed >=1.0.0-rc.16; GitHub rates it high, the CVE.org record scores CVSS 4.0 6.0 medium). Two older GHSAs record no patched version: GHSA-5353-f8fq-65vc (CVE-2026-32879) and GHSA-v5c3-6wvc-pc2q (CVE-2026-42339, SSRF filter bypass via 0.0.0.0). Outside GitHub: CVE-2026-82909 (VulDB, 2026-08-31, medium 5.3) — a revoked API token still passes /api/usage/token/, affects up to 1.0.0-rc.15, upgrade to 1.0.0-rc.17",
+      "posture_note": "Strong release hygiene (cosign + SBOM + provenance in CI), but the billing/webhook attack surface is where its critical bugs cluster — if you sell quota through it, run the current release (>=1.0.0-rc.18 covers every fixed advisory above) and egress-restrict",
       "sources": [
-        "https://github.com/QuantumNous/new-api/security/advisories"
+        "https://github.com/QuantumNous/new-api/security/advisories",
+        "https://github.com/QuantumNous/new-api/blob/main/.github/workflows/docker-build.yml",
+        "https://github.com/QuantumNous/new-api/releases",
+        "https://www.cve.org/CVERecord?id=CVE-2026-82909"
       ]
     },
     {
       "repo": "songquanpeng/one-api",
-      "signed_releases": "none found — raw binaries, no checksums, no cosign",
+      "signed_releases": "none found — latest release v0.6.10 (2025-02-02) ships four raw binaries (one-api, one-api-arm64, one-api-macos, one-api.exe), no checksums, no signatures (release assets listed 2026-11-29)",
       "provenance_sbom": "none found",
       "security_md": "no",
-      "advisories_2025_26": "1 — XSS in System Setting (CVE-2025-3801, medium): UNPATCHED, latest release v0.6.10 (2025-02-02) is still affected",
-      "posture_note": "The worst pattern on this table: a known CVE with no fixed version on an effectively dormant project — prefer new-api for new deployments",
+      "advisories_2025_26": "2 known vulnerabilities, both UNPATCHED in the latest release v0.6.10: XSS in System Setting (CVE-2025-3801, medium, CVSS 4.8 / 2.4); and missing authorization on URL-parameter channel pinning (CVE-2026-81027, VulnCheck CNA, 2026-08-26, CVSS 4.0 8.4 high): the /:channelid path parameter selects a channel with no role check, unlike the admin-gated key-suffix path, so a non-admin caller can pin a specific channel (upstream issue #2410 open since 2026-06-12). No GHSAs published. The default branch has had no commit since 2025-02-21",
+      "posture_note": "The worst pattern on this table: two known CVEs with no fixed version on a dormant project (no default-branch commit since 2025-02-21) — prefer new-api for new deployments",
       "sources": [
         "https://www.cve.org/CVERecord?id=CVE-2025-3801",
-        "https://github.com/songquanpeng/one-api/releases"
+        "https://www.cve.org/CVERecord?id=CVE-2026-81027",
+        "https://github.com/songquanpeng/one-api/releases",
+        "https://github.com/songquanpeng/one-api/issues/2410"
       ]
     },
     {
       "repo": "Kong/kong",
-      "signed_releases": "yes (Enterprise images) — cosign via GitHub OIDC since EE 3.5.0.2; OSS image signing not documented",
-      "provenance_sbom": "yes — SLSA build provenance documented with verify instructions",
+      "signed_releases": "yes (Enterprise images) — cosign, documented for Kong Gateway 3.5 and later (the page's minimum version; the earlier 'EE 3.5.0.2' wording was not re-confirmed); OSS image signing not documented; the OSS release workflow references a GPG signing key for packages",
+      "provenance_sbom": "yes — SLSA build provenance documented with cosign verify-attestation instructions (docs page re-read 2026-11-29); SBOMs are also published for Kong Gateway Enterprise artifact images since 3.3 (developer.konghq.com/gateway/sbom lists 3.3 through 3.16.0.0); no OSS-image SBOM found",
       "security_md": "yes",
-      "advisories_2025_26": "1 — HTTP request smuggling in Kong Gateway Enterprise 3.4-3.14 (CVE-2026-6338, Kong CNA, 2026-06-11, fixed per-branch); zero GHSAs on the OSS repo",
-      "posture_note": "Mature process (CNA, PSA page, provenance docs); note two widely-circulated 'critical Kong CVEs' (CVE-2026-29413/-29414) do not exist at CVE.org — AI-generated blogspam",
+      "advisories_2025_26": "13 Kong Gateway / AI Gateway CVEs from the Kong CNA found in 2026 (NVD keyword search, lower bound), 12 of them after the previous review; zero GHSAs published on the OSS repo (GitHub API, 2026-11-29). Notable: CVE-2026-1907 (2026-10-12, CVSS 4.0 7.5 high) — SQL injection in Hybrid-mode clustering RPC, affects Enterprise and OSS, OSS fixed in 3.9.4 (released 2026-10-12), needs network access to the control-plane clustering port plus a valid client certificate; the GHSA the record links returns 404; CVE-2026-92544 (2026-11-10, 8.7 high) — SQL injection in the LLM usage counters of Kong Gateway Enterprise and Kong AI Gateway, fixed 3.10.0.20 / 3.13.0.12 / 3.14.0.17 / 3.15.0.7 / 3.16.0.2 and AI Gateway 2.2.1; CVE-2026-14916 (2026-09-16, 7.7 high) — JWT algorithm confusion in MCP OAuth2 / DataKit validation, Enterprise, fixed per branch (e.g. 3.15.0.3, 3.14.0.12); CVE-2026-96437 (2026-11-10, 8.2 high) — ai-azure-content-safety skips inspection of bodies larger than the buffer; a 2026-11-10 batch of 10 Enterprise/AI Gateway CVEs in total (RBAC escalation, SAML audience, cache-key flaws in proxy-cache and request-callout). Earlier: HTTP request smuggling in Enterprise 3.4-3.14 (CVE-2026-6338, 2026-06-11)",
+      "posture_note": "Mature process (CNA, PSA page, provenance docs) and fast per-branch fixes, but the AI-gateway features are now the bug surface: SQL injection in LLM usage counters and a content-safety bypass in November. Most of the batch is Enterprise-only; the one OSS-affecting CVE is fixed in 3.9.4. Two widely-circulated 'critical Kong CVEs' (CVE-2026-29413/-29414) still do not exist at CVE.org (rechecked 2026-11-29) — AI-generated blogspam",
       "sources": [
         "https://developer.konghq.com/how-to/verify-build-provenance-for-signed-images/",
-        "https://www.cve.org/CVERecord?id=CVE-2026-6338"
+        "https://developer.konghq.com/how-to/verify-signatures-for-signed-images/",
+        "https://developer.konghq.com/gateway/sbom/",
+        "https://www.cve.org/CVERecord?id=CVE-2026-6338",
+        "https://www.cve.org/CVERecord?id=CVE-2026-1907",
+        "https://www.cve.org/CVERecord?id=CVE-2026-92544",
+        "https://www.cve.org/CVERecord?id=CVE-2026-14916"
       ]
     },
     {
       "repo": "apache/apisix",
-      "signed_releases": "yes — GPG-signed source releases (.asc + .sha512 on ASF mirrors)",
-      "provenance_sbom": "ASF release process; no SBOM found",
+      "signed_releases": "yes — GPG-signed source releases (.asc + .sha512 on ASF mirrors; present for 3.21.0, the latest release, 2026-11-19)",
+      "provenance_sbom": "ASF release process; no SBOM found (repo tree and workflows searched 2026-11-29)",
       "security_md": "yes",
-      "advisories_2025_26": "7 CVEs (Apache CNA, verified at CVE.org) — the 2026 cluster is auth-plugin bypasses: jwt-auth algorithm confusion (CVE-2026-39999), openid-connect header spoofing in default config (CVE-2026-44087), cas-auth session injection (CVE-2026-49871) — all fixed in 3.17.0; plus forward-auth header injection (fixed 3.16.0), basic-auth creds logged (CVE-2025-62232, fixed 3.14)",
-      "posture_note": "Textbook ASF hygiene; the pattern to watch is auth-plugin bypasses — run >=3.17.0 if any auth plugin fronts your LLM routes",
+      "advisories_2025_26": "36 Apache-CNA CVEs in 2025-26 (35 returned by an NVD keyword search for APISIX plus CVE-2025-62232, which that search misses; lower bound — the previous row's '7' undercounted), 18 of them since 2026-08-26 and 14 after the previous review (7 on 2026-10-01, 7 on 2026-11-13). Earlier cluster (unchanged): auth-plugin bypasses — jwt-auth algorithm confusion (CVE-2026-39999), openid-connect header spoofing in default config (CVE-2026-44087), cas-auth session injection (CVE-2026-49871) — all fixed in 3.17.0; forward-auth header injection (CVE-2026-31908, affects through 3.15.0, fixed 3.16.0), basic-auth creds logged (CVE-2025-62232, fixed 3.14). Newer, by CVE.org record: CVE-2026-75005 (2026-08-27, 8.7 high) unauthenticated CPU exhaustion in GraphQL handling; CVE-2026-94250 (2026-10-01, 8.2 high) unauthenticated memory exhaustion in batch-requests, affects through 3.18.0, fixed 3.19.0; CVE-2026-124679 (2026-11-13, 7.8 high) jwe-decrypt / forward-auth passes a client-supplied identity header, affects 3.18.0 through 3.19.0, fixed 3.20.0; CVE-2026-124680 (7.0 high) route-level auth bypass through a path-normalization mismatch, affects through 3.19.0, fixed 3.20.0; CVE-2026-94212 (6.4) saml-auth impersonation, affects 3.17.0 through 3.18.0, fixed 3.19.0; CVE-2026-124726 (6.9) openapi-to-mcp can reach an API path the document does not declare, fixed 3.20.0",
+      "posture_note": "Textbook ASF hygiene and quick fixes, but the auth-plugin spoofing/bypass pattern keeps recurring and now reaches the new MCP plugin — run >=3.20.0 (covers every fix listed; latest 3.21.0) if any auth plugin fronts your LLM routes",
       "sources": [
-        "https://downloads.apache.org/apisix/",
-        "https://apisix.apache.org/blog/2025/10/31/cve-2025-62232/"
+        "https://downloads.apache.org/apisix/3.21.0/",
+        "https://apisix.apache.org/blog/2025/10/31/cve-2025-62232/",
+        "https://www.cve.org/CVERecord?id=CVE-2026-94250",
+        "https://www.cve.org/CVERecord?id=CVE-2026-124679",
+        "https://www.cve.org/CVERecord?id=CVE-2026-124726"
       ]
     },
     {
       "repo": "Portkey-AI/gateway",
-      "signed_releases": "none found — npm package ships without provenance attestations",
+      "signed_releases": "none found — the npm package @portkey-ai/gateway 1.15.2 (2026-01-12, latest) ships without provenance attestations; the GitHub release has no assets",
       "provenance_sbom": "none found",
       "security_md": "yes",
-      "advisories_2025_26": "1 — SSRF via Custom Host (CVE-2025-66405, medium, fixed 1.14.0, 2025-12-01)",
-      "posture_note": "Light OSS surface, light process; the commercial cloud is where its compliance story lives",
+      "advisories_2025_26": "1 repo GHSA — SSRF via Custom Host (CVE-2025-66405, medium, fixed 1.14.0, 2025-12-01). Two newer CVEs from the VulnCheck CNA affect 1.14.0 through 1.15.2, which is the latest npm release, and list NO fixed version: CVE-2026-82270 (2026-08-28, CVSS 4.0 8.7 high) — SSRF through /v1/proxy/*, which lacks the requestValidator middleware, so an x-portkey-custom-host header pointing at internal addresses can forward Authorization headers and exfiltrate provider API keys (upstream issue #1718 open since 2026-07-03); CVE-2026-110719 (2026-10-14, 6.9 medium) — SSRF to loopback and Docker-host services because isValidCustomHost trusts localhost-style hosts when TRUSTED_CUSTOM_HOSTS is unset. No GHSA was published for either",
+      "posture_note": "Light OSS surface, light process: two SSRFs with credential-exfiltration impact are on record against the latest published release, with no fixed version; do not expose the OSS gateway to untrusted callers. The commercial cloud is where its compliance story lives",
       "sources": [
-        "https://github.com/advisories/GHSA-hhh5-2cvx-vmfp"
+        "https://github.com/advisories/GHSA-hhh5-2cvx-vmfp",
+        "https://www.cve.org/CVERecord?id=CVE-2026-82270",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110719",
+        "https://github.com/Portkey-AI/gateway/issues/1718"
       ]
     },
     {
       "repo": "maximhq/bifrost",
-      "signed_releases": "none found",
-      "provenance_sbom": "none found",
+      "signed_releases": "none found — no release signatures or container signing in the repo or workflows (searched 2026-11-29); latest release transports/v2.7.0 (2026-11-27) has no assets",
+      "provenance_sbom": "partial — the npm wrapper @maximhq/bifrost (1.6.3) carries an npm SLSA v1 provenance attestation (publish with --provenance) and OpenSSF Scorecard results are published; no container or binary provenance and no SBOM found",
       "security_md": "yes",
-      "advisories_2025_26": "1 — SSRF deny-list gaps (CGNAT/6to4/NAT64 ranges allowed) in FetchAndEncodeURL (CVE-2026-55245, high, fixed 1.5.16, 2026-07-21)",
-      "posture_note": "Young project, one high SSRF fixed promptly; no signing story yet — pin exact versions",
+      "advisories_2025_26": "3 repo GHSAs, all 2026 (1 critical, 2 high). SSRF deny-list gaps (CGNAT/6to4/NAT64 ranges allowed) in FetchAndEncodeURL (CVE-2026-55245, high, fixed core 1.5.16 per the GHSA although the CVE text says 'prior to 1.5.17', 2026-07-21). New 2026-09-23: GHSA-86gf-xh3g-rvxq 'Bifrost MCP Stdio RCE' (critical, CVSS 9.8) — an unauthenticated POST /api/mcp/client registering an MCP stdio client runs a command as the Bifrost process user when management auth is off, which is the default (appears to correspond to CVE-2026-90898, matched by description since the GHSA carries no CVE id; fixed in transports v2.1.0, v2.0.0 still allows it); GHSA-2qp8-4xgm-fw6g / CVE-2026-86242 (high, 8.1) — unauthenticated RCE through a custom plugin HTTP path on dynamically linked builds, fixed in transports v2.0.0 per the CVE record (the GHSA lists 2.1.0)",
+      "posture_note": "Young project: two unauthenticated RCEs in September, both reachable because the management API is open by default; fixed in transports 2.0.0/2.1.0 (latest 2.7.0). Enable governance auth, run >=2.1.0 and pin exact versions — there is no signing story yet",
       "sources": [
-        "https://github.com/maximhq/bifrost/security/advisories"
+        "https://github.com/maximhq/bifrost/security/advisories",
+        "https://www.cve.org/CVERecord?id=CVE-2026-90898",
+        "https://www.cve.org/CVERecord?id=CVE-2026-86242",
+        "https://registry.npmjs.org/@maximhq/bifrost/latest"
       ]
     },
     {
       "repo": "higress-group/higress",
-      "signed_releases": "none found (hgctl tarballs unsigned)",
-      "provenance_sbom": "none found",
+      "signed_releases": "none found — releases ship hgctl archives and crd.yaml with no signatures or checksums (v2.2.6, 2026-11-10); the newest release, v2.2.7 (2026-11-30), listed only crd.yaml when checked",
+      "provenance_sbom": "none found — the image release workflow only stamps unsigned OCI annotations (source commit, plugin snapshot sha256, gateway version); no SLSA attestation and no SBOM",
       "security_md": "yes",
-      "advisories_2025_26": "0 published (repo GHSAs and NVD both empty — absence of advisories is not evidence of absence of bugs)",
-      "posture_note": "No public disclosure track record either way; judge by the Alibaba-backed release cadence, not by the empty advisory page",
+      "advisories_2025_26": "10 repo GHSAs, all published 2026-11-06 (3 critical, 5 high, 2 medium; module github.com/alibaba/higress) — the previous row's '0 published' no longer holds. Critical: hmac-auth-apisix override rule without an allow list skips authentication (GHSA-vwrx-mmcf-hjwj, >=2.1.7), X-Mse-Consumer appended instead of replaced so any authenticated consumer can forge gateway identity (GHSA-m4wc-gcm6-7m94, >=2.0.0), unauthorized write to Milvus via the RAG MCP server enabling stored prompt injection (GHSA-wvrm-p9j5-gx8m, >=2.1.8) — all fixed in 2.2.5. High: HTTP/2 bodies bypass the ext-auth body policy and HMAC digest check, cross-namespace Kubernetes Secret exfiltration through Ingress annotation templating, query-carried path traversal out of the ai-proxy basePath and past ext-auth, all fixed 2.2.5; GHSA-h5gr-pxqp-9m3f (the allowTools MCP policy is route-scoped, a plain HTTP route to the same backend bypasses it; affects >=2.1.0 <=2.2.4) records NO patched version. Medium: jwt-auth fails open on a malformed Cookie header and an unanchored CORS regex, fixed 2.2.4. Also CVE-2026-92790 (VulnCheck, 2026-09-16, 6.9): the same Cookie-parsing panic bypasses AI token rate limiting, fixed 2.2.4",
+      "posture_note": "Now has a public disclosure record, and it clusters on identity: header-trust and auth-bypass flaws plus an MCP policy gap. Run >=2.2.5 (latest 2.2.7, 2026-11-30); GHSA-h5gr lists no fix, but its affected range ends at 2.2.4, below the latest release",
       "sources": [
-        "https://github.com/higress-group/higress/security"
+        "https://github.com/higress-group/higress/security",
+        "https://github.com/higress-group/higress/security/advisories/GHSA-vwrx-mmcf-hjwj",
+        "https://github.com/higress-group/higress/security/advisories/GHSA-h5gr-pxqp-9m3f",
+        "https://www.cve.org/CVERecord?id=CVE-2026-92790"
       ]
     },
     {
       "repo": "Helicone/ai-gateway",
-      "signed_releases": "unknown",
+      "signed_releases": "none found — release assets (latest v0.2.0-beta.30, 2025-07-21) are cargo-dist archives with .sha256 checksum files only, no signatures",
       "provenance_sbom": "none found",
       "security_md": "no",
-      "advisories_2025_26": "1 — SSRF toward the AWS metadata service in build_target_url (CVE-2026-15508, low, <=0.2.0-beta.30): no patched version listed",
-      "posture_note": "Beta-stage with an open low-severity advisory and no disclosure policy; the hosted product is the maintained path (post-Mintlify acquisition)",
+      "advisories_2025_26": "1 — SSRF toward the AWS metadata service in build_target_url (CVE-2026-15508; GitHub rates it low, the VulDB CNA record scores CVSS 5.3-6.3 medium; affects up to 0.2.0-beta.30, which is still the latest release): no patched version listed. Not this repo: the separate Helicone/helicone platform has CVE-2026-85178 (2026-09-03, 8.3 high, cross-tenant provider-key disclosure) and CVE-2026-108602 (2026-10-10, webhook SSRF)",
+      "posture_note": "Beta-stage OSS repo with an open advisory, no disclosure policy and no default-branch commit since 2025-11-21 (a license change); the hosted product is the maintained path after the Mintlify acquisition (announced 2026-03-03), and its own platform CVEs are tracked in a different repo",
       "sources": [
-        "https://github.com/advisories/GHSA-9fxj-mchq-843p"
+        "https://github.com/advisories/GHSA-9fxj-mchq-843p",
+        "https://www.cve.org/CVERecord?id=CVE-2026-15508",
+        "https://github.com/Helicone/ai-gateway/releases",
+        "https://www.mintlify.com/blog/mintlify-acquires-helicone",
+        "https://www.cve.org/CVERecord?id=CVE-2026-85178"
       ]
     },
     {
       "repo": "decolua/9router",
-      "signed_releases": "none found",
+      "signed_releases": "none found — GitHub releases (latest v0.5.35) have no assets, npm 0.5.123 (2026-11-23) carries no attestations, and the Docker workflow sets provenance and sbom to false",
       "provenance_sbom": "none found",
       "security_md": "no",
-      "advisories_2025_26": "19 published advisories, 6 critical / 11 high / 2 medium — and 12 of them in July 2026 alone. Criticals include unauthenticated RCE via an unprotected MCP endpoint (CVE-2026-46339, fixed 0.4.37), a hardcoded fallback JWT secret allowing authentication bypass (CVE-2026-49352, fixed 0.4.44), missing authorization plus OS command injection (fixed 0.4.44) and authenticated RCE via Host-header bypass (fixed 0.4.60). ⚠️ Three advisories carry NO recorded patched version, two of them critical: CVE-2026-55500 (sensitive-information exposure plus unprotected database import/export, 2026-06-20) and an un-numbered 2026-06-13 advisory — unauthenticated CRUD on /api/providers with full API-key leak via /api/usage. Latest release v0.5.35 (2026-07-16).",
-      "posture_note": "No SECURITY.md, yet 19 advisories are published — they come through GitHub's advisory database, mostly from outside researchers. Read this row with the table's own rule: a high count with fast fixes signals a working disclosure process, and most of these were found, published and patched within days. What sets it apart is the pattern and the residue — the recurring class is unauthenticated access to the proxy and the credentials it holds, and three advisories carry no recorded fix, two of them critical. It holds every provider key you give it, so keep it off any network you do not control, pin the newest release, and read the advisory feed before upgrading.",
+      "advisories_2025_26": "19 published advisories, 6 critical / 11 high / 2 medium — unchanged since 2026-07-16 (none published in the 2026-08-31..2026-11-30 window), 12 of them in July 2026 alone. Criticals include unauthenticated RCE via an unprotected MCP endpoint (CVE-2026-46339, fixed 0.4.37), a hardcoded fallback JWT secret allowing authentication bypass (CVE-2026-49352, fixed 0.4.44), missing authorization plus OS command injection (fixed 0.4.44) and authenticated RCE via Host-header bypass (fixed 0.4.60). Three advisories still record NO patched version in GitHub: GHSA-vjc7-jrh9-9j86 (critical, 2026-06-13: unauthenticated CRUD on /api/providers with full API-key leak via /api/usage, affects <=0.4.41), CVE-2026-55500 (critical 9.9, 2026-06-20: sensitive-information exposure plus unprotected database import/export; the CVE record says prior to 0.4.80) and CVE-2026-49353 (high, Host-header spoofing gate bypass, <=0.4.55). All three affected ranges end below the current 0.5.x line, so this is an unrecorded fix rather than a confirmed open bug; we did not verify the fixes in code. Newer CNA records not in the GHSA list: CVE-2026-103530 (VulDB, 2026-09-30, 6.9-7.3) SSRF through the search endpoint, up to 0.5.55 (fix PR #3723 referenced); CVE-2026-108593 (VulnCheck, 2026-10-10, 7.3) authenticated config injection to shell-hook execution via hermes-settings, 0.4.1 through 0.5.99. Releases: GitHub's latest-release marker is still v0.5.35 (2026-07-16), but tags and npm reached v0.5.123 (2026-11-23)",
+      "posture_note": "No SECURITY.md, yet 19 advisories are published — they come through GitHub's advisory database, mostly from outside researchers. Read this row with the table's own rule: a high count with fast fixes signals a working disclosure process, and most of these were found, published and patched within days. What sets it apart is the pattern — the recurring class is unauthenticated access to the proxy and the credentials it holds — and the CVE records that keep appearing against 0.5.x after the GHSA feed went quiet. It holds every provider key you give it, so keep it off any network you do not control, pin the newest release (0.5.123 at 2026-11-23), and read the advisory feed before upgrading",
       "sources": [
         "https://github.com/decolua/9router/security/advisories",
         "https://www.cve.org/CVERecord?id=CVE-2026-46339",
-        "https://www.cve.org/CVERecord?id=CVE-2026-55500"
+        "https://www.cve.org/CVERecord?id=CVE-2026-55500",
+        "https://www.cve.org/CVERecord?id=CVE-2026-108593",
+        "https://registry.npmjs.org/9router/latest"
       ]
     }
   ],
@@ -164,19 +195,51 @@
       "sources": [
         "https://arxiv.org/abs/2604.08407"
       ]
+    },
+    {
+      "id": "litellm-v1107-pypi-docker-compromise",
+      "date": "2026-10-21",
+      "what": "Second compromise of the real litellm package in 2026: v1.107.0 was published to PyPI (seven wheels, live 11:39-13:23 UTC) and to Docker Hub and GHCR (tags v1.107.0, latest, main-latest, main-stable; Docker Hub tags compromised 11:46-14:20 UTC), carrying a credential stealer (cook.pth / sitecustomize.py, runs on every Python start) and a remote-code loader. Vendor-reported scope: the private enterprise registry was not affected, and the official v1.107.0 source tag did not contain the malicious files. Root cause per the vendor's canonical record of 2026-10-23 (it supersedes the first post's hypotheses): an administrative key for an internal LiteLLM Agent Platform deployment was committed to a public repo on 2026-05-27 and never revoked; on 2026-10-10 the attacker used it to extract a GitHub CLI OAuth token belonging to an organization owner, used that to harvest tokens from CI, overrode branch protection to change the private release workflow so it could build from a lookalike fork (Berri-AI/litellm), and had the pipeline sign and publish the result. The poisoned images carried a valid signature from the then-current cosign key, so a signature check alone would not have caught it; the key was rotated on 2026-10-23 and releases moved to keyless signing on 2026-11-15. Independently reported by Datadog Security Labs, and recorded as malware advisory GHSA-92x9-889m-jgmw (litellm 1.82.7, 1.82.8, 1.107.0). The ~2 h PyPI exposure window is reported by both the vendor and Datadog.",
+      "sources": [
+        "https://docs.litellm.ai/blog/security-incident-oct-21-2026",
+        "https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain",
+        "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-docker/",
+        "https://github.com/advisories/GHSA-92x9-889m-jgmw",
+        "https://github.com/BerriAI/litellm/issues/47826"
+      ]
+    },
+    {
+      "id": "litellm-kev-cve-2026-59822",
+      "date": "2026-09-02",
+      "what": "CISA added LiteLLM CVE-2026-59822 to the Known Exploited Vulnerabilities catalog on 2026-09-02 (federal due date 2026-09-16): improper authentication in the MCP Streamable HTTP endpoint lets an unauthenticated attacker establish an authenticated MCP session with an arbitrary Bearer token (GHSA-7488-6r32-c95q 'MCP Authentication Bypass via OAuth2 Passthrough Fallback', CVSS 4.0 8.8). Affected: versions before 1.84.0; fixed in 1.84.0 and later. The GHSA was published 2026-06-30 and the CVE record 2026-07-08, so CISA's exploitation listing came about two months after the advisory was published.",
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-7488-6r32-c95q",
+        "https://www.cve.org/CVERecord?id=CVE-2026-59822"
+      ]
+    },
+    {
+      "id": "litellm-kev-cve-2026-40217",
+      "date": "2026-11-18",
+      "what": "CISA added LiteLLM CVE-2026-40217 to the KEV catalog on 2026-11-18 (federal due date 2026-12-02): an unprotected alternate channel, the /guardrails/test_custom_code endpoint, lets an attacker execute arbitrary code by bytecode rewriting out of the custom-code guardrail sandbox (CWE-420; CVE record by the MITRE CNA citing an X41 D-Sec advisory, CVSS 3.1 8.8 high, PR:L). GitHub's GHSA-wxxx-gvqv-xp7p rates the same bug medium ('Sandbox escape in custom-code guardrail', published 2026-05-07); affected >=1.81.8 and <1.83.10, fixed 1.83.10. Anything at or above 1.84.0 is past the fix.",
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p",
+        "https://www.cve.org/CVERecord?id=CVE-2026-40217"
+      ]
     }
   ],
   "debunked": [
     {
       "claim": "'Critical Kong auth-bypass CVE-2026-29413 / CVE-2026-29414, KEV-listed'",
-      "verdict": "Both IDs return CVE_RECORD_DNE at CVE.org (2026-07-28) — AI-generated blogspam; do not cite",
+      "verdict": "Both IDs still return CVE_RECORD_DNE at CVE.org (rechecked 2026-11-29, first checked 2026-07-28) and neither is in CISA's KEV catalog — AI-generated blogspam; do not cite",
       "sources": [
         "https://www.cve.org/CVERecord?id=CVE-2026-29413"
       ]
     },
     {
       "claim": "'Apache APISIX RCE CVE-2026-25130'",
-      "verdict": "CVE-2026-25130 is a command-injection bug in the 'Cybersecurity AI' (CAI) agent tool, not APISIX — misattribution",
+      "verdict": "CVE-2026-25130 is a command-injection bug in the 'Cybersecurity AI' (CAI) agent tool (versions up to 0.5.10, CVSS 9.7, GitHub CNA record of 2026-01-30), not APISIX — misattribution; rechecked 2026-11-29, record unchanged",
       "sources": [
         "https://www.cve.org/CVERecord?id=CVE-2026-25130"
       ]

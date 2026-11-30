@@ -1,80 +1,88 @@
 {
-  "as_of": "2026-10-22",
+  "as_of": "2026-11-30",
   "scope": "Public operator documentation only; not an independent billing test. Not stated means absent from the pages reviewed, not proof that no policy exists. A listing does not endorse a relay.",
   "entries": [
     {
       "gateway": "OpenRouter",
       "billing_model": "prepaid",
-      "minimum_topup": "Not stated on reviewed FAQ",
-      "topup_fee": "Credit-purchase fee applies; amount not extractable from reviewed FAQ",
-      "credit_expiry": "May expire after one year; contractual right, not a guaranteed grace period",
-      "refunds": "Unused credit: request within 24 hours; platform fees and crypto payments non-refundable",
+      "minimum_topup": "$5 per transaction (maximum $25,000), per Terms of Service section 4.1",
+      "topup_fee": "5.5% credit-purchase fee on the Standard plan ($0.80 minimum); 5% for crypto payments; 8% on the Business plan; no markup on token prices",
+      "credit_expiry": "May expire after one year (365 days); contractual right, not a guaranteed grace period",
+      "refunds": "Unused credit: request within 24 hours of purchase; platform fees non-refundable; crypto payments never refundable",
       "sources": [
-        "https://openrouter.ai/docs/faq"
+        "https://openrouter.ai/docs/faq",
+        "https://openrouter.ai/terms",
+        "https://openrouter.ai/pricing"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     },
     {
       "gateway": "Vercel AI Gateway",
       "billing_model": "prepaid",
-      "minimum_topup": "Not stated on reviewed pricing page",
-      "topup_fee": "0% token markup",
-      "credit_expiry": "Purchased-credit expiry not stated on reviewed page; free monthly credit is separate",
-      "refunds": "Not stated on reviewed pricing page",
+      "minimum_topup": "Not stated on reviewed pricing page; the top-up amount is chosen in the dashboard dialog",
+      "topup_fee": "0% token markup and no platform fee on tokens; customer pays any payment processing fees; Enterprise invoice billing has none",
+      "credit_expiry": "Purchased credits expire one year after purchase (FAQ); not stated on the pricing page itself; the free monthly credit is separate and no longer applies once credits are purchased",
+      "refunds": "Not stated on reviewed pricing and FAQ pages",
       "sources": [
-        "https://vercel.com/docs/ai-gateway/pricing"
+        "https://vercel.com/docs/ai-gateway/pricing",
+        "https://vercel.com/docs/ai-gateway/faq"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     },
     {
       "gateway": "RouterPlex",
       "billing_model": "prepaid",
       "minimum_topup": "Card $5; crypto $15",
-      "topup_fee": "0% top-up fee (operator-stated)",
-      "credit_expiry": "PAYG credit never expires; optional plans impose separate spend windows",
-      "refunds": "Not stated on reviewed billing/pricing pages",
+      "topup_fee": "0% top-up fee and 0% token markup (operator-stated)",
+      "credit_expiry": "Purchased credit does not expire (Terms, updated 2026-11-06); optional plans impose separate 4-hour, weekly and monthly spend windows; promotional credit has no cash value and may be withdrawn for abuse",
+      "refunds": "All credit sales are final: top-ups and plan payments are non-refundable, used or unused, except where law requires or the payment provider grants a refund under its buyer terms",
       "sources": [
         "https://routerplex.com/pricing.md",
-        "https://docs.routerplex.com/billing"
+        "https://docs.routerplex.com/billing",
+        "https://routerplex.com/terms"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     },
     {
       "gateway": "onomeo",
       "billing_model": "prepaid",
       "minimum_topup": "$5",
-      "topup_fee": "No separate top-up fee stated; payment amount becomes balance",
-      "credit_expiry": "Balance never expires; enhanced free-call quota lasts 35 days after payment",
-      "refunds": "Payments are not refunded",
+      "topup_fee": "No separate top-up fee stated; checkout runs through a third-party payment provider under its own terms; promotional top-up bonuses and a first-top-up gift are added, and the gift is bonus balance charged at 10 times the normal rate",
+      "credit_expiry": "Balance never expires; free-model allowance of 90 calls per 5 hours lasts 35 days after a qualifying top-up",
+      "refunds": "Payments completed on or after 2026-10-11 are not refunded, including unused balance, except where law requires; bonuses and gifts cannot be refunded",
       "sources": [
         "https://onomeo.com/pricing",
-        "https://onomeo.com/integrations#docs"
+        "https://onomeo.com/terms",
+        "https://onomeo.com/llms.txt"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     },
     {
       "gateway": "Standard Compute",
       "billing_model": "subscription",
       "minimum_topup": "N/A: plans from $19/month",
-      "topup_fee": "N/A: subscription, not a credit purchase",
-      "credit_expiry": "Monthly compute budget; requests stop at budget until renewal/upgrade; rollover not stated on reviewed page",
-      "refunds": "7-day fair refund: cancel and pay for usage",
+      "topup_fee": "N/A: subscription, not a credit purchase; plan price becomes the compute budget with no fee; separate pay-as-you-go top-ups cost usage + 5% for individuals on Economy and above, 7.5% on Teams, 10% on Enterprise",
+      "credit_expiry": "Monthly compute budget; requests stop at budget until renewal/upgrade; rollover not stated on reviewed pages",
+      "refunds": "First subscription only: cancel within 7 days for a refund of the month minus compute used; no refunds for the rest of a period after that or on renewals",
       "sources": [
-        "https://standardcompute.com/pricing"
+        "https://standardcompute.com/pricing",
+        "https://standardcompute.com/terms"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     },
     {
       "gateway": "INFRO",
       "billing_model": "byok",
-      "minimum_topup": "N/A: providers bill the customer directly",
-      "topup_fee": "0% markup on model spend; software subscription separate",
-      "credit_expiry": "N/A at gateway; each provider sets its own credit terms",
-      "refunds": "Provider credit refunds follow provider terms; software refunds not reviewed",
+      "minimum_topup": "N/A: providers bill the customer directly; INFRO plans from $35/month with a 14-day trial (card required)",
+      "topup_fee": "0% markup on model spend; software subscription separate (Developer $35, Startup $79, Team $199, Business $599 per month)",
+      "credit_expiry": "N/A at gateway; each provider sets its own credit terms; a paid subscription runs to the end of the period paid for",
+      "refunds": "Provider credit refunds follow provider terms; INFRO subscription: unused period not prorated, refunds only for duplicate or incorrect charges, charges after cancellation and verified service defects",
       "sources": [
-        "https://infro.io/llms.txt"
+        "https://infro.io/llms.txt",
+        "https://infro.io/pricing",
+        "https://infro.io/refund-policy"
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-11-30"
     }
   ]
 }
