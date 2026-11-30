@@ -405,6 +405,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [omni-route](https://github.com/attnstack/omni-route) <!--s:attnstack/omni-route-->⭐ 1<!--/s--> — Go 网关（MIT），通过运营者提供的厂商密钥做 OpenAI 兼容路由，支持按任务的成本/质量评分和模型级联。级联仅覆盖非流式请求；流式选择单个模型。已发布的 mock/本地模型基准不代表云模型节省费用或质量已验证。本清单依据源码文档，未做运行测试。（来源核对于 2026-11-02）。
 - [Cognipeer Console](https://github.com/Cognipeer/console) <!--s:Cognipeer/console-->⭐ 29<!--/s--> — TypeScript/Next.js 网关与控制平面（AGPL-3.0 社区版），提供 OpenAI 兼容客户端 API、厂商故障转移链、配额及 MCP Hub。SSO、实时通信及成本优化模块属于商业企业版。厂商提交；能力依据文档，不代表已独立测试部署或隔离。（来源核对于 2026-11-02）。
 - [LocalAI](https://github.com/mudler/LocalAI) <!--s:mudler/LocalAI-->⭐ 50.6k<!--/s--> — MIT 许可的 Go 服务，为自行运行的模型（LLM、嵌入、视觉、音频与图像）提供 OpenAI 与 Anthropic 兼容 API，可在 CPU 或 GPU 上运行，支持 llama.cpp、vLLM 等后端。文档描述了 API Key 鉴权与用户配额、请求中间件层（PII 过滤、模型路由）、可接入另一台 LocalAI、OpenAI 兼容服务或 Anthropic 的模型的远程（Remotes）功能（可作为故障转移链目标），以及在多个工作节点间调度模型的分布式模式。本质是推理引擎，而非网关。可选启用的本地 HTTPS 代理模式可对 Claude Code 与 Codex CLI 流量做 PII 脱敏，包括订阅套餐会话，仍受厂商条款约束。依据文档，未做运行测试。（来源核对于 2026-11-30）。
+- [nife-litellm](https://github.com/nifetency/nife-litellm) <!--s:nifetency/nife-litellm-->⭐ 0<!--/s--> — 基于 Flask 的服务（MIT），把 LiteLLM 封装成轻量 REST API（`/api/completion`、`/api/models`、`/health`），按模型名识别厂商；预构建镜像发布于 GHCR。不是 OpenAI 兼容端点：每次调用在请求体中携带厂商 API Key（该 Key 会写入进程级环境变量，宜按单租户使用），服务自身没有鉴权（其文档列为待办），请勿暴露在公网。创始人提交，处于早期阶段；未经独立测试。（来源核对于 2026-11-30）。
 
 
 ## 🏢 企业合规
