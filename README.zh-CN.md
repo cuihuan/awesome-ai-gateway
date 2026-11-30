@@ -171,6 +171,7 @@ _清单告诉你**选哪个**网关；这几章教你**它们如何工作、为�
 | [freellmapi](https://github.com/tashfeenahmed/freellmapi) ⚠️           | <!--s:tashfeenahmed/freellmapi-->⭐ 60k<!--/s-->    | 把 28 家的免费额度叠在一个端点后面                  | [性价比优先](#-性价比优先)              |
 | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) ⚠️         | <!--s:router-for-me/CLIProxyAPI-->⭐ 59.7k<!--/s-->   | 把编码 CLI 订阅（Claude Code、Codex…）包成 API | [自托管](#-自托管开源)                |
 | [new-api](https://github.com/QuantumNous/new-api)                      | <!--s:QuantumNous/new-api-->⭐ 52.7k<!--/s-->         | 最活跃的中转/计费面板                          | [国内](#-国内生态)                  |
+| [LocalAI](https://github.com/mudler/LocalAI)                           | <!--s:mudler/LocalAI-->⭐ 50.6k<!--/s-->              | 本地推理服务，提供 OpenAI 兼容 API（MIT，Go）          | [自托管](#-自托管开源)                |
 | [sub2api](https://github.com/Wei-Shaw/sub2api) ⚠️                      | <!--s:Wei-Shaw/sub2api-->⭐ 46.8k<!--/s-->            | 把订阅账号拼车池化到一个端点                       | [国内](#-国内生态)                  |
 | [Kong](https://github.com/Kong/kong)                                   | <!--s:Kong/kong-->⭐ 44.4k<!--/s-->                   | 成熟 API 网关 + AI 插件（语义缓存、护栏）           | [企业](#-企业合规)                  |
 | [Claude Code Router](https://github.com/musistudio/claude-code-router) | <!--s:musistudio/claude-code-router-->⭐ 38.4k<!--/s--> | 把 Claude Code 及各 Agent CLI 路由到任意模型   | [智能路由](#-智能路由与模型选择)           |
@@ -400,6 +401,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Argus](https://github.com/karmendra8386/argus) <!--s:karmendra8386/argus-->⭐ 0<!--/s--> — Python LLM 策略网关（MIT），提供可配置的密钥/个人信息检测、输入输出策略与审计记录。打包 CLI 仅运行 mock 演示；真实 OpenAI、Anthropic 或兼容后端需在代码中配置，流式支持仍在路线图中。检测效果未经独立测试。来源核对于 2026-10-28。
 - [omni-route](https://github.com/attnstack/omni-route) <!--s:attnstack/omni-route-->⭐ 1<!--/s--> — Go 网关（MIT），通过运营者提供的厂商密钥做 OpenAI 兼容路由，支持按任务的成本/质量评分和模型级联。级联仅覆盖非流式请求；流式选择单个模型。已发布的 mock/本地模型基准不代表云模型节省费用或质量已验证。本清单依据源码文档，未做运行测试。（来源核对于 2026-11-02）。
 - [Cognipeer Console](https://github.com/Cognipeer/console) <!--s:Cognipeer/console-->⭐ 29<!--/s--> — TypeScript/Next.js 网关与控制平面（AGPL-3.0 社区版），提供 OpenAI 兼容客户端 API、厂商故障转移链、配额及 MCP Hub。SSO、实时通信及成本优化模块属于商业企业版。厂商提交；能力依据文档，不代表已独立测试部署或隔离。（来源核对于 2026-11-02）。
+- [LocalAI](https://github.com/mudler/LocalAI) <!--s:mudler/LocalAI-->⭐ 50.6k<!--/s--> — MIT 许可的 Go 服务，为自行运行的模型（LLM、嵌入、视觉、音频与图像）提供 OpenAI 与 Anthropic 兼容 API，可在 CPU 或 GPU 上运行，支持 llama.cpp、vLLM 等后端。文档描述了 API Key 鉴权与用户配额、请求中间件层（PII 过滤、模型路由）、可接入另一台 LocalAI、OpenAI 兼容服务或 Anthropic 的模型的远程（Remotes）功能（可作为故障转移链目标），以及在多个工作节点间调度模型的分布式模式。本质是推理引擎，而非网关。可选启用的本地 HTTPS 代理模式可对 Claude Code 与 Codex CLI 流量做 PII 脱敏，包括订阅套餐会话，仍受厂商条款约束。依据文档，未做运行测试。（来源核对于 2026-11-30）。
 
 
 ## 🏢 企业合规
