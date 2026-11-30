@@ -796,6 +796,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - **[modelprobe](https://github.com/cuihuan/modelprobe)**——一个零依赖的 Go 可用性拨测小工具:给它 base URL + key,逐模型告诉你*在不在线、有多快*。单个静态二进制——丢进 CI 或 $5 VM 的 cron 即可。 由本清单维护者开发。
 - **[cocodot-llmprobe](https://github.com/cocodot2026/cocodot-llmprobe)**([托管版,中文界面](https://probe.cocodot.co))——任意 OpenAI 兼容端点、只需该端点自己 key 的冒烟测试:6 道各有唯一可判答案的固定题(指令、Base64、约 3.5k 字符捞针、推理、算术、代码),字符串比对判分,不用裁判模型;`smoke` 子命令,只用 Python 标准库。能暴露明显答错,但分辨不出实际是哪个模型在回答。MIT;出自中转 cocodot 的运营方(已披露)。（来源核对于 2026-10-22）。
 - **[oneapi-key-monitor](https://github.com/wyl743405571-cpu/oneapi-key-monitor)** — MIT 标准库 Python 监控工具，将网关资金池额度检查与真实客户密钥拨测结合，以只读方式打开配置的数据库。由运营方维护；需按实际部署适配数据库结构，并计入拨测用量。（来源核对于 2026-10-22）。
+- **[modelseed-bench](https://github.com/uniteonline/modelseed-bench)** — 零依赖 Node.js CLI（`npx modelseed-bench`），用于测量任意 OpenAI 兼容端点的流式 TTFT、每秒 token 吞吐和严格 JSON 通过率；密钥严格限定在所选 preset 对应域名（自定义 `--base-url` 需显式传入 `--api-key`），费用仅根据上游 `usage.cost` 或用户自带的 `--rates` JSON 计算。MIT；运营方开发（Modelseed，已披露）。
 
 ### 社区中转避雷观察名单
 
