@@ -466,6 +466,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [OpenProxyAI](https://github.com/Rayyan-Oumlil/OpenProxyAI) <!--s:Rayyan-Oumlil/OpenProxyAI-->⭐ 0<!--/s--> — Apache-2.0 自托管、OpenAI 兼容网关（Python/FastAPI），提供策略拦截、按组织/团队/用户的预算与限流、仅追加的请求日志与管理审计日志、OIDC SSO/SCIM，以及带工具固定（tool pinning）的 MCP 网关。可选的按数据等级路由（默认关闭；可仅记录或强制执行）可限定各数据等级的请求可使用的模型和密钥。单人维护的项目，创建于 2026 年 2 月；作者提交，文档所述能力未经独立测试。（来源核对于 2026-11-30）。
 - [BaseLLM](https://llm.baseinteractive.com.tr/en/docs/overview) — 自托管网关（Docker，或 Kubernetes/OpenShift），需使用厂商门户签发的签名许可证运行，提供 OpenAI 兼容聊天端点和 Anthropic Messages 端点、按项目的限额与美元预算、密钥扫描、需许可证启用的个人数据脱敏、可按项目开启的回退（默认关闭），以及哈希链式、可发现篡改的审计日志并可分批导出到 SIEM。SSO（SAML/OIDC）在文档中标注为即将推出。**厂商提交，未经评测**；能力依据文档所述，未经独立测试。（来源核对于 2026-11-30；[文档](https://llm.baseinteractive.com.tr/en/docs/overview)）。
 - [Janus Edge](https://github.com/Torvanis/janus) <!--s:Torvanis/janus-->⭐ 6<!--/s--> — 自托管 Go 网关（Elastic License 2.0，源码可用，非 OSI 开源），提供 OpenAI 兼容 API、OIDC 单点登录、按模型访问授权、按人员与团队的成本计量、配额与审计日志；文档介绍离线（air-gapped）部署。社区版密钥仅在规定的组织规模与营收上限内免费，更大规模部署需购买付费许可密钥，护栏强制执行属于付费版功能。可选的检查代理（文档标注为预览）覆盖使用厂商套餐登录的 Claude Code 与 Codex 会话，仍受厂商条款约束。**厂商提交，未经评估**。（来源核对于 2026-11-30；[文档](https://janusedge.com/docs)）。
+- [Anyray](https://anyray.ai) — 商业 OpenAI 与 Anthropic 兼容网关，压缩并裁剪智能体请求，同时保持提示缓存前缀稳定，并按用户、团队与模型归因费用。以客户自有环境运行：可自托管（Kubernetes、Docker，或 AWS/GCP/Azure 安装器）；文档另述有厂商运行的 Anyray Cloud 模式，但尚未开放注册。据其文档，自托管部署须向厂商上报不含内容的用量计量。[基准测试工具包](https://github.com/anyrayHQ/benchmarks)为 MIT 许可；节省数据为厂商自测。**厂商提交，未经评测**；压缩节省、输出质量与失败放行（fail-open）行为未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.anyray.ai/)）。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
