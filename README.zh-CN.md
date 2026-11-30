@@ -241,7 +241,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（71 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（72 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -314,6 +314,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AI Code With](https://aicodewith.ai/en) — 面向编程 Agent 的托管统一 API（页脚标注运营方为 FLOWMIND LTD），文档介绍 OpenAI Chat Completions/Responses（`https://api.aicodewith.ai/v1`）、Anthropic Messages（`https://api.aicodewith.ai`，不带 `/v1`）与 Gemini（`https://api.aicodewith.ai/gemini_cli`），不做跨协议转换。预付费按量计费的余额，而非月度订阅。**新且未经核实**（运营方提交）；上游来源、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.aicodewith.ai/en/docs/quickstart)、[定价](https://aicodewith.ai/en/pricing)）。
 - [CrowLLM](https://crowllm.com) — 托管网关，一个密钥、一个钱包：OpenAI 风格客户端使用 `https://crowllm.com/v1`，Anthropic 风格客户端使用根域名，Gemini 风格客户端使用 `/v1beta`。公开无需密钥的 JSON 模型列表（[`/v1/models`](https://crowllm.com/v1/models)）与价格表（[`/api/pricing`](https://crowllm.com/api/pricing)，含运营方自述的厂商费率字段），并在付费模型旁列出零价格的 `:free` 模型。**新且未经核实**（运营方提交）；模型保真度、计费、厂商费率对照及零价格模型的来源未经独立测试。（来源核对于 2026-11-30；[文档](https://crowllm.com/llms.txt)）。
 - [ModelFold](https://modelfold.ai) — 托管 API，预付费点数（定价页：1 点 = 0.005 美元）及可选的对话模型月度订阅。文档介绍 OpenAI 兼容端点 `https://modelfold.ai/v1`、面向 Claude Code 的 Anthropic 格式端点 `https://modelfold.ai/anthropic`，以及使用 Responses 接口的 Codex 配置指南，另有独立的图像、视频和音频端点。**新且未经核实**（运营方提交）；模型保真度、计费及其定价页上的“官方价”对照未经独立测试。（来源核对于 2026-11-30；[文档](https://modelfold.ai/docs/)、[定价](https://modelfold.ai/pricing)）。
+- [LLMTR](https://llmtr.com) — 托管 OpenAI 兼容网关（`https://llmtr.com/v1`），以一个密钥提供土耳其托管模型和全球供应商模型，提供无需密钥即可读取的公开 `/v1/models` 目录与预付费余额计费，文档中另有 Responses API 与 Anthropic Messages 页面。计费文档称平台仅在充值时一次性加收 8% 费用，每次请求按目录 token 价格扣费。**新且未经核实**（运营方提交）；模型保真度、计费及土耳其托管说法未经独立测试。（来源核对于 2026-11-30；[文档](https://llmtr.com/docs/en/)、[定价](https://llmtr.com/en/pricing)）。
 
 
 </details>
@@ -874,6 +875,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | AI Code With | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其文档称“渠道折扣低至原价的 10%”，定价页将 Claude、GPT 与 Gemini 线路标为 61%–90% OFF，但未说明折扣的计算基准，也未说明上游供给来源；依赖前请将其每 token 价格与供应商官方标价对比。余额有效期表述不一致（快速开始页与套餐页：永不过期；服务条款：自最后一次充值起 12 个月；首页：一年）。其支持指南将该中转列为 Claude 报“地区不受支持”时的解决办法，请查阅供应商的支持地区条款。 |
 | CrowLLM | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其无需密钥的 /api/pricing 为每个模型给出运营方自述的官方费率；2026-11-30 时部分 GPT 与 Grok 线路的输入价为该数值的 0.5–0.75 倍，Claude 线路为 0.9–1.0 倍，少数线路（如 cf/glm-5.3、deepseek-ai/deepseek-v4.1-flash-1017、tencent/hy4-flash）低于 0.05 倍。所审页面及服务条款未说明这些低价线路和零价格 `:free` 模型的供给机制，也未载明运营主体。 |
 | ModelFold | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其自带价格对照表中，多款主流对话模型的标价约为其所述“官方价”的 0.29–0.46 倍（Claude Fable 5 约 0.46 倍；Claude Sonnet 4.5、Gemini 3 Pro 与 GPT-5.2 约 0.29–0.34 倍），处于或接近约 0.3 倍的毛利下限，且未说明供给机制。其服务条款载明运营方为中国大陆的个人个体经营者，而非公司。依赖前请先核验模型身份（例如运行 scripts/canary_check.py）。 |
+| LLMTR | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。官网称明确标注为土耳其托管的模型在 LLMTR 位于土耳其的自有基础设施上运行，全球供应商的模型可能适用上游供应商的数据处理规则；文档建议发送敏感数据前先查看各模型页面和法律声明。模型身份及计费未经独立验证。 |
 
 ## 📊 评测速递
 
