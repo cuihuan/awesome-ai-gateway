@@ -64,6 +64,10 @@ def build_coding_data(models: list[dict]) -> list[dict]:
 
 
 PEER_TOLERANCE = 0.02  # ±2 SWE-bench points counts as "ties / rivals"
+# A rival that costs about the same is not a value story: below 1.5× the chart would
+# print "~1× less" (it did on 2026-11-30, when Qwen3.7 Max gained a price at 1.04× of
+# DeepSeek V4 Pro). Such peers are skipped, and no peer at all means no headline.
+MIN_CHEAPER_X = 1.5
 
 
 def value_headline(rows: list[dict]) -> dict | None:
@@ -83,7 +87,7 @@ def value_headline(rows: list[dict]) -> dict | None:
     best_open = max(open_rows, key=lambda r: (r["swe"], -r["cost"]))
     peers = [
         c for c in closed_rows
-        if c["cost"] > best_open["cost"] and abs(c["swe"] - best_open["swe"]) <= PEER_TOLERANCE
+        if c["cost"] >= best_open["cost"] * MIN_CHEAPER_X and abs(c["swe"] - best_open["swe"]) <= PEER_TOLERANCE
     ]
     if not peers:
         return None

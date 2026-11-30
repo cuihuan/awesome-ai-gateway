@@ -97,3 +97,24 @@ class TestValueHeadline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNearParityPeer(unittest.TestCase):
+    def test_a_peer_at_near_parity_cost_is_not_a_headline(self):
+        """A closed rival costing 1.04x the open model would render as "~1x less"."""
+        rows = [
+            {"name": "Open", "open": True, "swe": 0.80, "cost": 1.00},
+            {"name": "Closed twin", "open": False, "swe": 0.80, "cost": 1.04},
+        ]
+        self.assertIsNone(value_headline(rows))
+
+    def test_a_peer_at_or_above_the_minimum_multiple_still_counts(self):
+        rows = [
+            {"name": "Open", "open": True, "swe": 0.80, "cost": 1.00},
+            {"name": "Twin", "open": False, "swe": 0.80, "cost": 1.04},
+            {"name": "Pricey", "open": False, "swe": 0.81, "cost": 3.00},
+        ]
+        hd = value_headline(rows)
+        self.assertEqual(hd["peer"], "Pricey")
+        self.assertAlmostEqual(hd["cheaper_x"], 3.0)
+
