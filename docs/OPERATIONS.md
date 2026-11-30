@@ -95,23 +95,33 @@ Subreddit etiquette: read each sub's self-promo rules; r/LLMDevs **bans** self-p
 | Target | Action | Bar | Owner |
 |---|---|---|---|
 | **sindresorhus/awesome** | PR adding us under AI | list ≥**30 days old**, `awesome-lint` clean (see `docs/awesome-lint-triage.md`), title-case heading, slug repo name, **review 4 other PRs**, comment `unicorn` | 👤 (🤖 preps PR) |
-| **tensorchord/Awesome-LLMOps** | PR under gateways/routing | fork→PR | ✅ submitted #572 |
-| **Hannibal046/Awesome-LLM** | PR under tools/infra | active queue | ✅ submitted #682 |
-| ~~InftyAI/Awesome-LLMOps~~ · ~~punkpeye/awesome-mcp-servers~~ | — | verified bad fit (don't PR) | ❌ skip — but punkpeye is now **reciprocally linked** in our Related-lists footer |
+| **tensorchord/Awesome-LLMOps** | PR under Awesome Lists | fork→PR, DCO sign-off | ✅ #1322 (2026-11-30; #572 self-withdrawn 2026-09-07) |
+| **Hannibal046/Awesome-LLM** | PR under tools/infra | active queue | ⏸ #682 self-withdrawn 2026-09-07; not resubmitted |
+| **InftyAI/Awesome-LLMOps** | Project Request issue for **llm-gateway-bench** (Inference > Benchmark); the list itself has no home for an awesome list | bot opens the PR | ✅ issue #761 (2026-11-30) |
+| ~~punkpeye/awesome-mcp-servers~~ | — | verified bad fit (don't PR) | ❌ skip — but punkpeye is now **reciprocally linked** in our Related-lists footer |
 | **Next-wave awesome targets** (see §9): kyrolabs/awesome-langchain, eudk/awesome-ai-tools, awesomelistsio/awesome-llmops | PR under each list's meta/LLMOps section | verified actively-merging 2026 | 🤖 preps — hold ~1/mo |
 | **"best AI gateway" listicles** (TechSY, TrueFoundry, Braintrust, denshub, …) + **OpenAlternative.co** directory | offer our independent benchmark as a citable source / submit via their form | — | 👤 |
 | **AI answer engines (GEO)** | llms.txt/sitemap/JSON-LD/feed shipped; **+ machine-readable `dateModified` + IndexNow→Bing shipped 2026-06-25**; ✅ Bing WMT account created 2026-07-28 (👤) — retrieval layer complete | ✅ done | 🤖 + 👤 |
 
 **Submitted backlink PRs (check here before opening new ones — don't duplicate):**
-- ✅ [kelvins/awesome-mlops #216](https://github.com/kelvins/awesome-mlops/pull/216) — OPEN (Other Lists)
-- ✅ [tensorchord/Awesome-LLMOps #572](https://github.com/tensorchord/Awesome-LLMOps/pull/572) — OPEN (Awesome Lists)
-- ✅ [Hannibal046/Awesome-LLM #682](https://github.com/Hannibal046/Awesome-LLM/pull/682) — OPEN (Miscellaneous)
-- ✅ [steven2358/awesome-generative-ai #902](https://github.com/steven2358/awesome-generative-ai/pull/902) — OPEN (More lists)
-- ✅ [mahseema/awesome-ai-tools #1631](https://github.com/mahseema/awesome-ai-tools/pull/1631) — OPEN (Related Awesome Lists)
-- ✅ [underlines/awesome-ml #65](https://github.com/underlines/awesome-ml/pull/65) — OPEN (llm-tools.md / Libraries & Wrappers)
-- ❌ skip (verified bad fit): InftyAI/Awesome-LLMOps & EthicalML/awesome-production-machine-learning (tools-only, no meta-list section + star gate) · punkpeye/awesome-mcp-servers (MCP-only) · DefTruth/Awesome-LLM-Inference (deprecated/papers-only) · formulahendry/awesome-gpt (PR-averse, unmerged since 2023)
-- ⏳ sindresorhus/awesome — **eligible ~2026-07-11** (repo created 2026-06-11; the ≥30-day gate is the only blocker — topics/branch already pass). Then: lint-clean + maintainer personally reviews 4 PRs + `unicorn`; 👤. Do NOT submit before then (auto-closed).
-- **6 backlink PRs is plenty for launch period — hold further submissions (more same-week = spam-perception).**
+
+_Status re-checked 2026-11-30. The first wave was withdrawn by this account on 2026-09-07 (04:03–04:04Z), not rejected by maintainers; only EthicalML #792 merged._
+
+Second wave, 2026-11-30 (each target vetted for active merging, fit and contribution rules first; one entry per list; maintainership disclosed in every body):
+- ⏳ [tensorchord/Awesome-LLMOps #1322](https://github.com/tensorchord/Awesome-LLMOps/pull/1322) — awesome-ai-gateway, Awesome Lists table (fork `cuihuan/Awesome-LLMOps-2`, because `cuihuan/Awesome-LLMOps` is detached from upstream)
+- ⏳ [one2nc/awesome-inference-engineering #34](https://github.com/one2nc/awesome-inference-engineering/pull/34) — awesome-ai-gateway as the handbook, 6.3 Gateways, routing and autoscaling (maintainer may call it off-scope; accept without arguing)
+- ⏳ [taishi-i/awesome-ChatGPT-repositories #370](https://github.com/taishi-i/awesome-ChatGPT-repositories/pull/370) — awesome-ai-gateway, Awesome-lists (slow batch merges; do not nudge)
+- ⏳ [talhaanwarch/awesome-llmops-platforms #29](https://github.com/talhaanwarch/awesome-llmops-platforms/pull/29) — llm-gateway-bench, Evaluation and testing (`data/projects.toml` only)
+- ⏳ [InftyAI/Awesome-LLMOps issue #761](https://github.com/InftyAI/Awesome-LLMOps/issues/761) — llm-gateway-bench, Project Request; check the bot's PR lands in Inference > Benchmark
+- ⏳ [1c7/chinese-independent-developer #2035](https://github.com/1c7/chinese-independent-developer/pull/2035) — llm-gateway-bench, Programmer Edition
+- Still open from June: [HelloGitHub #3426](https://github.com/521xueweihan/HelloGitHub/issues/3426), [ruanyf/weekly #10435](https://github.com/ruanyf/weekly/issues/10435).
+- Not submitted (vetted 2026-11-30): sindresorhus/awesome now rejects fully AI-generated PRs and wants 4 genuine human reviews, so it stays 👤-only; hesreallyhim/awesome-claude-code and awesome-selfhosted ban agent submissions; ai-gateways/awesome-ai-gateways, e2b-dev/awesome-mcp-gateways, OpenRouterTeam/awesome-openrouter and the other vetted lists failed the fit or active-merging bar.
+
+First wave (all closed 2026-09-07 by this account unless noted):
+- [kelvins/awesome-mlops #216](https://github.com/kelvins/awesome-mlops/pull/216) · [tensorchord/Awesome-LLMOps #572](https://github.com/tensorchord/Awesome-LLMOps/pull/572) · [Hannibal046/Awesome-LLM #682](https://github.com/Hannibal046/Awesome-LLM/pull/682) · [steven2358/awesome-generative-ai #902](https://github.com/steven2358/awesome-generative-ai/pull/902) · [mahseema/awesome-ai-tools #1631](https://github.com/mahseema/awesome-ai-tools/pull/1631) · [underlines/awesome-ml #65](https://github.com/underlines/awesome-ml/pull/65)
+- ✅ [EthicalML/awesome-production-machine-learning #792](https://github.com/EthicalML/awesome-production-machine-learning/pull/792) — MERGED 2026-06-16 (Other Awesome Lists; an earlier note here called this list a bad fit, and the merge proved it wrong)
+- ❌ skip (verified bad fit): punkpeye/awesome-mcp-servers (MCP-only) · DefTruth/Awesome-LLM-Inference (deprecated/papers-only) · formulahendry/awesome-gpt (PR-averse, unmerged since 2023)
+- Do not open more than one PR per list, and do not nudge open PRs; re-check status monthly.
 
 ---
 
