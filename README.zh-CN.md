@@ -241,7 +241,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（63 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（64 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -306,6 +306,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Outer Labs](https://outerlabs.ai) — 托管网关，仅提供 Anthropic 与 OpenAI 模型，在 `https://api.outerlabs.ai/v1` 提供 OpenAI Chat Completions 与原生 Anthropic Messages 接口，预付费计费；公开价目表并列展示各模型的厂商官方价与自身统一折扣价。其技术说明页列出所采用的请求改写（部分对每个请求生效，其余需向运营方申请开启，并在 `x-outerlabs-techniques` 响应头中标明）。**新且未经核实**（运营方提交）；低于官方定价、模型保真度及其所述的节省技术未经独立测试。（来源核对于 2026-11-30；[文档](https://outerlabs.ai/docs)）。
 - [Wiro AI](https://wiro.ai/llm) — 托管网关（`https://llm.wiro.ai/v1`），用同一个项目密钥提供 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 接口，属于更广的模型与 Agent 平台的一部分，采用预付钱包计费；模型 ID 为 `owner/model` 形式，`GET /v1/models` 无需密钥即可查看模型目录与按 token 价格。**新且未经核实**（运营方提交）；模型保真度、计费及上游厂商身份未经独立测试。（来源核对于 2026-11-30；[文档](https://wiro.ai/docs/completions-api)）。
 - [Velobase](https://velobase.io) — 托管网关，一个 key、一个美元预付余额同时提供 OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages 接口，API 风格类似 OpenRouter（模型回退列表、`:floor` 与 `:nitro` 路由后缀），每次响应都附带该请求的费用。逐模型价格公开（[实时模型列表](https://velobase.io/api/v1/models)、[llms.txt](https://velobase.io/llms.txt)）。**新且未经核实**（运营方提交）；模型保真度、厂商路由和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://velobase.io/docs)）。
+- [Phase Router](https://router.phase.xyz) — 托管 OpenAI 兼容路由，另提供 Anthropic Messages 端点，涵盖开源与闭源对话模型，以及图像、语音、向量与重排序。预付 API key 按各模型 token 价格计费（[公开价格](https://router.phase.xyz/models)）；`model: "auto"` 逐请求选择模型，每个响应在 `usage.cost` 中给出实际运行的模型与费用。文档还介绍了通过 x402 在 Phase L1 上以 USDT 免账户按请求付费（另加单次结算费）以及远程 MCP 服务。**新且未经核实**（运营方提交）；模型保真度、路由质量与收据行为未经独立测试。（来源核对于 2026-11-30；[文档](https://router.phase.xyz/docs)）。
 
 
 </details>
@@ -846,6 +847,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Outer Labs | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其技术说明页列出对每个请求生效的请求改写（重复轮次合并、JSON 压缩、空白规整），文档同时声明所指定的模型即实际服务的模型、不做替换；请核查 `x-outerlabs-techniques` 响应头与模型身份。 |
 | Wiro AI | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。已查阅的文档未列出各模型背后的上游厂商（`GET /v1/generation` 查询会返回 `upstream_metered_cost` 计数），但官网声明所指定的模型即实际应答的模型。 |
 | Velobase | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。回退模型列表和 `:floor`（最低价渠道）后缀可能改变实际应答请求的模型或渠道；响应中的 `model` 字段会标明应答的模型，`GET /api/v1/generation` 会返回每一次厂商尝试。 |
+| Phase Router | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。目录说明对多数模型写明了上游托管方（如 DeepInfra、OpenRouter），但并非每条闭源模型线路都写明，部分 Claude 线路仅显示供应方数量。模型身份、计费及隐私行为未经独立验证。 |
 
 ## 📊 评测速递
 
