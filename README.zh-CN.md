@@ -297,7 +297,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [BestLLM](https://bestllm.dev) — 托管 OpenAI 兼容网关，接入中国模型系列，文档介绍美国/欧盟路由策略、工作区消费控制及按 token 计费。提交时名为 Maridian Gateway，当前官网使用 BestLLM。**新且未经核实**（运营方提交）；区域策略执行、计费和模型保真度未经独立测试。（来源核对于 2026-11-02；[文档](https://bestllm.dev/)）。
 
 
-- [Modelseed](https://en.modelseed.dev/)（[公开遥测](https://modelseed.dev/telemetry.json)、[AGPL-3.0 源码](https://console.modelseed.dev/source.tar.gz)） — 托管式 OpenAI / Anthropic 兼容多模型网关（DeepSeek、Claude、GPT、Qwen、GLM、Kimi、Seedream、Seedance、MiniMax），余额 365 天有效、公开每 15 分钟探测遥测，支持 Binance Pay（$0.50 起）/ USDT 预付充值。**新且未经核实**（运营方自荐）——投产前请先用 [canary_check.py](scripts/canary_check.py) 验证保真度。
+- [Modelseed](https://en.modelseed.dev/)（[公开遥测](https://modelseed.dev/telemetry.json)、[AGPL-3.0 源码](https://console.modelseed.dev/source.tar.gz)） — 托管式 OpenAI / Anthropic 兼容多模型网关（DeepSeek、Claude、GPT、Qwen、GLM、Kimi、Seedream、Seedance、MiniMax），公开每 15 分钟探测遥测，支持 Binance Pay / USDT 预付充值。**新且未经核实**（运营方自荐）——投产前请先用 [canary_check.py](scripts/canary_check.py) 验证保真度。
 
 </details>
 

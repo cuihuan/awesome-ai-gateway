@@ -318,7 +318,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [BestLLM](https://bestllm.dev) - Hosted OpenAI-compatible gateway for Chinese model families, with documented US/EU routing policy, workspace spend controls and per-token billing. Submitted as Maridian Gateway; the current homepage uses BestLLM. **New & unverified** (operator-submitted); regional enforcement, billing and model fidelity are not independently tested. (Source reviewed 2026-11-02; [documentation](https://bestllm.dev/)).
 
 
-- [Modelseed](https://en.modelseed.dev/) ([public telemetry](https://modelseed.dev/telemetry.json), [AGPL-3.0 source](https://console.modelseed.dev/source.tar.gz)) - Hosted OpenAI- and Anthropic-compatible multi-model gateway (DeepSeek, Claude, GPT, Qwen, GLM, Kimi, Seedream, Seedance, MiniMax) with 365-day credit validity, public 15-minute probe telemetry, and prepaid top-ups from $0.50 via Binance Pay / USDT. **New & unverified** (self-submitted by operator) — confirm fidelity with [canary_check.py](scripts/canary_check.py) before production use.
+- [Modelseed](https://en.modelseed.dev/) ([public telemetry](https://modelseed.dev/telemetry.json), [AGPL-3.0 source](https://console.modelseed.dev/source.tar.gz)) - Hosted OpenAI- and Anthropic-compatible multi-model gateway (DeepSeek, Claude, GPT, Qwen, GLM, Kimi, Seedream, Seedance, MiniMax) with public 15-minute probe telemetry and prepaid top-ups via Binance Pay / USDT. **New & unverified** (self-submitted by operator) — confirm fidelity with [canary_check.py](scripts/canary_check.py) before production use.
 
 </details>
 
