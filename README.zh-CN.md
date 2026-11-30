@@ -984,6 +984,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — OWASP，2025 — 业界标准风险分类，prompt injection 为 LLM01，任何网关护栏都要对照。
 - [Design patterns for securing LLM agents against prompt injection](https://simonwillison.net/2025/Jun/13/prompt-injection-design-patterns/) — Simon Willison，2025-06 — 六种具体架构防御（Dual LLM、Plan-Then-Execute、Action-Selector…）。
 - [LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) — OWASP — 网关护栏层该实现的纵深防御清单。
+- [A WAF That Reads the Prompt: OWASP CRS for LLM and MCP](https://webofmike.com/waf-for-llm-and-mcp-traffic/) — Mike Moore，2026-09 — 在 agentgateway 企业版 v2026.8.2 上用开启请求体检查的 Coraza，把 OWASP 核心规则集（CRS）和自定义 SecLang 规则用于 LLM 提示词和 MCP 工具参数，包括否则会让 WAF 放过所有载荷的两项设置、一次误报检查和 MCP 方法白名单。提交者即文章作者，自述就职于该企业版的厂商 Solo.io；结果为作者在单个集群上的自测，未经独立复现。（来源核对于 2026-11-30）。
 
 **MCP 与 Agent 网关**
 - [Model Context Protocol — specification](https://modelcontextprotocol.io/specification/2025-03-26) — 任何 MCP 网关都必须理解并治理的开放标准。
