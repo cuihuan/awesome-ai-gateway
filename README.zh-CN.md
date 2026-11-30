@@ -242,7 +242,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 1<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（74 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（75 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -318,6 +318,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [LLMTR](https://llmtr.com) — 托管 OpenAI 兼容网关（`https://llmtr.com/v1`），以一个密钥提供土耳其托管模型和全球供应商模型，提供无需密钥即可读取的公开 `/v1/models` 目录与预付费余额计费，文档中另有 Responses API 与 Anthropic Messages 页面。计费文档称平台仅在充值时一次性加收 8% 费用，每次请求按目录 token 价格扣费。**新且未经核实**（运营方提交）；模型保真度、计费及土耳其托管说法未经独立测试。（来源核对于 2026-11-30；[文档](https://llmtr.com/docs/en/)、[定价](https://llmtr.com/en/pricing)）。
 - [321AI](https://321ai.cc) — 托管的 OpenAI 与 Anthropic 兼容集市式网关：同一模型由多家独立供货商渠道报价，Key 可固定供货商，也可使用自动选商档位。文档载明文本按 token 计费、部分图像与视频模型按次计费、失败请求不计费，并提供免鉴权的公开价格 JSON。**新且未经核实**（运营方提交）；供货商仅以编号商家显示，所审阅页面也未显示运营主体，公开价格远低于厂商官方价（见中转避雷观察名单），供货商身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://321ai.cc/about)）。
 - [Latentide](https://latentide.com) — 托管的多模型网关，一个 Key 同时支持 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages，预付美元余额按 token 计费，可用银行卡、支付宝或 USDC/USDT 充值。Claude 模型仅提供 Anthropic Messages 协议，经 Chat Completions 或 Responses 调用会被拒绝。其自述为经上游聚合服务供货的第三方网关，并非厂商官方直连。**新且未经核实**（运营方提交）；公开价格远低于厂商官方价（见中转避雷观察名单），上游身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://latentide.com/facts)）。
+- [Bridge by Wekoya](https://bridge.wekoya.tech) — 面向尼日利亚开发者的托管 OpenAI 兼容网关（支持 Chat Completions 与 Responses API），对话按 token 计费，使用奈拉预付余额并可通过银行转账充值，支持按 Key 与按终端用户设置消费上限。厂商在首个 token 之前失败时会换用其他路由重试，也可接入你自己的厂商 Key。**新且未经核实**（运营方提交）；上游厂商身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://bridge.wekoya.tech/docs)）。
 
 
 </details>
@@ -881,6 +882,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | LLMTR | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。官网称明确标注为土耳其托管的模型在 LLMTR 位于土耳其的自有基础设施上运行，全球供应商的模型可能适用上游供应商的数据处理规则；文档建议发送敏感数据前先查看各模型页面和法律声明。模型身份及计费未经独立验证。 |
 | 321AI | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。这是由多家独立供货商渠道组成的集市：其公开价格 JSON（2026-11-30）显示 Claude Opus 5 的最低输入报价为每百万 token $0.06、各供货商中位价约 $0.84，对照官方价 $5（约 0.01× 与 0.17×；官方价取自 data/models.json，截至 2026-09-14），未说明任何机制，供货商仅以编号商家显示，所审阅页面也未点名运营主体。模型是否为真属未决问题——用前先跑 canary。 |
 | Latentide | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。其自有价目表（2026-11-30 读取）显示 Claude Opus 5 为 $0.75 / $3.75、GPT-6 Astra 为 $0.74 / $3.67（每百万 token 输入 / 输出），对照官方价 $5 / $25 与 $10 / $50（约 0.15× 与 0.07×；官方价取自 data/models.json，截至 2026-09-14），未说明任何机制，所审阅的服务条款也未点名运营主体；其自述为经上游聚合服务供货的第三方网关。它引用的第三方检测页在本环境无法访问（HTTP 403），提交者称这些检测由其自行触发。模型是否为真属未决问题——用前先跑 canary。 |
+| Bridge by Wekoya | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。对话价格以奈拉按每百万 token 报价并随汇率变动；文档说明首个 token 之后的失败会直接返回给调用方，不会重试。 |
 
 ## 📊 评测速递
 
