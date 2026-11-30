@@ -241,7 +241,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（66 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（67 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -309,6 +309,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Phase Router](https://router.phase.xyz) — 托管 OpenAI 兼容路由，另提供 Anthropic Messages 端点，涵盖开源与闭源对话模型，以及图像、语音、向量与重排序。预付 API key 按各模型 token 价格计费（[公开价格](https://router.phase.xyz/models)）；`model: "auto"` 逐请求选择模型，每个响应在 `usage.cost` 中给出实际运行的模型与费用。文档还介绍了通过 x402 在 Phase L1 上以 USDT 免账户按请求付费（另加单次结算费）以及远程 MCP 服务。**新且未经核实**（运营方提交）；模型保真度、路由质量与收据行为未经独立测试。（来源核对于 2026-11-30；[文档](https://router.phase.xyz/docs)）。
 - [Powerspring](https://powerspring.eu) — 托管中转，提供 OpenAI 兼容 API（Chat Completions，另支持 Responses 与 Anthropic Messages 格式），接入 DeepSeek、Z.ai（GLM）、阿里（Qwen）、OpenAI（gpt-oss）和 Google（Gemma）的开放权重模型，以欧元预付额度按 token 计费。文档称每个请求会路由到欧盟内可用的最低价服务器并支持故障转移，且可按密钥或请求设置 `max_price` 上限。**新且未经核实**（运营方提交）；仅在欧盟处理、零留存及不存储内容的说法均为运营方自述，模型保真度和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://powerspring.eu/docs)）。
 - [Rapid Router](https://rapidrouter.ai) — 托管 OpenAI 兼容网关，运营于印度（同时支持 Anthropic Messages）；公开文档介绍一个 key 接入 Claude、GPT、Gemini、DeepSeek 等模型系列，每个请求路由到提供该模型的最便宜的健康供应商并自动故障转移，支持每个 key 的月度上限，预付余额可用印度卢比通过 UPI 或银行卡充值，每次充值开具 GST 发票。按供应商公开价格计费，充值时一次性收取平台费。**新且未经核实**（运营方提交）；模型保真度、故障转移和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://rapidrouter.ai/llms.txt)）。
+- [HiAPI](https://hiapi.ai) — 托管网关：文本模型提供 OpenAI 兼容的 Responses 与 Chat Completions 接口（Claude 模型另提供 Anthropic Messages），图片、视频、音频走统一的异步任务接口；使用美元预付余额，各模型价格公开，任务失败时预留额度自动退还。**新且未经核实**（提交者未披露与项目的关系）；上游路由、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://hiapi.ai/llms.txt)、[模型索引](https://hiapi.ai/docs/models.json)）。
 
 
 </details>
@@ -852,6 +853,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Phase Router | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。目录说明对多数模型写明了上游托管方（如 DeepInfra、OpenRouter），但并非每条闭源模型线路都写明，部分 Claude 线路仅显示供应方数量。模型身份、计费及隐私行为未经独立验证。 |
 | Powerspring | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。价格为动态价、页面标注“起”：每个请求发往可用的最低价欧盟服务器，除非设置 `max_price`，备用服务器按其自身价格计费；预付额度不可退款，自最近一次充值起 12 个月到期，每次充值收取 5% 服务费。 |
 | Rapid Router | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。价格页称每个请求按供应商公开价计费，充值时另收 5% 平台费，并对卢比支付收取已声明的汇率加成，因此实际成本高于公开价；免费模型共用上游配额。模型身份、计费及隐私行为未经独立验证。 |
+| HiAPI | 成本优先 | ⚠️ 未核实，使用前核验 | 提交者未披露与项目的关系；公开文档核对于 2026-11-30。其 Claude 默认路由（Fable 5.2、Opus 5.5、Sonnet 5.5）标价约为 Anthropic 公开单价的 0.51 倍，Opus 5.5 与 Sonnet 5.5 的默认路由比同页 @aws 路由低约三分之一。各路由标签（如 @aws、@azure）背后的上游未经独立验证。模型身份、计费及隐私行为未经独立验证。 |
 
 ## 📊 评测速递
 
