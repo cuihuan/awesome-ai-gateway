@@ -1045,6 +1045,7 @@ _Reverse-chronological, last ~3 months. Older items retire into the chapter or d
 - [AI Gateway observability](https://developers.cloudflare.com/ai-gateway/observability/) - Cloudflare — per-request logs, token usage, cost estimation and OpenTelemetry export across all providers.
 - [How to monitor your LLM API costs](https://www.helicone.ai/blog/monitor-and-optimize-llm-costs) - Helicone — practical cost-per-query tracking and spotting caching / model-downgrade opportunities.
 - [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) - Hamel Husain, 2024 — why systematic evals (not vibes) are how you actually catch quality regressions in the request/response data your gateway logs.
+- [LLM Cost Controls: Cap Spend per Team with Virtual Keys](https://webofmike.com/llm-cost-controls-ai-gateway/) - Mike Moore, 2026-08 — the three things that have to line up before a gateway shows a dollar figure (a per-model price catalog, attribution of each request to a user and team, and a budget that returns HTTP 429), and how each one fails quietly. With no catalog the dashboard reads zero dollars, with no attribution everything lands in Unattributed, and a provider that refuses the request debits nothing, so the budget never trips. Run on the enterprise build of agentgateway v2026.8.2.
 
 **Self-hosting economics**
 - [Automatic prefix caching](https://docs.vllm.ai/en/stable/design/prefix_caching/) - vLLM — KV-block prefix caching (and per-request cache isolation), the mechanism behind the savings when you self-host behind your own gateway.
