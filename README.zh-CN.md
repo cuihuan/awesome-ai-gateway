@@ -239,6 +239,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AIMLAPI](https://aimlapi.com) — 一个 OpenAI/Anthropic 兼容端点打通 400+ 模型（对话/图像/视频/音频/向量）；预付费，OpenRouter 式聚合器。
 - [Novita AI](https://novita.ai) — 统一 API 接入 200+ 开源模型（DeepSeek/Qwen/Llama…），自带负载均衡、弹性扩缩与故障转移；另有 GPU 云。
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
+- [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 1<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
 <summary><b>新且未经核实的中转（72 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
