@@ -460,6 +460,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Dome Systems](https://docs.domesystems.ai/tutorials/production/use-dome-as-a-model-broker) — 托管模型代理，在模型连接与连接池前统一执行调用方授权、路由与审计，与其 MCP 网关配套。**厂商提交，未经评测**。（[来源](https://docs.domesystems.ai/tutorials/production/use-dome-as-a-model-broker)，核对于 2026-10-22）。
 - [LowRouter](https://lowrouter.ai) — 托管网关，提供厂商/区域路由策略和碳强度排序。默认自动路由优先选择欧盟主权路径，但可能回落至欧盟以外；文档将带区域范围的模型 ID 或策略门槛定义为硬约束。**厂商提交，未经评估**；数据驻留执行和碳排放估算未经独立验证。（来源核对于 2026-11-02；[文档](https://lowrouter.ai/docs/models/routing)）。
 - [OpenProxyAI](https://github.com/Rayyan-Oumlil/OpenProxyAI) <!--s:Rayyan-Oumlil/OpenProxyAI-->⭐ 0<!--/s--> — Apache-2.0 自托管、OpenAI 兼容网关（Python/FastAPI），提供策略拦截、按组织/团队/用户的预算与限流、仅追加的请求日志与管理审计日志、OIDC SSO/SCIM，以及带工具固定（tool pinning）的 MCP 网关。可选的按数据等级路由（默认关闭；可仅记录或强制执行）可限定各数据等级的请求可使用的模型和密钥。单人维护的项目，创建于 2026 年 2 月；作者提交，文档所述能力未经独立测试。（来源核对于 2026-11-30）。
+- [BaseLLM](https://llm.baseinteractive.com.tr/en/docs/overview) — 自托管网关（Docker，或 Kubernetes/OpenShift），需使用厂商门户签发的签名许可证运行，提供 OpenAI 兼容聊天端点和 Anthropic Messages 端点、按项目的限额与美元预算、密钥扫描、需许可证启用的个人数据脱敏、可按项目开启的回退（默认关闭），以及哈希链式、可发现篡改的审计日志并可分批导出到 SIEM。SSO（SAML/OIDC）在文档中标注为即将推出。**厂商提交，未经评测**；能力依据文档所述，未经独立测试。（来源核对于 2026-11-30；[文档](https://llm.baseinteractive.com.tr/en/docs/overview)）。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
