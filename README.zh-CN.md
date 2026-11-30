@@ -241,7 +241,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 
 <details>
-<summary><b>新且未经核实的中转（57 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（58 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -300,6 +300,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [TheRouter.ai](https://therouter.ai/) — 托管 OpenAI 兼容网关，文档说明了路由与回退能力，提供按量付费的模型定价和可选的自带密钥（BYOK）路由；运营主体为 Wrise, LLC（美国特拉华州）。**新且未经核实**（运营方提交）；模型保真度、计费及 BYOK 平台费用均未经独立测试。（来源核对于 2026-11-30；[文档](https://therouter.ai/docs/)）。
 - [cheapaimodel](https://cheapaimodel.ai) — 托管 OpenAI 兼容 API（`https://api.cheapaimodel.ai/v1`），提供 DeepSeek、GLM、Kimi 与 Grok 模型，从预付美元余额按 token 计费、无订阅；运营主体为新加坡 LINKOVA PTE. LTD.。**新且未经核实**（运营方提交）；其“Verified”模型徽标为运营方主张，Grok 4.7 的定价远低于运营方自述的官方标价（见观察名单），模型保真度和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://cheapaimodel.ai/docs)）。
 - [AnyAPI.ai](https://anyapi.ai) — 托管 OpenAI 兼容网关，接入多家供应商的模型。其文档称还在 `https://api.anyapi.ai` 提供 Anthropic Messages API，并给出无需本地代理的 Claude Code 配置方式。用量以运营方自有的 ₳nytoken 单位计量（按量付费或月付方案），而非按美元计 token；运营主体为 AnyAPI Inc.（美国）。**新且未经核实**（运营方提交）；₳nytoken 与美元的换算、模型保真度、计费、隐私与可用性主张均未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.anyapi.ai/get-started/faq)）。
+- [MartLLM](https://martllm.com) — 托管 OpenAI 与 Anthropic 兼容网关（原名 UberLLM），地址 `https://api.martllm.com/v1`。文档介绍面向文本模型的 Chat Completions、Responses 和 Messages 路由，同时提供媒体生成模型。采用卖家市场模式：每个请求转给第三方卖家的报价，经卖家在上游厂商处的自有账号提供服务，按该报价从预付余额扣费，MartLLM 对请求本身不另收费。**新且未经核实**（运营方提交）；容量来自卖家，模型保真度、上游身份及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://martllm.com/how-it-works)）。
 
 
 </details>
@@ -832,6 +833,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | TheRouter.ai | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。其定价页将 Claude Sonnet 4.6 列为每百万 token $3.24 / $16.20，Anthropic 公布价为 $3 / $15；其 [BYOK 文档](https://therouter.ai/docs/guides/overview/auth/byok/)称 BYOK 流量可能收取从美元余额扣除的平台费，具体门槛由账户政策决定。模型身份、计费及隐私行为未经独立验证。 |
 | cheapaimodel | 成本优先 | ⚠️ 未核实——**公开价格已跌破毛利下限** | 运营方提交；公开文档核对于 2026-11-30。其 llms.txt 将 Grok 4.7 定价为约每百万 token $0.20 / $0.60，而其自述的 xAI 官方标价为 $2 / $6，未说明任何机制。提交者称响应中的 `model` 字段可能是上游名称而非所请求的 ID（例如 `grok-4.7-build`）；这是运营方自测的观察，未经我们复现。模型身份、计费及隐私行为未经独立验证。 |
 | AnyAPI.ai | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。价格以运营方自有的 ₳nytoken 单位计价；其定价页称所有付款一经支付不予退还（适用法律或其服务条款另有要求的除外），FAQ 称取消付费订阅后，累计的 ₳nytoken 在当前计费周期结束时作废。模型身份、计费及隐私行为未经独立验证。 |
+| MartLLM | 成本优先 | ⚠️ 未核实，使用前核验 | 运营方提交；公开文档核对于 2026-11-30。部分前沿模型定价低于毛利下限：其公开目录中多款 Claude Opus 的最低报价不到目录内并列官网价的五分之一（2026-11-30 核对），其 how-it-works 页面称部分价格比官网价低 90% 或更多，且 MartLLM 无法看到卖家的成本或合同。卖家可能在其上游账号的日志中看到请求内容，该页也说明合作市场的检查不能证明回答由哪个模型生成。模型身份、计费及隐私行为未经独立验证。 |
 
 ## 📊 评测速递
 
