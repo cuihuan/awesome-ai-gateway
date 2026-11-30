@@ -154,10 +154,18 @@ def verdict(rows: list[dict]) -> dict:
     """Aggregate per-canary results into a verdict.
 
     rows: [{id, similarity, relay_hit, ref_hit}]. relay_hit/ref_hit may be None.
-    Returns {label, mean_similarity, downgrade_flags}.
+    Returns {label, mean_similarity, downgrade_flags, canaries_completed}.
+
+    With no rows at all (every call errored: dead relay, wrong URL, rejected key)
+    there is nothing to compare, so the label is INCONCLUSIVE/ERROR and
+    mean_similarity is None. Reporting that as "SUSPICIOUS" would turn an
+    unreachable endpoint into shareable evidence against it.
     """
+    if not rows:
+        return {"label": "INCONCLUSIVE/ERROR — no canary completed (endpoint unreachable or rejected the request)",
+                "mean_similarity": None, "downgrade_flags": [], "canaries_completed": 0}
     sims = [r["similarity"] for r in rows]
-    mean_sim = sum(sims) / len(sims) if sims else 0.0
+    mean_sim = sum(sims) / len(sims)
     # a "downgrade" signal = reference passed a capability probe the relay failed
     downgrades = [r["id"] for r in rows if r.get("ref_hit") and r.get("relay_hit") is False]
     if downgrades or mean_sim < 0.45:
@@ -166,7 +174,8 @@ def verdict(rows: list[dict]) -> dict:
         label = "INCONCLUSIVE — some divergence; re-run with more canaries"
     else:
         label = "OK — outputs consistent with the reference model"
-    return {"label": label, "mean_similarity": round(mean_sim, 3), "downgrade_flags": downgrades}
+    return {"label": label, "mean_similarity": round(mean_sim, 3), "downgrade_flags": downgrades,
+            "canaries_completed": len(rows)}
 
 
 @dataclass(frozen=True)
@@ -347,8 +356,10 @@ def overhead_summary(pairs: list[tuple[Reply, Reply]]) -> dict:
     their median so one odd sample cannot trip it.
     Returns {prompt_surplus, ref_prompt_tokens, threshold, flagged, comparable}.
     """
+    # 0 means "usage stripped or faked", not "empty prompt": not comparable
+    # (fingerprint_summary applies the same rule).
     both = [(r.prompt_tokens, f.prompt_tokens) for r, f in pairs
-            if r.prompt_tokens is not None and f.prompt_tokens is not None]
+            if r.prompt_tokens and f.prompt_tokens]
     if not both:
         return {"prompt_surplus": None, "ref_prompt_tokens": None,
                 "threshold": None, "flagged": False, "comparable": 0}
@@ -369,8 +380,9 @@ def padding_summary(pairs: list[tuple[Reply, Reply]]) -> dict:
     tokens that legitimately differ between providers.
     Returns {relay_completion_tokens, ref_completion_tokens, flagged, comparable}.
     """
+    # a 0 count is most likely missing usage, so it is not comparable
     both = [(r.completion_tokens, f.completion_tokens) for r, f in pairs
-            if r.completion_tokens is not None and f.completion_tokens is not None]
+            if r.completion_tokens and f.completion_tokens]
     if not both:
         return {"relay_completion_tokens": None, "ref_completion_tokens": None,
                 "flagged": False, "comparable": 0}
@@ -420,16 +432,25 @@ def stream_shape(timestamps: list, total_seconds: float) -> dict:
 def stream_summary(timestamps: list, total_seconds: float) -> dict:
     """stream_shape plus the `fake_streaming` verdict.
 
-    Flagged when a >= 80-token answer arrived in <= 2 chunks, or when at least 80%
-    of its characters arrived in the last 10% of the stream. Answer size is
-    estimated from characters (~4 per token) because streams rarely carry usage.
-    A buffering proxy in front of an honest relay trips this too: it is a lead.
+    Flagged when a >= 80-token answer arrived in <= 2 chunks, or when such an
+    answer had at least 80% of its characters arrive in the last 10% of the stream.
+    Both rules need the 80-token floor: one short chunk is always "100% in the
+    last 10%", so a 2-token error text must not trip the burst rule. Answer size
+    is estimated from characters (~4 per token) because streams rarely carry usage.
+
+    Known false positives (leads, not proof): a buffering proxy in front of an
+    honest relay, and a reasoning model with a long time-to-first-token that then
+    streams normally, because the 10% window is measured over the whole request
+    including the wait. The first-delta time is shown next to the flag so a reader
+    can tell these apart. The window is deliberately not measured from the first
+    delta: a relay that buffers 9s and replays the answer in 0.2s would then look
+    like an ordinary stream.
     """
     shape = stream_shape(timestamps, total_seconds)
     chars = sum(int(d[1]) if isinstance(d, (tuple, list)) else 1 for d in timestamps)
     approx_tokens = chars // CHARS_PER_TOKEN
     few_chunks = shape["chunks"] <= FAKE_STREAM_MAX_CHUNKS and approx_tokens >= FAKE_STREAM_MIN_TOKENS
-    bursty = shape["burst_fraction"] >= BURST_FLAG
+    bursty = shape["burst_fraction"] >= BURST_FLAG and approx_tokens >= FAKE_STREAM_MIN_TOKENS
     return {**shape, "approx_tokens": approx_tokens, "flagged": bool(few_chunks or bursty)}
 
 
@@ -451,7 +472,8 @@ def integrity_flags(overhead: dict | None, padding: dict | None, stream: dict | 
     if stream and stream.get("flagged"):
         out.append({"flag": "fake_streaming",
                     "detail": f"{stream['chunks']} chunks for ~{stream['approx_tokens']} tokens, "
-                              f"burst_fraction {stream['burst_fraction']}"})
+                              f"burst_fraction {stream['burst_fraction']}, "
+                              f"first delta {stream['first_delta_s']}s"})
     return out
 
 
@@ -492,12 +514,17 @@ def parse_sse_delta(line: str) -> str | None:
     if not isinstance(data, dict):
         return None
     if data.get("type") == "content_block_delta":
-        delta = data.get("delta") or {}
+        delta = data.get("delta")
+        if not isinstance(delta, dict):
+            return None
         text = delta.get("text") if delta.get("type") == "text_delta" else None
         return text if isinstance(text, str) and text else None
-    choices = data.get("choices") or []
-    if choices and isinstance(choices[0], dict):
-        text = (choices[0].get("delta") or {}).get("content")
+    choices = data.get("choices")
+    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+        delta = choices[0].get("delta")
+        if not isinstance(delta, dict):
+            return None
+        text = delta.get("content")
         return text if isinstance(text, str) and text else None
     return None
 
@@ -538,6 +565,62 @@ def build_report(relay_url: str, ref_url: str, protocol: str, models: list[dict]
         "models": [{k: m.get(k) for k in wanted} for m in models],
         "tool_version": tool_version,
     }
+
+
+# ── Secrets and output paths (pure) ──────────────────────────────────────────
+
+def clean_key(key: str) -> str:
+    """Normalise a key from a flag or env var: surrounding whitespace is dropped
+    (`RELAY_KEY=$(cat keyfile)` carries a trailing newline). Raises ValueError,
+    without echoing the key, if control characters remain: http.client refuses
+    such a header value and puts the whole value in its error text.
+    """
+    key = (key or "").strip()
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in key):
+        raise ValueError("contains a control character")
+    return key
+
+
+def redact(text, *secrets: str) -> str:
+    """Replace every secret in `text` with `***`, also in its escaped (repr) form.
+
+    Defence in depth for error messages: clean_key already keeps control
+    characters out, but exception text from the HTTP stack may quote header
+    values, and an API key must never reach stdout.
+    """
+    out = str(text)
+    for secret in secrets:
+        if not secret:
+            continue
+        for form in {secret, secret.encode("unicode_escape").decode("ascii")}:
+            out = out.replace(form, "***")
+    return out
+
+
+def check_json_path(path: str) -> str | None:
+    """Why a --json path cannot be written (before any paid call is made), else None."""
+    if os.path.isdir(path):
+        return f"{path} is a directory"
+    parent = os.path.dirname(os.path.abspath(path))
+    if not os.path.isdir(parent):
+        return f"directory {parent} does not exist"
+    if not os.access(parent, os.W_OK) or (os.path.exists(path) and not os.access(path, os.W_OK)):
+        return f"{path} is not writable"
+    return None
+
+
+def write_report(report: dict, path: str) -> bool:
+    """Write the JSON report; on failure print it to stdout so a finished (paid)
+    run is never lost. The report holds hosts only, never keys. True if written."""
+    text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    except OSError as e:
+        print(f"\ncould not write {path}: {e.strerror or e}; report follows on stdout\n{text}", end="")
+        return False
+    print(f"\nreport written to {path}")
+    return True
 
 
 # ── Live call (thin wrapper; not unit-tested) ────────────────────────────────
@@ -663,7 +746,7 @@ def negotiate_temperature(endpoints, model: str, timeout: int = 60, protocol: st
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")
             if is_temperature_refusal(body):
-                print(f"note: {base_url} rejects an explicit temperature; "
+                print(f"note: {redact(base_url, api_key)} rejects an explicit temperature; "
                       "running both sides on provider defaults")
                 return None
         except Exception:  # noqa: BLE001 - a dead endpoint is the canary loop's problem to report
@@ -696,7 +779,7 @@ def run_model(relay_url, relay_key, ref_url, ref_key, model,
             refs = [parse(call_chat(ref_url, ref_key, model, c.prompt, temperature=temp, protocol=protocol))
                     for _ in range(trials)]
         except Exception as e:  # noqa: BLE001 - surface any endpoint/network error per-canary
-            print(f"{c.id:10}  ERROR  {e}")
+            print(f"{c.id:10}  ERROR  {redact(e, relay_key, ref_key)}")
             continue
         sim = mean_pairwise_similarity([r.content for r in relays], [f.content for f in refs])
         rh = majority_hit([capability_hit(r.content, c.must_contain) for r in relays])
@@ -712,7 +795,7 @@ def run_model(relay_url, relay_key, ref_url, ref_key, model,
     fp = fingerprint_summary(pairs)
     overhead = overhead_summary(echo_pairs)
     padding = padding_summary(echo_pairs)
-    print(f"\nmean similarity: {v['mean_similarity']}")
+    print(f"\nmean similarity: {v['mean_similarity'] if rows else 'n/a (no canary completed)'}")
     if v["downgrade_flags"]:
         print(f"capability probes the relay failed but the reference passed: {', '.join(v['downgrade_flags'])}")
     # fingerprint / tokenizer probe (informational — a flag to investigate, not proof)
@@ -732,7 +815,7 @@ def run_model(relay_url, relay_key, ref_url, ref_key, model,
             print(f"stream probe: {stream_result['chunks']} chunks, first delta {stream_result['first_delta_s']}s, "
                   f"last {stream_result['last_delta_s']}s, burst_fraction {stream_result['burst_fraction']}")
         except Exception as e:  # noqa: BLE001 - a failed stream must not discard the rest of the run
-            print(f"stream probe: ERROR  {e}")
+            print(f"stream probe: ERROR  {redact(e, relay_key, ref_key)}")
     if not overhead["comparable"]:
         print("overhead probe: not comparable (a side reported no prompt_tokens on echo)")
     flags = integrity_flags(overhead, padding, stream_result)
@@ -758,10 +841,8 @@ def run(relay_url, relay_key, ref_url, ref_key, models, protocol: str = "openai"
                                  protocol=protocol, trials=trials, stream=stream))
     if json_path:
         report = build_report(relay_url, ref_url, protocol, results, datetime.now(timezone.utc))
-        with open(json_path, "w", encoding="utf-8") as fh:
-            json.dump(report, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
-        print(f"\nreport written to {json_path}")
+        if not write_report(report, json_path):
+            return 1
     return 0
 
 
@@ -788,11 +869,20 @@ def main() -> int:
     p.add_argument("--json", dest="json_path", metavar="PATH",
                    help="write a machine-readable report (hosts only, never keys)")
     a = p.parse_args()
+    try:
+        a.relay_key = clean_key(a.relay_key)
+        a.ref_key = clean_key(a.ref_key)
+    except ValueError as e:  # the message never contains the key
+        p.error(f"an API key {e}; check the key (or the file/variable it came from)")
     if not a.relay_key or not a.ref_key:
         p.error("provide --relay-key/--ref-key or set RELAY_KEY/REF_KEY env vars")
     models = parse_models(a.model)
     if not models:
         p.error("--model must name at least one model")
+    if a.json_path:
+        why = check_json_path(a.json_path)
+        if why:
+            p.error(f"--json: {why}")
     return run(a.relay_url, a.relay_key, a.ref_url, a.ref_key, models,
                protocol=a.protocol, trials=a.trials, stream=a.stream, json_path=a.json_path)
 

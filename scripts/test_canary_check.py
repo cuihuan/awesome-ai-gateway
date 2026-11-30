@@ -1,7 +1,12 @@
 """Unit tests for canary_check.py pure logic (no network)."""
 
+import contextlib
+import io
 import json
+import os
+import tempfile
 import unittest
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from canary_check import (
@@ -14,6 +19,8 @@ from canary_check import (
     build_request,
     build_request_anthropic,
     capability_hit,
+    check_json_path,
+    clean_key,
     fingerprint_summary,
     format_flags_line,
     host_of,
@@ -29,10 +36,12 @@ from canary_check import (
     parse_reply_anthropic,
     parse_sse_delta,
     parse_trials,
+    redact,
     stream_shape,
     stream_summary,
     token_similarity,
     verdict,
+    write_report,
 )
 
 
@@ -565,6 +574,139 @@ class TestBuildReport(unittest.TestCase):
         self.assertNotIn("SECRET", blob)
         self.assertNotIn("api_key", blob)
         self.assertEqual(rep["relay_host"], "relay.example")
+
+
+class TestVerdictNoRows(unittest.TestCase):
+    def test_no_completed_canary_is_inconclusive_error_not_suspicious(self):
+        v = verdict([])
+        self.assertTrue(v["label"].startswith("INCONCLUSIVE/ERROR"))
+        self.assertNotIn("SUSPICIOUS", v["label"])
+        self.assertIsNone(v["mean_similarity"])
+        self.assertEqual(v["canaries_completed"], 0)
+        self.assertEqual(v["downgrade_flags"], [])
+
+    def test_completed_count_is_reported(self):
+        rows = [{"id": "a", "similarity": 0.9, "relay_hit": None, "ref_hit": None}]
+        self.assertEqual(verdict(rows)["canaries_completed"], 1)
+
+    def test_report_carries_the_error_verdict(self):
+        models = [{"model": "m1", "verdict": verdict([])}]
+        rep = build_report("http://x/v1", "http://y/v1", "openai", models, datetime.now(timezone.utc))
+        self.assertTrue(rep["models"][0]["verdict"]["label"].startswith("INCONCLUSIVE/ERROR"))
+
+
+class TestKeyHandling(unittest.TestCase):
+    def test_clean_key_strips_surrounding_whitespace(self):
+        self.assertEqual(clean_key("sk-abc\n"), "sk-abc")
+        self.assertEqual(clean_key("  sk-abc \r\n"), "sk-abc")
+        self.assertEqual(clean_key(""), "")
+
+    def test_clean_key_rejects_inner_control_characters_without_echoing_them(self):
+        for bad in ("sk-LEAKME\nX", "sk-LEAKME\x00", "sk-LEAK\tME", "sk-LEAK\x7fME"):
+            with self.assertRaises(ValueError) as cm:
+                clean_key(bad)
+            self.assertNotIn("LEAK", str(cm.exception))
+
+    def test_redact_removes_raw_and_escaped_forms(self):
+        key = "sk-LEAKME\n"
+        err = ValueError("Invalid header value b'Bearer sk-LEAKME\\n'")
+        out = redact(err, key)
+        self.assertNotIn("LEAKME", out)
+        self.assertIn("***", out)
+        self.assertNotIn("LEAKME", redact("raw sk-LEAKME here", "sk-LEAKME", ""))
+
+    def test_redact_without_secrets_is_identity(self):
+        self.assertEqual(redact("boom", "", ""), "boom")
+
+    def test_http_client_error_text_is_fully_redacted(self):
+        # the real failure mode: http.client quotes the whole header value
+        key = "sk-LEAKME\n"
+        req = build_request("http://127.0.0.1:1/v1", key, "m", "hi")
+        with self.assertRaises(ValueError) as cm:
+            urllib.request.urlopen(req, timeout=1)
+        self.assertIn("LEAKME", str(cm.exception))  # the raw error does quote the key
+        self.assertNotIn("LEAKME", redact(cm.exception, key))
+
+
+class TestJsonOutput(unittest.TestCase):
+    def test_missing_directory_is_rejected_up_front(self):
+        self.assertIn("does not exist", check_json_path("/nonexistent-dir-xyz/x.json"))
+
+    def test_directory_path_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn("directory", check_json_path(d))
+
+    def test_writable_path_is_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(check_json_path(os.path.join(d, "r.json")))
+
+    def test_write_report_writes_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "r.json")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertTrue(write_report({"a": 1}, path))
+            with open(path, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh), {"a": 1})
+
+    def test_unwritable_path_prints_report_instead_of_losing_it(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            ok = write_report({"relay_host": "relay.example"}, "/nonexistent-dir-xyz/x.json")
+        self.assertFalse(ok)
+        self.assertIn('"relay_host": "relay.example"', buf.getvalue())
+
+
+class TestStreamEdgeCases(unittest.TestCase):
+    def test_single_short_chunk_is_not_flagged(self):
+        s = stream_summary([(2.0, 10)], 2.0)
+        self.assertEqual(s["burst_fraction"], 1.0)
+        self.assertFalse(s["flagged"])
+
+    def test_short_burst_is_not_flagged(self):
+        self.assertFalse(stream_summary([(1.0, 8), (9.5, 8), (9.8, 8), (10.0, 8)], 10.0)["flagged"])
+
+    def test_buffered_replay_still_flagged(self):
+        deltas = [(9.0 + 0.005 * i, 16) for i in range(40)]
+        self.assertTrue(stream_summary(deltas, 9.2)["flagged"])
+
+    def test_slow_first_token_is_a_documented_false_positive_with_first_delta_shown(self):
+        deltas = [(30 + i * 0.02, 5) for i in range(100)]
+        s = stream_summary(deltas, 32.0)
+        self.assertTrue(s["flagged"])
+        flags = integrity_flags(None, None, s)
+        self.assertIn("first delta 30.0s", flags[0]["detail"])
+        self.assertIn("long time-to-first-token", stream_summary.__doc__)
+
+
+class TestParseSseDeltaNonDict(unittest.TestCase):
+    def test_string_delta_is_none(self):
+        self.assertIsNone(parse_sse_delta('data: {"choices":[{"delta":"x"}]}'))
+        self.assertIsNone(parse_sse_delta('data: {"type":"content_block_delta","delta":"x"}'))
+
+    def test_odd_choices_shapes_are_none(self):
+        for line in ('data: {"choices":"x"}', 'data: {"choices":{"0":{}}}',
+                     'data: {"choices":[null]}', 'data: {"choices":[{"delta":null}]}',
+                     'data: {"type":"content_block_delta","delta":null}'):
+            self.assertIsNone(parse_sse_delta(line), line)
+
+
+class TestZeroReferenceUsage(unittest.TestCase):
+    def test_overhead_with_zero_ref_prompt_tokens_is_not_comparable(self):
+        s = overhead_summary([(_r(pt=40), _r(pt=0))])
+        self.assertEqual(s["comparable"], 0)
+        self.assertFalse(s["flagged"])
+
+    def test_overhead_with_zero_relay_prompt_tokens_is_not_comparable(self):
+        self.assertEqual(overhead_summary([(_r(pt=0), _r(pt=25))])["comparable"], 0)
+
+    def test_padding_with_zero_ref_completion_tokens_is_not_comparable(self):
+        s = padding_summary([(_r(ct=9), _r(ct=0))])
+        self.assertEqual(s["comparable"], 0)
+        self.assertFalse(s["flagged"])
+
+    def test_real_surplus_still_flagged(self):
+        self.assertTrue(overhead_summary([(_r(pt=4437), _r(pt=25))])["flagged"])
+        self.assertTrue(padding_summary([(_r(ct=120), _r(ct=5))])["flagged"])
 
 
 if __name__ == "__main__":
