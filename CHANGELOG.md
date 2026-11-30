@@ -30,6 +30,8 @@ Full record: [docs/maintenance-2026-11-30.md](docs/maintenance-2026-11-30.md).
   items, 10 evaluation rows).
 - **A scheduled maintainer** now runs the runbook's daily, weekly and monthly passes
   ([docs/maintainer-runbook.md](docs/maintainer-runbook.md)).
+- **The companion benchmark no longer probes Synthorai**, the maintainer's second
+  commercial gateway, so neither of the maintainer's gateways appears there or here.
 
 ### 2026-08-12 (audit) — reader-persona audit: what it found, and what it has not checked yet
 

@@ -1257,7 +1257,7 @@ Maintained by [Cui Huan](https://github.com/cuihuan), who also runs [Runix](http
 
 **Runix Router is not on this list, and will not be added while I maintain it.** On paper it would clear the inclusion criteria in `CONTRIBUTING.md` — it is a commercial gateway with public docs — but a maintainer scoring their own product against competitors is not a score anyone should trust, and no disclosure line fixes that. It is excluded on principle, not on merit.
 
-**Synthorai, a second commercial gateway I run, is not on this list either.** The companion benchmark's public leaderboard does probe it, and that entry carries a conflict-of-interest note there.
+**Synthorai, a second commercial gateway I run, is not on this list either**, and since 2026-11-30 the companion benchmark no longer probes it or lists it on its leaderboard, for the same reason.
 
 No entry here is paid, sponsored, or affiliate-linked. Scores follow the published [scoring rubric](BENCHMARKS.md#scoring-rubric-apply-consistently) and dated evidence, and the raw data is CC0 so you can recompute any of them. The two companion tools listed further up are mine and labeled as such, because they are things you run against _your own_ gateway rather than products competing for the same buyer.
 
