@@ -10,18 +10,18 @@ If you want one OpenAI-compatible endpoint for every model — but on **your own
 
 | Gateway | Language | Best at | Overhead (measured¹) | License | Stars |
 |---|---|---|---|---|---|
-| **LiteLLM** | Python | Breadth (100+ providers), features | 10.78 ms | MIT | <!--s:BerriAI/litellm-->⭐ 64.1k<!--/s--> |
-| **Bifrost** | Go | Raw throughput | 0.71 ms (2026-10-03) | Apache-2.0 | <!--s:maximhq/bifrost-->⭐ 10.1k<!--/s--> |
-| **Portkey Gateway** | TypeScript | Guardrails + governance built in | 1.74 ms | MIT | <!--s:Portkey-AI/gateway-->⭐ 13.5k<!--/s--> |
+| **LiteLLM** | Python | Breadth (100+ providers), features | 6.62 ms | MIT | <!--s:BerriAI/litellm-->⭐ 64.1k<!--/s--> |
+| **Bifrost** | Go | Raw throughput | 0.57 ms | Apache-2.0 | <!--s:maximhq/bifrost-->⭐ 10.1k<!--/s--> |
+| **Portkey Gateway** | TypeScript | Guardrails + governance built in | 1.27 ms | MIT | <!--s:Portkey-AI/gateway-->⭐ 13.5k<!--/s--> |
 | **Kong AI Gateway** | Lua/Go | Enterprise K8s + mature plugins | low | Apache-2.0 | <!--s:Kong/kong-->⭐ 44.4k<!--/s--> |
 
-¹ Independently measured median added latency per request ([llm-gateway-bench data](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json), self-hosted defaults; 2026-11-30 run for LiteLLM v1.111.1, which now runs with the master key it requires, and Portkey OSS 1.15.2; Bifrost's last clean run is 2026-10-03). The vendor-marketed figures — Bifrost "~11µs @ 5k RPS", Portkey "<1ms" — did not reproduce in that harness; treat cross-vendor "Nx faster" claims as marketing until independently reproduced. Kong: not yet measured ("low" per vendor).
+¹ Independently measured median added latency per request ([llm-gateway-bench data](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json), self-hosted defaults; one 2026-11-30 run for all three: LiteLLM v1.111.1, which now runs with the master key it requires, Bifrost transports v2.7 and Portkey OSS 1.15.2; absolute figures shift between runners, so compare within a run). The vendor-marketed figures — Bifrost "~11µs @ 5k RPS", Portkey "<1ms" — did not reproduce in that harness; treat cross-vendor "Nx faster" claims as marketing until independently reproduced. Kong: not yet measured ("low" per vendor).
 
 ## Pick by what you care about
 
 - **Broadest features, fastest to adopt → LiteLLM.** The default. Virtual keys, budgets, load balancing, guardrails, 100+ providers. Python, huge community. Downside: it's feature-heavy and its broad surface has been a security target (see below).
-- **Maximum throughput, minimal footprint → Bifrost.** Go, weighted key load balancing and fallbacks (adaptive load balancing and clustering are Enterprise-only); sub-millisecond independently measured overhead (0.62 ms added per request in 2026-07, 0.71 ms on 2026-10-03, its last clean run; the November image rejected the harness's requests; GoModel 0.74 ms and Kaeso 0.45 ms with request logging off measured in the same range on 2026-11-30; its marketed ~11µs did not reproduce). Pick it when the gateway must not be your bottleneck.
-- **Guardrails and governance built in → Portkey Gateway (OSS).** TypeScript, MIT, 1.74 ms measured overhead on 2026-11-30, 2.65 ms in 2026-07 (marketed "<1ms" did not reproduce in either), with guardrail plugins and fallbacks free to self-hosters (circuit breaking and the MCP gateway are not in the OSS tree). The repo has been frozen since 2026-05-25, so weigh that before choosing it. Pick it when you want policy enforcement *in* the gateway, with a clean upgrade path to the managed cloud if you scale.
+- **Maximum throughput, minimal footprint → Bifrost.** Go, weighted key load balancing and fallbacks (adaptive load balancing and clustering are Enterprise-only); sub-millisecond independently measured overhead (0.62 ms added per request in 2026-07, 0.71 ms on 2026-10-03 and 0.57 ms on 2026-11-30, when GoModel measured 0.41 ms and Kaeso 0.22 ms with request logging off in the same run; its marketed ~11µs did not reproduce). Pick it when the gateway must not be your bottleneck.
+- **Guardrails and governance built in → Portkey Gateway (OSS).** TypeScript, MIT, 1.27 ms measured overhead on 2026-11-30, 2.65 ms in 2026-07 (marketed "<1ms" did not reproduce in any run), with guardrail plugins and fallbacks free to self-hosters (circuit breaking and the MCP gateway are not in the OSS tree). The repo has been frozen since 2026-05-25, so weigh that before choosing it. Pick it when you want policy enforcement *in* the gateway, with a clean upgrade path to the managed cloud if you scale.
 - **Already run Kubernetes / need mature governance → Kong AI Gateway.** OSS AI plugins (ai-proxy, prompt guard, prompt decorator/template; semantic caching and PII sanitization are Enterprise-only) on a battle-tested gateway. One less new service if Kong is already in your stack. (Higress and Apache APISIX are strong alternatives here.)
 
 ## What about TensorZero?

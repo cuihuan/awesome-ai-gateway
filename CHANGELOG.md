@@ -11,20 +11,21 @@ structural and editorial changes.
 Full record: [docs/maintenance-2026-11-30.md](docs/maintenance-2026-11-30.md).
 
 - **Every open PR and issue answered.** 45 PRs integrated as real merges with cleaned
-  entries (plus #236 and #237 later the same day), three closed with the policy reason, #234
-  withdrawn by its author and answered, three held with the exact evidence that would
-  change the decision; issues #195, #216, #220
-  and #146 resolved.
+  entries (plus #236 and #237 later the same day), three closed with the policy reason,
+  #234 withdrawn by its author and answered, three held with the exact evidence that
+  would change the decision; issues #195, #216, #220 and #146 resolved.
 - **All eight datasets re-reviewed** row by row against primary sources. DeepSeek peak
   pricing moves the headline from 106× ($0.03 vs $3.01) to **25× ($0.12 vs $3.01)**;
   the per-task tables now span 42–55×, and the "100×+" claims on the guide pages were
   corrected to match.
 - **Testing and anti-cheating tools.** `scripts/canary_check.py` v2 (Anthropic protocol,
   repeated trials, fake-streaming, hidden-prompt and padding probes, JSON report), a new
-  README section **🧪 Test and audit a gateway** with 38 tools and methods, and handbook
+  README section **🧪 Test and audit a gateway** with 39 tools and methods, and handbook
   **chapter 9, Testing and auditing a gateway**, in both languages.
-- **Overhead figures refreshed** from the 2026-11-30 companion-benchmark run, with the
-  "lowest overhead" superlatives withdrawn and every cross-run comparison labelled.
+- **Overhead figures refreshed** from the 2026-11-30 companion-benchmark run, the first
+  with all five gateways after a fix for Bifrost's new default inference auth; the
+  "lowest overhead" superlatives are withdrawn, and the pages say that absolute figures
+  move by up to about 2× between runners.
 - **What's new, Latest evaluations and Essential reading** brought up to date (14 news
   items, 10 evaluation rows).
 - **A scheduled maintainer** now runs the runbook's daily, weekly and monthly passes

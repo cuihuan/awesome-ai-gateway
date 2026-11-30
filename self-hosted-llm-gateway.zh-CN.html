@@ -39,7 +39,7 @@
   "@type": "FAQPage",
   "inLanguage": "zh-Hans",
   "mainEntity": [
-    {"@type":"Question","name":"最好的开源 LLM 网关是哪个？","acceptedAnswer":{"@type":"Answer","text":"没有单一最优，取决于你的优先级。LiteLLM 在 provider 覆盖最广、团队治理上是默认之选；Bifrost 适合高吞吐、低开销场景（2026-10-03 实测每请求增加 0.71 ms）；可观测优先时选 Helicone；需要企业级 Kubernetes 部署 + 审计 + RBAC 时选 Higress 或 Kong。"}},
+    {"@type":"Question","name":"最好的开源 LLM 网关是哪个？","acceptedAnswer":{"@type":"Answer","text":"没有单一最优，取决于你的优先级。LiteLLM 在 provider 覆盖最广、团队治理上是默认之选；Bifrost 适合高吞吐、低开销场景（2026-11-30 实测每请求增加 0.57 ms）；可观测优先时选 Helicone；需要企业级 Kubernetes 部署 + 审计 + RBAC 时选 Higress 或 Kong。"}},
     {"@type":"Question","name":"LiteLLM 是最好的自托管网关吗？","acceptedAnswer":{"@type":"Answer","text":"LiteLLM 因覆盖广而成为最常见的默认选择——100+ provider、虚拟密钥、预算、负载均衡，是稳妥的第一选择。但若你的优先级是裸吞吐、可观测或企业 K8s 治理，Bifrost、Helicone 或 Higress/Kong 可能更合适。"}},
     {"@type":"Question","name":"哪个自托管 LLM 网关最快？","acceptedAnswer":{"@type":"Answer","text":"Go 原生的网关如 Bifrost 以极低开销和高请求率为设计目标。提交前请务必用你自己的流量形态和模型实测——开销表现高度依赖具体负载。"}},
     {"@type":"Question","name":"自托管还是托管网关，怎么选？","acceptedAnswer":{"@type":"Answer","text":"当数据必须留在自己基础设施内、想要零按 token 加价、或需要集中治理且你能运维一套服务时，选自托管；想要零运维负担和最快接入众多模型时，选托管网关/聚合器。"}}

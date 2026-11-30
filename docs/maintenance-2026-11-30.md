@@ -93,8 +93,8 @@ Held, labelled `awaiting-author`, each with the exact evidence that would change
 - `scripts/canary_check.py` v2: Anthropic protocol (`--protocol anthropic`), repeated trials (`--trials`), a fake-streaming probe (`--stream`), hidden-prompt and completion-padding token probes, key redaction, an INCONCLUSIVE verdict when no probe ran, and a JSON report (`--json`, hosts only). #213's separator fix is included.
 - README: new section **🧪 Test and audit a gateway** (EN and zh), 38 tools and methods in five groups (39 after #237): load and overhead, availability, protocol fidelity, model and billing integrity, data handling and security. Vendor-run tools are labelled.
 - Handbook: new chapter 9, [Testing and auditing a gateway](gateway-testing.md), in both languages.
-- Overhead figures across 12 files now use llm-gateway-bench run 46344329612 (2026-11-30; GoModel's image digest `sha256:f5c32817927d` is the Docker Hub `0.2.7` tag): Kaeso 0.45 ms (request logging off), GoModel 0.74 ms, Portkey OSS 1.74 ms, LiteLLM 10.78 ms (with the master key LiteLLM now requires); Bifrost's last clean figure is 0.71 ms from 2026-10-03. "Lowest overhead" claims were withdrawn.
-- llm-gateway-bench: a failed setup is no longer published as a fidelity verdict (an inconclusive result keeps the last clean row and records `last_attempt`), each gateway's steps are gated on its own start-up, LiteLLM runs with a throwaway master key, Bifrost's readiness check uses `/health`, PRs #1 (GoModel), #4 (TheRouter) and #6 (Kaeso) were merged and #7 closed (pooled account groups). The standing disclosure now names Synthorai, which the leaderboard probes, alongside Runix, which it does not.
+- Overhead figures across 12 files now use llm-gateway-bench run 46358449282 (2026-11-30), the first run with all five gateways after the Bifrost fix below: Kaeso 0.22 ms (request logging off), GoModel 0.41 ms (image digest `sha256:f5c32817927d`, the Docker Hub `0.2.7` tag), Bifrost 0.57 ms, Portkey OSS 1.27 ms, LiteLLM 6.62 ms (with the master key LiteLLM now requires). An earlier run that day (46344329612, slower runner, no Bifrost) measured 0.45 / 0.74 / 1.74 / 10.78 ms; the pages now say that absolute figures move by up to about 2× between runners and compare gateways within one run. "Lowest overhead" claims were withdrawn.
+- llm-gateway-bench: a failed setup is no longer published as a fidelity verdict (an inconclusive result keeps the last clean row and records `last_attempt`), each gateway's steps are gated on its own start-up, LiteLLM runs with a throwaway master key, Bifrost's readiness check uses `/health`, Bifrost transports v2.7's new default inference auth is switched off in the harness (its 401 "virtual key is required" was reproduced locally first), PRs #1 (GoModel), #4 (TheRouter) and #6 (Kaeso) were merged and #7 closed (pooled account groups). The standing disclosure now names Synthorai, which the leaderboard probes, alongside Runix, which it does not.
 
 ## News, evaluations and reading
 
@@ -117,7 +117,7 @@ Six vetted submissions, one per list, each disclosing maintainership: [tensorcho
 
 ## Known gaps
 
-- Bifrost's November image rejects the overhead harness's requests, so it has no 2026-11-30 figure.
+- Absolute overhead figures differ by up to about 2× between GitHub-hosted runners (two runs on 2026-11-30), so the monthly figure is one sample; only same-run comparisons are meaningful.
 - Portkey OSS's streaming fidelity request errored in this run and is recorded as inconclusive; its published 1/3 is from an earlier measurement.
 - Three papers were read as abstracts only (arXiv 2611.07650, 2610.36801, 2610.37086) and are labelled so.
 - The Anthropic September 2026 threat report is left out, because two reviewers disagreed about its model-swap wording.
