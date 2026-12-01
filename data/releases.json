@@ -6,7 +6,7 @@
     "Helicone/helicone": 6296,
     "BerriAI/litellm": 64174,
     "maximhq/bifrost": 10121,
-    "diegosouzapw/OmniRoute": 91294,
+    "cheaper-inference/OmniRoute": 91294,
     "headroomlabs-ai/headroom": 81185,
     "tashfeenahmed/freellmapi": 60447,
     "router-for-me/CLIProxyAPI": 59758,
@@ -202,7 +202,7 @@
       "pushed_at": "2026-11-30T10:21:55Z",
       "archived": false
     },
-    "diegosouzapw/OmniRoute": {
+    "cheaper-inference/OmniRoute": {
       "pushed_at": "2026-11-30T11:51:20Z",
       "archived": false
     },
@@ -1355,7 +1355,7 @@
       "url": "https://github.com/maxceem/app-ai-gateway/releases/tag/v0.22.1"
     },
     {
-      "repo": "diegosouzapw/OmniRoute",
+      "repo": "cheaper-inference/OmniRoute",
       "tag": "v3.8.54",
       "name": "v3.8.54",
       "published_at": "2026-11-17T14:04:45Z",

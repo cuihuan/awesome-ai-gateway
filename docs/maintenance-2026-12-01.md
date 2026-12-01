@@ -25,15 +25,16 @@ The Link check run of 2026-11-30 (19:00 UTC) reported 49 errors, 45 of them repe
 
 Entries removed: 5 (OpenRelay, Veloera, Relay, Switchyard, Armorer Guard); their release-tracking rows (`Veloera/Veloera`, `romgX/openrelay`, `caelum0x/railyard`) were removed from `data/projects.json`. If any of these projects returns at a public URL it can be re-added through the normal submission path.
 
-Left for the maintainer, because no replacement could be fetched in this run (page fetching failed with a model error after the first few requests) or because the failure is not clearly permanent:
+Follow-ups finished by hand on 2026-12-01 after the agent's run (page fetching had failed with a model error, so the agent left them open):
 
-- `helicone.ai/blog/joining-mintlify` (BENCHMARKS, EN + zh): 404 from the page fetch. The Mintlify announcement linked beside it was not re-fetched.
-- `support.claude.com/en/articles/8114526-how-will-i-be-billed` (failover-reliability, EN + zh): 404. A replacement support article has not been identified.
-- `apiflux.ai` returned 522 in CI and in the page fetch; `apipark.com` returned 525; `aigatewayhq.com/platform/` and `china-aiapi.com` could not be fetched from this environment; the two `alibabacloud.com/help/...` pages timed out. None of these is evidence the service is down, and the entries were left unchanged.
+- `helicone.ai/blog/joining-mintlify` (BENCHMARKS, EN + zh): confirmed 404 and **removed**; the Mintlify announcement beside it (HTTP 200) carries the acquisition fact.
+- `support.claude.com/en/articles/8114526-how-will-i-be-billed` (failover-reliability, EN + zh): confirmed 404; replaced with the support centre's current **Paid plan billing FAQs** (`articles/8325618-paid-plan-billing-faqs`, HTTP 200).
+- `apiflux.ai`: **522 from two independent checks** (the CI link checker and a direct fetch), so the entry is kept but now says the hosted site could not be reached on 2026-12-01 — flag, not removal; re-check at the next link pass.
+- `apipark.com` answered **200** (the 525 was transient) — unchanged. `aigatewayhq.com/platform/`, `china-aiapi.com` and the `alibabacloud.com/help/...` pages could not be fetched from this environment (TLS/timeouts, possibly the local egress path); that is not evidence of downtime, so those entries were left unchanged.
 
 ## Stale gateways
 
-`scripts/check_stale_gateways.py` could not be run: the maintainer guard refused the command because it needs a token exported from `gh auth token`. The release-tracking scan below did read the archived flag and last push of the 61 listed repositories that were not yet tracked, so that subset was covered; the already-tracked repositories were not re-scanned this month and need the script run by the maintainer.
+`scripts/check_stale_gateways.py` **ran later on 2026-12-01** (138 release-tracked repos, full coverage, 0 fetch errors): two stale-but-unlabelled entries were found — `Helicone/ai-gateway` (no push in 375 days) and `metatool-ai/metamcp` (archived) — and both entries now carry the ⚠️ marker. The release-tracking scan below did read the archived flag and last push of the 61 listed repositories that were not yet tracked, so that subset was covered too.
 
 - `nullsink/nullsink` is archived (read-only, last push 2026-08-20) but its entry carried no ⚠️ marker. The entry now says the source repository is archived and the hosted service was not re-checked (EN + zh).
 

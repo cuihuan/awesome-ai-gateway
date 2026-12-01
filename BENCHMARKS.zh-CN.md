@@ -297,7 +297,7 @@ Arena Elo：取自 text/overall 样式控制榜（2026-11-22 发布，读自 lma
 | **Cloudflare AI Gateway** | CF 边缘上零基础设施的可观测/缓存/限流；美元消费上限 | 请求落点/路由控制有限 | 较新；独立生产评测深度仍稀薄。 |
 | **Kong AI Gateway** | 继承久经考验的数据面 + 庞大插件生态 | 开放内核：若干重要插件仅企业版（部分人转向 APISIX 求可预期的开源） | AI Gateway 较新；多数 Kong vs LiteLLM/Portkey 跑分为厂商自发布——先自行复现。 |
 | **TensorZero** | 雄心勃勃的开源 网关+可观测+优化"飞轮" | — | ⚠️ **2026 年 6 月已归档**——公司关停；Apache-2.0 代码与社区分支尚存，但请按自助维护规划。[GitHub](https://github.com/tensorzero/tensorzero) |
-| **Helicone** | 约 2 分钟上手；快速排查成本/用量与 token 上限 | 作为代理处于请求链路上（除非用异步日志，否则是单点） | **被 Mintlify 收购（2026-03），转维护模式**——安全修复仍在发布（仓库提交至 2026-11-17）；截至 2026-11-30 官网横幅写明"Helicone 现属 Experiential Labs，细节稍后公布"，changelog 最新一条为 2025-11-26。[Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) · [Helicone](https://www.helicone.ai/blog/joining-mintlify) |
+| **Helicone** | 约 2 分钟上手；快速排查成本/用量与 token 上限 | 作为代理处于请求链路上（除非用异步日志，否则是单点） | **被 Mintlify 收购（2026-03），转维护模式**——安全修复仍在发布（仓库提交至 2026-11-17）；截至 2026-11-30 官网横幅写明"Helicone 现属 Experiential Labs，细节稍后公布"，changelog 最新一条为 2025-11-26。[Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone) |
 | **Bifrost** | 主打 LiteLLM 的 Go 高速直替 | 独立生产证据仍偏少 | 50–90× 更低 p99 的说法属**厂商自报**——下注前请在自己的负载上复现。 |
 
 > **怎么读这张表。** 这里每一项都是*正经*项目——有真实维护者或公司，正是本清单收录的那类。我们故意摆出它们的疮疤：一个*毫无*公开批评的网关，通常只是没有公开用户。这些是时点信息且带日期；来源变动很快，签约前请自行核实。

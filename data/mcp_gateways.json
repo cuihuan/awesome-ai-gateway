@@ -32,9 +32,9 @@
   },
   "counts": {
     "readme_mcp_section_entries": 41,
-    "rows_in_this_file": 29,
+    "rows_in_this_file": 28,
     "rows_source_read_or_vendor_doc_verified": 9,
-    "rows_not_assessed": 20,
+    "rows_not_assessed": 19,
     "rows_with_spec_revision_established": 17,
     "gateways_verified_to_handle_the_2026_07_28_rewrite": [
       "agentgateway",
@@ -56,8 +56,8 @@
       "Envoy AI Gateway (hard-coded 2025-06-18 tracing constant; leaning no, not proven)",
       "MCPJungle (legacy handshake in the tree, mcp-go v0.58.0; leaning no, not proven)"
     ],
-    "note": "Recounted 2026-11-30. The README 'MCP & agent gateways' section lists 41 entries at repo HEAD ab7a897 (2026-11-30; it was 37 at 3723ccd earlier the same day, so recount at merge); this file has 29 rows. 27 rows mirror README entries and 2 (Envoy AI Gateway, Kong AI Gateway) are the adjacent entries chapter 8 §9 says belong in that section. Fourteen README entries added since this file was built have no row here (TrustGate, Speakeasy MCP Gateway, Aident Loadout, Omega MCP Router, Leanroute, Dome Systems, Intercis, SandBase CLI, Switchyard, Scalekit, Agentik, ByMorning, MAQPNA, ControlClaw); they are not assessed, not guessed. 'Established' means a dated source-read or chronology-backed data point for the 2026-07-28 revision, including 'leaning no' where a full-tree grep found nothing (as for Envoy AI Gateway and MCPJungle). The 17/12 split and the verified list assume rows 0..14 are unchanged by the first-half review and must be recomputed when both halves are merged; a 2026-11-30 spot check shows Microsoft MCP Gateway (modern-only since v1.0.0), IBM ContextForge and Docker MCP Gateway have moved, so those numbers will change. Every row reviewed in the second half keeps verification 'not_assessed': only the spec_revision cell and the licence were examined, so the verified-row count stays 9.",
-    "rows_with_spec_revision_unknown": 12,
+    "note": "Recounted 2026-11-30. The README 'MCP & agent gateways' section lists 41 entries at repo HEAD ab7a897 (2026-11-30; it was 37 at 3723ccd earlier the same day, so recount at merge); this file has 28 rows (Armorer Guard was removed on 2026-12-01: its repository returns 404). 27 rows mirror README entries and 2 (Envoy AI Gateway, Kong AI Gateway) are the adjacent entries chapter 8 §9 says belong in that section. Fourteen README entries added since this file was built have no row here (TrustGate, Speakeasy MCP Gateway, Aident Loadout, Omega MCP Router, Leanroute, Dome Systems, Intercis, SandBase CLI, Switchyard, Scalekit, Agentik, ByMorning, MAQPNA, ControlClaw); they are not assessed, not guessed. 'Established' means a dated source-read or chronology-backed data point for the 2026-07-28 revision, including 'leaning no' where a full-tree grep found nothing (as for Envoy AI Gateway and MCPJungle). The 17/12 split and the verified list assume rows 0..14 are unchanged by the first-half review and must be recomputed when both halves are merged; a 2026-11-30 spot check shows Microsoft MCP Gateway (modern-only since v1.0.0), IBM ContextForge and Docker MCP Gateway have moved, so those numbers will change. Every row reviewed in the second half keeps verification 'not_assessed': only the spec_revision cell and the licence were examined, so the verified-row count stays 9.",
+    "rows_with_spec_revision_unknown": 11,
     "gateways_that_pass_the_revision_through_without_translating": [
       "Obot"
     ],
@@ -72,8 +72,7 @@
       "MetaMCP",
       "Microsoft MCP Gateway",
       "Open Connector (outbound client has a legacy|modern pin; inbound MCP surface not read)",
-      "fak",
-      "Armorer Guard (repository returns 404)"
+      "fak"
     ]
   },
   "gateways": [
@@ -1829,66 +1828,6 @@
       "evidence_note": "Only the spec_revision cell (and licence) was examined on 2026-11-30. Capability cells (tool-level authorization, OAuth OBO / token exchange, secret brokering, audit) were NOT assessed and stay unknown; they must be read as 'no data', never as 'no feature'."
     },
     {
-      "gateway": "Armorer Guard",
-      "repo": "ArmorerLabs/Armorer-Guard",
-      "readme_section": "MCP & agent gateways",
-      "verification": "not_assessed",
-      "not_assessed": true,
-      "transports": {
-        "downstream": {
-          "stdio": "claimed (wraps stdio servers) — unverified",
-          "streamable_http": "unknown",
-          "legacy_sse": "unknown"
-        },
-        "upstream": {
-          "stdio": "claimed — unverified",
-          "streamable_http": "unknown",
-          "legacy_sse": "unknown"
-        },
-        "tier": "unknown"
-      },
-      "spec_revision": {
-        "revision_supported": "unknown",
-        "handles_2026_07_28_rewrite": "unknown",
-        "tier": "unknown",
-        "reviewed_on": "2026-11-30",
-        "note": "Not re-verified on 2026-11-30: the source repository could not be fetched, so the 2026-07-29 probe result (0 code-search hits at HEAD 674eb100) cannot be re-checked and is superseded by this row's unavailability."
-      },
-      "tool_level_authorization": {
-        "value": "unknown",
-        "default_posture": "unknown",
-        "tier": "unknown"
-      },
-      "oauth_obo_token_exchange": {
-        "value": "unknown — likely n/a: the spec says stdio implementations 'SHOULD NOT' follow the authorization specification and should retrieve credentials from the environment (chapter 8 §5.4)",
-        "tier": "unknown"
-      },
-      "secret_brokering": {
-        "agent_holds_downstream_credential": "unknown",
-        "value": "unknown",
-        "tier": "unknown"
-      },
-      "audit_of_tool_invocations": {
-        "value": "unknown",
-        "tier": "unknown"
-      },
-      "repo_sourced_claims_unverified": "Local Rust proxy that wraps stdio servers and inspects tool-call arguments for prompt injection, credential leakage, exfiltration and risky actions — chapter 8 §6.3, 'repo-sourced from the list, not source-read this pass'. Efficacy caveat applies (§6.1). Not re-verified on 2026-11-30: still a repo-sourced claim, not source-read.",
-      "what_we_tried": "2026-07-29: code search 0 hits for '2026-07-28' at HEAD 674eb100 (2026-06-22). 2026-11-30: repo returns 404 (see repo_status). NOT RE-VERIFIED: no source or docs could be read; all cells remain unknown.",
-      "sources": [
-        "https://github.com/ArmorerLabs/Armorer-Guard",
-        "docs/mcp-agent-gateways.md"
-      ],
-      "repo_status": {
-        "checked_on": "2026-11-30",
-        "repo": "ArmorerLabs/Armorer-Guard",
-        "state": "repository URL not reachable: GitHub API and github.com both return 404 on 2026-11-30",
-        "evidence": "gh api repos/ArmorerLabs/Armorer-Guard -> HTTP 404; curl -I https://github.com/ArmorerLabs/Armorer-Guard -> HTTP/2 404; gh api orgs/ArmorerLabs/repos lists four public repos (.github, stand, break-your-agents-memory, LLMVault), none of them Armorer-Guard; repository search for 'Armorer-Guard' returns nothing. The repo may have been deleted, made private or renamed; which one was not established.",
-        "last_known_state": "2026-06-22 HEAD 674eb100 (previous review). The Wayback Machine holds a snapshot of the repo page dated 2026-05-13 (http://web.archive.org/web/20260513013820/https://github.com/ArmorerLabs/Armorer-Guard); its content was not read for this review.",
-        "vendor_site": "https://armorerlabs.com (HTTP 200) describes 'Armorer Guard, our runtime protection' as 'Available now' (vendor-run claim) and links only to the github.com/ArmorerLabs org, not to a repo."
-      },
-      "evidence_note": "Not re-verified on 2026-11-30 because the repository is unreachable. The README entry points at a URL that returns 404; see the open question on whether the entry still meets the 'publicly available' inclusion rule. Capability cells (tool-level authorization, OAuth OBO / token exchange, secret brokering, audit) were NOT assessed and stay unknown; they must be read as 'no data', never as 'no feature'."
-    },
-    {
       "gateway": "fak",
       "repo": "anthony-chaudhary/fak",
       "readme_section": "MCP & agent gateways",
@@ -2363,7 +2302,7 @@
     "per_tool_enablement_is_not_per_tool_authorization": "The repo's list entries use 'per-tool access control' for both. Deployment-time enablement (Docker's --tools) answers 'which tools exist'; authorization (Pomerium's mcp_tool, Envoy's MCPRoute rules, ToolHive's Cedar, Kong's Consumer ACLs, Lunar's consumer ACLs) answers 'which caller'. Only the second survives a multi-tenant deployment.",
     "audit_is_a_vendor_invention_everywhere": "MCP has no audit primitive — the entire spec requirement is one client-side SHOULD, 'Log tool usage for audit purposes', and with sessions removed there is no protocol-level conversation id to group calls by. Verified implementations differ enormously: Lunar MCPX persists a typed ToolUsedPayload with a consumerTag (caller attribution), Docker logs calls by default but has no caller, Kong logs allowed AND denied attempts but only under an Enterprise licence, and agentgateway, Pomerium, Envoy and ToolHive have no audit module we could find. W3C trace context (traceparent/tracestate/baggage as reserved _meta keys) standardises correlation but not content.",
     "the_commercial_line_runs_through_products_not_between_them": "Archestra is the clearest case: its OBO and RFC 8693 token-exchange files carry `SPDX-License-Identifier: LicenseRef-Archestra-Enterprise` while its dual-LLM guardrail carries no SPDX header and takes the AGPL-3.0-only default. Kong is the opposite shape — the whole MCP capability is Enterprise and the OSS tree contains zero 'mcp' paths, which is machine-checkable in one call. Lunar MCPX is the unresolved case: MIT files, but a README that reserves production features for 'platform tiers' with no licence file gating anything. Open Connector shows a fourth shape: the licence changed under its users. Releases up to v1.9.4 (2026-10-27) are unmodified Apache-2.0; after a 2026-10-27 relicense commit, later releases use a modified Apache-2.0 that requires an OOMOL commercial licence to offer it to third parties as a hosted connector service, and GitHub's licence field now reads NOASSERTION. Self-hosting and embedding stay permitted.",
-    "spec_revision_is_now_partly_answered": "Chapter 8 §8.6 called this the category's single highest-value unknown and declared every such claim INCONCLUSIVE. Re-reviewed 2026-11-30, four months after the revision shipped: 17 of 29 rows have a data point and 12 are still unknown (counts assume the first-half review changed no rows; recompute on merge). VERIFIED dual-era by source read: agentgateway, ToolHive, Archestra, and from the second-half review 1MCP (protocolEra.ts; outbound mode auto | legacy | 2026-07-28), Unla (a modern branch with no session beside the legacy session flow), Jarvis Registry (2026-07-28 default-on since asc0.5.20, behind a kill switch), MCP Gateway & Registry (a vendor migration table plus code constants; subscriptions/listen not supported yet) and toolport (a conformance suite that says the gateway 'must stay dual-era'). PASS-THROUGH: Obot relays MCP over a reverse proxy per its Accepted ADR, so the client and upstream negotiate the revision and Obot translates nothing. EVIDENCED NOT YET: Lunar MCPX, IBM ContextForge, mcpproxy-go (the client-facing surface is pinned to the legacy set on purpose while its spec-058 work is unfinished), and three repos whose default branches stopped before the revision: Director (2026-07-10), Lasso MCP Gateway (2026-01-22), Nexus (2025-10-21). LEANING NO, not proven: Envoy AI Gateway (stale constant) and MCPJungle (legacy handshake, mcp-go v0.58.0). Still unknown: nine first-half rows plus Open Connector, fak and Armorer Guard. Every implementation read in the second half that serves the new era is dual-era, as chapter 8 §2.3 predicts from the twelve-month deprecation floor, but this is not universal: a spot check of first-half rows on 2026-11-30 found Microsoft MCP Gateway (microsoft/mcp-gateway) is modern-only since v1.0.0 (commit ce37788, 2026-10-02 UTC; its README says it 'does not provide legacy initialization, transport sessions, or protocol downgrade'), and that IBM ContextForge and Docker MCP Gateway now mention 2026-07-28 where they did not on 2026-07-29. Those first-half rows belong to the first-half review and are not settled here. Method lesson: the 2026-07-29 zero-hit code searches were weak signals and stayed so. Several of those repos shipped support afterwards (Obot's ADRs are dated 2026-08-17 and 2026-08-27; toolport's v1.11.0 is 2026-08-01), and on 2026-11-30 a code search for the literal '2026-07-28' returned 0 for toolport although its release notes, docs and tests mention it, so a miss is never read as a 'no'.",
+    "spec_revision_is_now_partly_answered": "Chapter 8 §8.6 called this the category's single highest-value unknown and declared every such claim INCONCLUSIVE. Re-reviewed 2026-11-30, four months after the revision shipped: 17 of 28 rows have a data point and 11 are still unknown (counts assume the first-half review changed no rows; recompute on merge). VERIFIED dual-era by source read: agentgateway, ToolHive, Archestra, and from the second-half review 1MCP (protocolEra.ts; outbound mode auto | legacy | 2026-07-28), Unla (a modern branch with no session beside the legacy session flow), Jarvis Registry (2026-07-28 default-on since asc0.5.20, behind a kill switch), MCP Gateway & Registry (a vendor migration table plus code constants; subscriptions/listen not supported yet) and toolport (a conformance suite that says the gateway 'must stay dual-era'). PASS-THROUGH: Obot relays MCP over a reverse proxy per its Accepted ADR, so the client and upstream negotiate the revision and Obot translates nothing. EVIDENCED NOT YET: Lunar MCPX, IBM ContextForge, mcpproxy-go (the client-facing surface is pinned to the legacy set on purpose while its spec-058 work is unfinished), and three repos whose default branches stopped before the revision: Director (2026-07-10), Lasso MCP Gateway (2026-01-22), Nexus (2025-10-21). LEANING NO, not proven: Envoy AI Gateway (stale constant) and MCPJungle (legacy handshake, mcp-go v0.58.0). Still unknown: nine first-half rows plus Open Connector and fak (Armorer Guard was removed on 2026-12-01; its repository returns 404). Every implementation read in the second half that serves the new era is dual-era, as chapter 8 §2.3 predicts from the twelve-month deprecation floor, but this is not universal: a spot check of first-half rows on 2026-11-30 found Microsoft MCP Gateway (microsoft/mcp-gateway) is modern-only since v1.0.0 (commit ce37788, 2026-10-02 UTC; its README says it 'does not provide legacy initialization, transport sessions, or protocol downgrade'), and that IBM ContextForge and Docker MCP Gateway now mention 2026-07-28 where they did not on 2026-07-29. Those first-half rows belong to the first-half review and are not settled here. Method lesson: the 2026-07-29 zero-hit code searches were weak signals and stayed so. Several of those repos shipped support afterwards (Obot's ADRs are dated 2026-08-17 and 2026-08-27; toolport's v1.11.0 is 2026-08-01), and on 2026-11-30 a code search for the literal '2026-07-28' returned 0 for toolport although its release notes, docs and tests mention it, so a miss is never read as a 'no'.",
     "the_era_shim_is_open_source_even_where_the_product_is_not": "All three verified 2026-07-28 implementations are open source at the file level: agentgateway's under Apache-2.0, ToolHive's pkg/mcp/revision.go carries `SPDX-License-Identifier: Apache-2.0`, and Archestra's mcp-gateway.protocol.ts carries no SPDX header at all, so it takes the AGPL-3.0-only default — in the same repo where the OBO and RFC 8693 files are explicitly enterprise-licensed. Dual-era translation, the duty chapter 8 §1 ranks as durable through mid-2027, is not what anyone is charging for. Delegation is.",
     "the_dominant_vulnerability_class_is_not_in_this_matrix": "Of the ~41 CVEs published in 2026 matching 'Model Context Protocol' (chapter 8 §8.1's own NVD query, method caveats stated there), the recurring root cause is DNS rebinding / missing Origin and Host validation — it hit the Rust SDK, the Go SDK and Google's MCP Toolbox independently. No amount of tool-level authorization in a gateway fixes it; it must be fixed at the MCP server or by never exposing servers directly. Docker MCP Gateway is the only row here whose own flag documentation names the mitigation (MCP_GATEWAY_AUTH_TOKEN for localhost auth 'to prevent dns rebinding attacks')."
   },
@@ -2388,7 +2327,7 @@
       "(2) Dated 'no' values for Director, Lasso MCP Gateway and Nexus rest on chronology (the default branch stopped before 2026-07-28) plus a full-tree grep; they say nothing about forks or other branches.",
       "(3) Vendor migration docs (MCP Gateway & Registry, toolport release notes, Obot ADR) are vendor-run statements; each is paired with at least one code or test file read, but no row was exercised on the wire.",
       "(4) The default branch moves daily: every HEAD sha in this pass is as of 2026-11-30 and each cell names the commit it was read at.",
-      "(5) Armorer Guard could not be reviewed because its repository returns 404; its row is explicitly marked not re-verified.",
+      "(5) Armorer Guard could not be reviewed because its repository returns 404; it was removed from this file and the README on 2026-12-01.",
       "(6) Second-pass check (falsification gate, 2026-11-30): a spot check of three first-half rows found Microsoft MCP Gateway modern-only since v1.0.0, and IBM ContextForge and Docker MCP Gateway now carrying 2026-07-28 text. The first-half review owns those rows; the file-level lists and counts here were written assuming they do not change."
     ]
   },

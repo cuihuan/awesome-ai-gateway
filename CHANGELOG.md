@@ -6,6 +6,26 @@ structural and editorial changes.
 
 ## [Unreleased]
 
+### 2026-12-01 — monthly follow-ups: stale labels, dead links, a moved repo, one MCP row removed
+
+Full record: [docs/maintenance-2026-12-01.md](docs/maintenance-2026-12-01.md).
+
+- **Stale-gateway sweep completed by hand.** `scripts/check_stale_gateways.py` ran
+  against all 138 release-tracked repos: `Helicone/ai-gateway` (no push in 375 days)
+  and `metatool-ai/metamcp` (archived) now carry the ⚠️ marker on their entries.
+- **Dead links resolved.** The Helicone "joining Mintlify" post (404) is gone from the
+  BENCHMARKS comparison — the Mintlify announcement beside it carries the acquisition
+  fact. The Anthropic billing FAQ link in *failover-reliability* now points at the
+  support centre's current **Paid plan billing FAQs** (both languages).
+- **OmniRoute migrated** to its new home `cheaper-inference/OmniRoute`: README entries
+  and star markers, the comparison pages, `data/projects.json` and
+  `data/releases.json`. Historical changelog and maintenance records keep the old slug
+  because that is what was true then.
+- **Armorer Guard's MCP matrix row removed** from `data/mcp_gateways.json` (its
+  repository returns 404); counts move to 28 rows, 19 not assessed, 11 still unknown.
+- **ApiFlux flagged as unreachable at the site check** (522 from two independent
+  checks) without being removed; the entry already carried the unverified label.
+
 ### 2026-11-30 — inbound backlog cleared, snapshots re-reviewed, testing tools and chapter 9
 
 Full record: [docs/maintenance-2026-11-30.md](docs/maintenance-2026-11-30.md).
