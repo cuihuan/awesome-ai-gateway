@@ -594,6 +594,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [PromptUnit](https://www.promptunit.ai) — 托管 BYOK 代理，提供 OpenAI 与 Anthropic 接入、按质量阈值的模型路由，以及可选的客户流量并行对比。**厂商提交，未经评估**；路由决策和节省费用未经独立测试。（来源核对于 2026-11-02；[文档](https://www.promptunit.ai/docs)）。
 - [Nivana](https://nivana.one/docs/routing) — 托管自动模型路由器，按任务及难度分析请求，依文档所述的质量、成本和速度信号对模型池排序，并返回路由信息。模型自动选择，不由调用方指定。**厂商提交，未经评估**；排序质量与节省费用为运营方主张。（来源核对于 2026-11-02）。
 - [Inferbase](https://inferbase.ai) — 托管网关，内置逐请求路由：一个 OpenAI 兼容 API（另提供 Responses 与 Anthropic Messages 端点），覆盖其托管模型目录、你自己的服务商密钥，以及你自己的 Azure OpenAI、AWS Bedrock 或 Google Vertex AI 账号。`model: "auto"` 会对每个请求分类，保留达到任务证据门槛的模型，按所选目标（成本、均衡、质量或延迟）排序，并随响应返回路由决策。**厂商提交，未经评估**；路由质量、节省费用与托管模型保真度为运营方主张，本清单未测试。（来源核对于 2026-11-30；[文档](https://inferbase.ai/docs/api/routing)）。
+- [Fronset](https://fronset.ai) — 托管、OpenAI 兼容的流水线步骤任务 API：`model` 填任务名，每次调用由该任务上LLM 评审打分达到其质量档位（最佳模型得分的一定比例）的最便宜模型执行；响应头返回作答的模型、厂商，以及该次调用按厂商标价计算的成本。可用自有厂商密钥或预付额度；不支持流式输出、工具调用与多轮对话。**厂商提交，未经评估**；质量评分为运营方主张。（[文档](https://fronset.ai/docs/quickstart/)；[路由原理](https://fronset.ai/how-routing-works/)）。
 
 
 ### 💾 缓存过网关——钱的问题
