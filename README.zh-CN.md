@@ -323,7 +323,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Bridge by Wekoya](https://bridge.wekoya.tech) — 面向尼日利亚开发者的托管 OpenAI 兼容网关（支持 Chat Completions 与 Responses API），对话按 token 计费，使用奈拉预付余额并可通过银行转账充值，支持按 Key 与按终端用户设置消费上限。厂商在首个 token 之前失败时会换用其他路由重试，也可接入你自己的厂商 Key。**新且未经核实**（运营方提交）；上游厂商身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://bridge.wekoya.tech/docs)）。
 - [AstraPro](https://astrapro.shop) — 俄语托管中转，提供 Claude 与 GPT 模型，余额以卢布预付。其公开的 new-api 价格 JSON（`/api/pricing`）列出 OpenAI 兼容的 `/v1/chat/completions` 与 Anthropic 风格的 `/v1/messages` 端点。**新且未经核实**（运营方提交）；运营方在 [#220](https://github.com/cuihuan/awesome-ai-gateway/issues/220) 中称上游为单一未具名的中转供应商，公开价格低于毛利下限（见观察名单），供应来源、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://astrapro.shop/docs)）。
 - [Shenme API（什么AI）](https://shenmeai.vip) — 托管的 OpenAI 兼容中转（API 基址 `https://shenmeai.vip/v1`，基于 new-api 搭建），以图片与视频生成为主，另有少量大语言模型；其公开站点列出模型目录与按模型的人民币定价，接入文档见 [shenmeai.vip/api-docs](https://shenmeai.vip/api-docs)。**新且未经核实**（运营方提交）；运营方称域名注册于 2026-11-21（本环境未核实），其“关于”页称整合未具名的上游渠道、且不声称与模型厂商有任何官方合作，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-02；[文档](https://shenmeai.vip/api-docs)）。
-- [AimRoute](https://aimroute.ai) — 托管的 OpenAI 与 Anthropic 兼容 API 网关，接入 OpenAI、Anthropic、Google、xAI 与 Mistral 的模型，支持模型回退、自带密钥（BYOK）、预算，以及按量付费的预付额度。**新且未经核实**（运营方提交）；模型保真度与计费均未经独立测试。（来源核对于 2026-12-04；[文档](https://aimroute.ai/docs)）。
+- [AimRoute](https://aimroute.ai) — 托管的 OpenAI 与 Anthropic 兼容 API 网关，接入 GPT、Claude、Gemini 等模型，支持模型回退、自带密钥（BYOK）、预算，以及按量付费的预付额度。**新且未经核实**（运营方提交）；模型保真度与计费均未经独立测试。（来源核对于 2026-12-04；[文档](https://aimroute.ai/docs)）。
 
 
 </details>
