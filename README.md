@@ -687,6 +687,7 @@ _Pain point: "Routing to self-hosted models (vLLM/Ollama) inside the cluster, GP
 
 ### 🖥️ Local desktop gateways
 
+- [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 95<!--/s--> — MIT-licensed desktop gateway that stores provider keys in a local encrypted vault and routes Claude Code, Codex, and OpenAI-compatible clients with ordered provider failover.
 - [OSW (One Switch)](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> - Local desktop gateway for the OpenAI-/Anthropic-compatible channels you already have keys for, with priority failover, request logs and rewrite rules. **Source-available under PolyForm Noncommercial 1.0.0, not OSI open source**; commercial use needs a separate license. (Source reviewed 2026-10-22).
 
 ## Quick comparison
