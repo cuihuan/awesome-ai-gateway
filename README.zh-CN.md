@@ -659,6 +659,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 ### 🖥️ 本地桌面网关
 
+- [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 95<!--/s--> - 采用 MIT 许可的桌面网关，将供应商密钥存储在本地加密保险库中，为 Claude Code、Codex 和兼容 OpenAI 的客户端提供路由，并按优先级进行故障转移。
 - [OSW（原 One Switch）](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> — 本地桌面网关，将已有密钥的 OpenAI / Anthropic 兼容渠道统一接入，支持优先级故障转移、请求日志和重写规则。**源码可见，采用 PolyForm Noncommercial 1.0.0，非 OSI 开源**；商业使用需另行授权。（来源核对于 2026-10-22）。
 
 ## 快速对比
