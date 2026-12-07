@@ -245,7 +245,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 2<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（76 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（77 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -323,6 +323,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Bridge by Wekoya](https://bridge.wekoya.tech) — 面向尼日利亚开发者的托管 OpenAI 兼容网关（支持 Chat Completions 与 Responses API），对话按 token 计费，使用奈拉预付余额并可通过银行转账充值，支持按 Key 与按终端用户设置消费上限。厂商在首个 token 之前失败时会换用其他路由重试，也可接入你自己的厂商 Key。**新且未经核实**（运营方提交）；上游厂商身份、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://bridge.wekoya.tech/docs)）。
 - [AstraPro](https://astrapro.shop) — 俄语托管中转，提供 Claude 与 GPT 模型，余额以卢布预付。其公开的 new-api 价格 JSON（`/api/pricing`）列出 OpenAI 兼容的 `/v1/chat/completions` 与 Anthropic 风格的 `/v1/messages` 端点。**新且未经核实**（运营方提交）；运营方在 [#220](https://github.com/cuihuan/awesome-ai-gateway/issues/220) 中称上游为单一未具名的中转供应商，公开价格低于毛利下限（见观察名单），供应来源、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://astrapro.shop/docs)）。
 - [Shenme API（什么AI）](https://shenmeai.vip) — 托管的 OpenAI 兼容中转（API 基址 `https://shenmeai.vip/v1`，基于 new-api 搭建），以图片与视频生成为主，另有少量大语言模型；其公开站点列出模型目录与按模型的人民币定价，接入文档见 [shenmeai.vip/api-docs](https://shenmeai.vip/api-docs)。**新且未经核实**（运营方提交）；运营方称域名注册于 2026-11-21（本环境未核实），其“关于”页称整合未具名的上游渠道、且不声称与模型厂商有任何官方合作，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-02；[文档](https://shenmeai.vip/api-docs)）。
+- [BlockRun](https://blockrun.ai) — 托管的 OpenAI / Anthropic 兼容网关（`https://api.blockrun.ai/v1`），约 90 个对话模型（OpenAI、Anthropic、Google、xAI、DeepSeek、Qwen、GLM、Kimi），另有图像、视频、语音模型；9 个模型免费；完整目录和逐模型价格以免鉴权 JSON 公开在 [`/v1/models`](https://api.blockrun.ai/v1/models)。可用信用卡充值的 API key 付费，或通过 x402 按次用 USDC 付费；每次付费调用另收 $0.001 交易费。**新且未经核实**（运营方提交）；模型保真度未经独立测试。
 
 
 </details>
