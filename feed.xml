@@ -5,21 +5,119 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-08T11:09:29Z</updated>
+  <updated>2026-12-09T14:19:48Z</updated>
   <author><name>Awesome AI Gateway</name></author>
   <entry>
-    <title>lidge-jun/opencodex v2.100.17</title>
-    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.17" />
-    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.17</id>
-    <updated>2026-12-08T11:09:29Z</updated>
-    <summary>lidge-jun/opencodex released v2.100.17.</summary>
+    <title>NeuralTrust/TrustGate v1.6.0</title>
+    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.6.0" />
+    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.6.0</id>
+    <updated>2026-12-09T14:19:48Z</updated>
+    <summary>NeuralTrust/TrustGate released v1.6.0 (from v1.5.0).</summary>
   </entry>
   <entry>
-    <title>tashfeenahmed/freellmapi v0.16.69</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.69" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.69</id>
-    <updated>2026-12-08T09:31:33Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.69.</summary>
+    <title>lidge-jun/opencodex v2.100.18</title>
+    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.18" />
+    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.18</id>
+    <updated>2026-12-09T11:45:44Z</updated>
+    <summary>lidge-jun/opencodex released v2.100.18.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.19</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.19" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.19</id>
+    <updated>2026-12-09T11:14:55Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.19.</summary>
+  </entry>
+  <entry>
+    <title>labring/aiproxy v0.8.4</title>
+    <link href="https://github.com/labring/aiproxy/releases/tag/v0.8.4" />
+    <id>https://github.com/labring/aiproxy/releases/tag/v0.8.4</id>
+    <updated>2026-12-09T10:46:50Z</updated>
+    <summary>labring/aiproxy released Version 0.8.4.</summary>
+  </entry>
+  <entry>
+    <title>krakend/krakend-ce v3.0.7</title>
+    <link href="https://github.com/krakend/krakend-ce/releases/tag/v3.0.7" />
+    <id>https://github.com/krakend/krakend-ce/releases/tag/v3.0.7</id>
+    <updated>2026-12-09T10:24:19Z</updated>
+    <summary>krakend/krakend-ce released v3.0.7.</summary>
+  </entry>
+  <entry>
+    <title>mozilla-ai/otari v0.68.0</title>
+    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.68.0" />
+    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.68.0</id>
+    <updated>2026-12-09T07:52:26Z</updated>
+    <summary>mozilla-ai/otari released v0.68.0.</summary>
+  </entry>
+  <entry>
+    <title>mlflow/mlflow v3.18.1</title>
+    <link href="https://github.com/mlflow/mlflow/releases/tag/v3.18.1" />
+    <id>https://github.com/mlflow/mlflow/releases/tag/v3.18.1</id>
+    <updated>2026-12-09T06:45:37Z</updated>
+    <summary>mlflow/mlflow released MLflow 3.18.1.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.8.0</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.8.0" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.8.0</id>
+    <updated>2026-12-09T04:18:23Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.8.0.</summary>
+  </entry>
+  <entry>
+    <title>seakee/CPA-Manager-Plus v1.14.12</title>
+    <link href="https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12" />
+    <id>https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12</id>
+    <updated>2026-12-09T04:12:50Z</updated>
+    <summary>seakee/CPA-Manager-Plus released v1.14.12.</summary>
+  </entry>
+  <entry>
+    <title>maximhq/bifrost ent-v2.9.0-base</title>
+    <link href="https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.0-base" />
+    <id>https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.0-base</id>
+    <updated>2026-12-08T23:55:20Z</updated>
+    <summary>maximhq/bifrost released Enterprise v2.9.0 base.</summary>
+  </entry>
+  <entry>
+    <title>stacklok/toolhive v0.78.1</title>
+    <link href="https://github.com/stacklok/toolhive/releases/tag/v0.78.1" />
+    <id>https://github.com/stacklok/toolhive/releases/tag/v0.78.1</id>
+    <updated>2026-12-08T22:55:05Z</updated>
+    <summary>stacklok/toolhive released v0.78.1.</summary>
+  </entry>
+  <entry>
+    <title>BerriAI/litellm v1.113.0</title>
+    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.113.0" />
+    <id>https://github.com/BerriAI/litellm/releases/tag/v1.113.0</id>
+    <updated>2026-12-08T22:15:58Z</updated>
+    <summary>BerriAI/litellm released v1.113.0.</summary>
+  </entry>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.70</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70</id>
+    <updated>2026-12-08T21:08:10Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.70.</summary>
+  </entry>
+  <entry>
+    <title>askalf/dario v6.28.0</title>
+    <link href="https://github.com/askalf/dario/releases/tag/v6.28.0" />
+    <id>https://github.com/askalf/dario/releases/tag/v6.28.0</id>
+    <updated>2026-12-08T20:53:19Z</updated>
+    <summary>askalf/dario released v6.28.0.</summary>
+  </entry>
+  <entry>
+    <title>anthony-chaudhary/fak v0.65.0</title>
+    <link href="https://github.com/anthony-chaudhary/fak/releases/tag/v0.65.0" />
+    <id>https://github.com/anthony-chaudhary/fak/releases/tag/v0.65.0</id>
+    <updated>2026-12-08T16:14:01Z</updated>
+    <summary>anthony-chaudhary/fak released v0.65.0.</summary>
+  </entry>
+  <entry>
+    <title>obot-platform/obot v0.29.1</title>
+    <link href="https://github.com/obot-platform/obot/releases/tag/v0.29.1" />
+    <id>https://github.com/obot-platform/obot/releases/tag/v0.29.1</id>
+    <updated>2026-12-08T15:35:53Z</updated>
+    <summary>obot-platform/obot released v0.29.1.</summary>
   </entry>
   <entry>
     <title>tsouth89/toolport v2.4.7</title>
@@ -34,13 +132,6 @@
     <id>https://github.com/shihabshahrier/freelm/releases/tag/v0.7.1</id>
     <updated>2026-12-07T23:10:09Z</updated>
     <summary>shihabshahrier/freelm released v0.7.1 — provider keys are no longer handed to Claude Code or Codex; launchers checked on Windows.</summary>
-  </entry>
-  <entry>
-    <title>BerriAI/litellm v1.112.3</title>
-    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.112.3" />
-    <id>https://github.com/BerriAI/litellm/releases/tag/v1.112.3</id>
-    <updated>2026-12-07T21:03:44Z</updated>
-    <summary>BerriAI/litellm released v1.112.3.</summary>
   </entry>
   <entry>
     <title>smart-mcp-proxy/mcpproxy-go v0.77.0</title>
@@ -62,20 +153,6 @@
     <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.11</id>
     <updated>2026-12-07T18:44:16Z</updated>
     <summary>ENTERPILOT/GoModel released v0.2.11.</summary>
-  </entry>
-  <entry>
-    <title>mozilla-ai/otari v0.67.0</title>
-    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.67.0" />
-    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.67.0</id>
-    <updated>2026-12-07T16:23:06Z</updated>
-    <summary>mozilla-ai/otari released v0.67.0.</summary>
-  </entry>
-  <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.18</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.18" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.18</id>
-    <updated>2026-12-07T16:15:00Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.18.</summary>
   </entry>
   <entry>
     <title>caozhiyuan/copilot-api v2.10.12</title>
@@ -127,13 +204,6 @@
     <summary>sandbaseai/cli released v0.3.14 — install the CLI once.</summary>
   </entry>
   <entry>
-    <title>logicplanes/kaeso v0.7.9</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.7.9" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.7.9</id>
-    <updated>2026-12-07T03:56:49Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.7.9.</summary>
-  </entry>
-  <entry>
     <title>BlockRunAI/ClawRouter v0.12.346</title>
     <link href="https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.346" />
     <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.346</id>
@@ -141,80 +211,10 @@
     <summary>BlockRunAI/ClawRouter released v0.12.346.</summary>
   </entry>
   <entry>
-    <title>askalf/dario v6.25.8</title>
-    <link href="https://github.com/askalf/dario/releases/tag/v6.25.8" />
-    <id>https://github.com/askalf/dario/releases/tag/v6.25.8</id>
-    <updated>2026-12-06T22:18:27Z</updated>
-    <summary>askalf/dario released v6.25.8.</summary>
-  </entry>
-  <entry>
     <title>crp4222/PrivAiTe v0.8.5</title>
     <link href="https://github.com/crp4222/PrivAiTe/releases/tag/v0.8.5" />
     <id>https://github.com/crp4222/PrivAiTe/releases/tag/v0.8.5</id>
     <updated>2026-12-06T21:43:51Z</updated>
     <summary>crp4222/PrivAiTe released v0.8.5.</summary>
-  </entry>
-  <entry>
-    <title>archestra-ai/archestra platform-v1.4.46</title>
-    <link href="https://github.com/archestra-ai/archestra/releases/tag/platform-v1.4.46" />
-    <id>https://github.com/archestra-ai/archestra/releases/tag/platform-v1.4.46</id>
-    <updated>2026-12-06T21:00:56Z</updated>
-    <summary>archestra-ai/archestra released platform: v1.4.46.</summary>
-  </entry>
-  <entry>
-    <title>mnfst/manifest manifest@6.31.1</title>
-    <link href="https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.31.1" />
-    <id>https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.31.1</id>
-    <updated>2026-12-06T16:25:38Z</updated>
-    <summary>mnfst/manifest released manifest v6.31.1.</summary>
-  </entry>
-  <entry>
-    <title>cheaper-inference/OmniRoute v3.8.55</title>
-    <link href="https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.55" />
-    <id>https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.55</id>
-    <updated>2026-12-06T14:42:39Z</updated>
-    <summary>cheaper-inference/OmniRoute released v3.8.55.</summary>
-  </entry>
-  <entry>
-    <title>madarco/controlclaw v0.16.0</title>
-    <link href="https://github.com/madarco/controlclaw/releases/tag/v0.16.0" />
-    <id>https://github.com/madarco/controlclaw/releases/tag/v0.16.0</id>
-    <updated>2026-12-05T22:30:03Z</updated>
-    <summary>madarco/controlclaw released ControlClaw firewall 0.16.0.</summary>
-  </entry>
-  <entry>
-    <title>stacklok/toolhive v0.77.0</title>
-    <link href="https://github.com/stacklok/toolhive/releases/tag/v0.77.0" />
-    <id>https://github.com/stacklok/toolhive/releases/tag/v0.77.0</id>
-    <updated>2026-12-05T16:38:26Z</updated>
-    <summary>stacklok/toolhive released v0.77.0.</summary>
-  </entry>
-  <entry>
-    <title>vayungodara/cliproxy-rs v0.4.6</title>
-    <link href="https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.6" />
-    <id>https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.6</id>
-    <updated>2026-12-05T10:06:28Z</updated>
-    <summary>vayungodara/cliproxy-rs released v0.4.6.</summary>
-  </entry>
-  <entry>
-    <title>mudler/LocalAI v5.2.0</title>
-    <link href="https://github.com/mudler/LocalAI/releases/tag/v5.2.0" />
-    <id>https://github.com/mudler/LocalAI/releases/tag/v5.2.0</id>
-    <updated>2026-12-05T09:08:37Z</updated>
-    <summary>mudler/LocalAI released v5.2.0.</summary>
-  </entry>
-  <entry>
-    <title>ascending-llc/jarvis-registry asc0.5.24</title>
-    <link href="https://github.com/ascending-llc/jarvis-registry/releases/tag/asc0.5.24" />
-    <id>https://github.com/ascending-llc/jarvis-registry/releases/tag/asc0.5.24</id>
-    <updated>2026-12-04T17:20:42Z</updated>
-    <summary>ascending-llc/jarvis-registry released Jarvis Registry asc0.5.24.</summary>
-  </entry>
-  <entry>
-    <title>NeuralTrust/TrustGate v1.4.0</title>
-    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.4.0" />
-    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.4.0</id>
-    <updated>2026-12-04T17:02:47Z</updated>
-    <summary>NeuralTrust/TrustGate released v1.4.0 (from v1.3.1).</summary>
   </entry>
 </feed>
