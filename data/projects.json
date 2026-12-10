@@ -137,6 +137,7 @@
     "shihabshahrier/freelm",
     "spenceclark/Vessel",
     "timchosen/freeaitokens",
-    "zangxin75/token-efficiency"
+    "zangxin75/token-efficiency",
+    "zwldarren/llm-proxy"
   ]
 }
