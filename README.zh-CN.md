@@ -473,6 +473,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Janus Edge](https://github.com/Torvanis/janus) <!--s:Torvanis/janus-->⭐ 6<!--/s--> — 自托管 Go 网关（Elastic License 2.0，源码可用，非 OSI 开源），提供 OpenAI 兼容 API、OIDC 单点登录、按模型访问授权、按人员与团队的成本计量、配额与审计日志；文档介绍离线（air-gapped）部署。社区版密钥仅在规定的组织规模与营收上限内免费，更大规模部署需购买付费许可密钥，护栏强制执行属于付费版功能。可选的检查代理（文档标注为预览）覆盖使用厂商套餐登录的 Claude Code 与 Codex 会话，仍受厂商条款约束。**厂商提交，未经评估**。（来源核对于 2026-11-30；[文档](https://janusedge.com/docs)）。
 - [Anyray](https://anyray.ai) — 商业 OpenAI 与 Anthropic 兼容网关，压缩并裁剪智能体请求，同时保持提示缓存前缀稳定，并按用户、团队与模型归因费用。以客户自有环境运行：可自托管（Kubernetes、Docker，或 AWS/GCP/Azure 安装器）；文档另述有厂商运行的 Anyray Cloud 模式，但尚未开放注册。据其文档，自托管部署须向厂商上报不含内容的用量计量。[基准测试工具包](https://github.com/anyrayHQ/benchmarks)为 MIT 许可；节省数据为厂商自测。**厂商提交，未经评测**；压缩节省、输出质量与失败放行（fail-open）行为未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.anyray.ai/)）。
 - [Opper](https://opper.ai) — 托管 OpenAI 兼容网关，运营方为 Opper Technology AB（瑞典），主生产环境位于 AWS 斯德哥尔摩。逐路由公开供应商、地域和数据政策元数据。除非开启追踪，否则不存储提示词和响应（用量元数据保留五年）；可选的模型访问规则（控制面功能）会拒绝允许名单之外的路由调用，例如仅限欧盟或零留存路由。定价页写明按供应商原价加平台费，信任中心列出 ISO/IEC 27001:2022 认证。**厂商提交（联合创始人），未经评估**；证书、逐路由的数据驻留与零留存声明及计费均未经独立验证，且未设置规则时推理并不限于欧洲经济区。（来源核对于 2026-11-30；[安全概览](https://opper.ai/security-overview)）。
+- [VoidLLM](https://github.com/voidmind-io/voidllm) <!--s:voidmind-io/voidllm-->⭐ 150<!--/s--> - 自托管 Go 网关（Business Source License 1.1，源码可用，非 OSI 开源；每个版本四年后转为 Apache-2.0），提供 OpenAI 兼容 API，支持 OpenAI、Anthropic、Azure、Gemini、Vertex AI、Bedrock、Ollama 与 vLLM，具备组织/团队/用户/密钥 RBAC、限流、Token 预算、用量统计、负载均衡与故障转移以及 MCP 网关。不存储提示词和响应内容，仅记录请求元数据。SSO、审计日志、成本预算与多实例限流属于付费版功能。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
