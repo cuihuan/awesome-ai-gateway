@@ -1114,6 +1114,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [How to monitor your LLM API costs](https://www.helicone.ai/blog/monitor-and-optimize-llm-costs) — Helicone — 单次查询成本追踪，以及发现缓存/模型降级机会的实操。
 - [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) — Hamel Husain，2024 — 为什么系统化的 evals（而非凭感觉）才是从网关记录的请求/响应数据里真正抓出质量回退的办法。
 - [LLM Cost Controls: Cap Spend per Team with Virtual Keys](https://webofmike.com/llm-cost-controls-ai-gateway/) — Mike Moore，2026-08（2026-11-25 更新）— 网关显示美元数字之前必须对齐的三件事：按模型的价格目录、通过虚拟 Key 把每个请求归属到用户和团队、超出预算返回 HTTP 429 的预算。每一项失效时都不报错：没有价格目录时所有花费都显示为零，没有归属时花费落入 Unattributed 桶，上游拒绝请求时不返回用量，预算永远不会触发。文中还说明两项设计限制：用量在响应返回后才扣减，突发流量会略微超额；限流服务不可达时预算放行（fail open）。在 agentgateway 企业版 v2026.8.2 上测试，演示需要许可证；作者已声明就职于该企业版的厂商 Solo.io，结果为作者自测。（来源核对于 2026-11-30）。
+- [Cost per successful resolution: the metric that decides if an AI agent ships](https://pastagi.com/engineering/cost-per-successful-resolution-ai-agent/) - PastAGI，2026-07：论证 Agent 部署的 go/no-go 指标是「每次成功解决的成本（CPSR）」而非准确率：失败尝试计入分子，95% 准确率、1,200 次尝试解决 950 个工单的 Agent 每次成功成本 $4.20，对比人工基准每单 $3.50 仍然更贵；文中给出 per-token 到 CPSR 的换算与三档敏感性检查。
 
 **自托管经济学**
 - [Automatic prefix caching](https://docs.vllm.ai/en/stable/design/prefix_caching/) — vLLM — KV-block 前缀缓存（及逐请求缓存隔离），自托管时省钱的底层机制。
