@@ -5,14 +5,112 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-10T16:36:49Z</updated>
+  <updated>2026-12-11T18:09:07Z</updated>
   <author><name>Awesome AI Gateway</name></author>
   <entry>
-    <title>lidge-jun/opencodex v2.100.20</title>
-    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.20" />
-    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.20</id>
-    <updated>2026-12-10T16:36:49Z</updated>
-    <summary>lidge-jun/opencodex released v2.100.20.</summary>
+    <title>archestra-ai/archestra platform-v1.5.1</title>
+    <link href="https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.1" />
+    <id>https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.1</id>
+    <updated>2026-12-11T18:09:07Z</updated>
+    <summary>archestra-ai/archestra released platform: v1.5.1.</summary>
+  </entry>
+  <entry>
+    <title>ENTERPILOT/GoModel v0.2.12</title>
+    <link href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.12" />
+    <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.12</id>
+    <updated>2026-12-11T17:41:41Z</updated>
+    <summary>ENTERPILOT/GoModel released v0.2.12.</summary>
+  </entry>
+  <entry>
+    <title>stacklok/toolhive v0.79.1</title>
+    <link href="https://github.com/stacklok/toolhive/releases/tag/v0.79.1" />
+    <id>https://github.com/stacklok/toolhive/releases/tag/v0.79.1</id>
+    <updated>2026-12-11T15:34:10Z</updated>
+    <summary>stacklok/toolhive released v0.79.1.</summary>
+  </entry>
+  <entry>
+    <title>agentic-community/mcp-gateway-registry 1.40.0</title>
+    <link href="https://github.com/agentic-community/mcp-gateway-registry/releases/tag/1.40.0" />
+    <id>https://github.com/agentic-community/mcp-gateway-registry/releases/tag/1.40.0</id>
+    <updated>2026-12-11T15:31:36Z</updated>
+    <summary>agentic-community/mcp-gateway-registry released 1.40.0 - Keycloak 26.8.2 and CIMD Sign-in, Skills over MCP, and Istio Service Mesh Support.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.21</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.21" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.21</id>
+    <updated>2026-12-11T15:11:41Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.21.</summary>
+  </entry>
+  <entry>
+    <title>mozilla-ai/otari v0.73.0</title>
+    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.73.0" />
+    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.73.0</id>
+    <updated>2026-12-11T13:33:23Z</updated>
+    <summary>mozilla-ai/otari released v0.73.0.</summary>
+  </entry>
+  <entry>
+    <title>caozhiyuan/copilot-api v2.10.14</title>
+    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.14" />
+    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.14</id>
+    <updated>2026-12-11T12:13:54Z</updated>
+    <summary>caozhiyuan/copilot-api released v2.10.14.</summary>
+  </entry>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.71</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.71" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.71</id>
+    <updated>2026-12-11T10:43:20Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.71.</summary>
+  </entry>
+  <entry>
+    <title>maximhq/bifrost ent-v2.9.1-base</title>
+    <link href="https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.1-base" />
+    <id>https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.1-base</id>
+    <updated>2026-12-11T06:53:22Z</updated>
+    <summary>maximhq/bifrost released Enterprise v2.9.1 base.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.8.1</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.8.1" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.8.1</id>
+    <updated>2026-12-11T01:41:39Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.8.1.</summary>
+  </entry>
+  <entry>
+    <title>tsouth89/toolport v2.4.8</title>
+    <link href="https://github.com/btsouth/toolport/releases/tag/v2.4.8" />
+    <id>https://github.com/btsouth/toolport/releases/tag/v2.4.8</id>
+    <updated>2026-12-11T00:46:50Z</updated>
+    <summary>tsouth89/toolport released Toolport v2.4.8.</summary>
+  </entry>
+  <entry>
+    <title>BerriAI/litellm v1.113.2</title>
+    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.113.2" />
+    <id>https://github.com/BerriAI/litellm/releases/tag/v1.113.2</id>
+    <updated>2026-12-11T00:01:52Z</updated>
+    <summary>BerriAI/litellm released v1.113.2.</summary>
+  </entry>
+  <entry>
+    <title>lidge-jun/opencodex v2.100.21</title>
+    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.21" />
+    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.21</id>
+    <updated>2026-12-10T23:50:39Z</updated>
+    <summary>lidge-jun/opencodex released v2.100.21.</summary>
+  </entry>
+  <entry>
+    <title>askalf/dario v6.28.1</title>
+    <link href="https://github.com/askalf/dario/releases/tag/v6.28.1" />
+    <id>https://github.com/askalf/dario/releases/tag/v6.28.1</id>
+    <updated>2026-12-10T21:38:06Z</updated>
+    <summary>askalf/dario released v6.28.1.</summary>
+  </entry>
+  <entry>
+    <title>pomerium/pomerium v0.34.3</title>
+    <link href="https://github.com/pomerium/pomerium/releases/tag/v0.34.3" />
+    <id>https://github.com/pomerium/pomerium/releases/tag/v0.34.3</id>
+    <updated>2026-12-10T20:58:05Z</updated>
+    <summary>pomerium/pomerium released v0.34.3.</summary>
   </entry>
   <entry>
     <title>mnfst/manifest manifest@6.32.0</title>
@@ -20,20 +118,6 @@
     <id>https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.32.0</id>
     <updated>2026-12-10T16:30:02Z</updated>
     <summary>mnfst/manifest released manifest v6.32.0.</summary>
-  </entry>
-  <entry>
-    <title>caozhiyuan/copilot-api v2.10.13</title>
-    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.13" />
-    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.13</id>
-    <updated>2026-12-10T15:07:49Z</updated>
-    <summary>caozhiyuan/copilot-api released v2.10.13.</summary>
-  </entry>
-  <entry>
-    <title>mozilla-ai/otari v0.71.1</title>
-    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.71.1" />
-    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.71.1</id>
-    <updated>2026-12-10T13:28:35Z</updated>
-    <summary>mozilla-ai/otari released v0.71.1.</summary>
   </entry>
   <entry>
     <title>labring/aiproxy v0.8.5</title>
@@ -48,20 +132,6 @@
     <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.349</id>
     <updated>2026-12-10T05:12:19Z</updated>
     <summary>BlockRunAI/ClawRouter released v0.12.349 — a paid answer with nothing in it is not paid for again.</summary>
-  </entry>
-  <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.20</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.20" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.20</id>
-    <updated>2026-12-10T01:48:36Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.20.</summary>
-  </entry>
-  <entry>
-    <title>BerriAI/litellm v1.113.1</title>
-    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.113.1" />
-    <id>https://github.com/BerriAI/litellm/releases/tag/v1.113.1</id>
-    <updated>2026-12-09T23:03:18Z</updated>
-    <summary>BerriAI/litellm released v1.113.1.</summary>
   </entry>
   <entry>
     <title>headroomlabs-ai/headroom v0.46.0</title>
@@ -99,46 +169,11 @@
     <summary>mlflow/mlflow released MLflow 3.18.1.</summary>
   </entry>
   <entry>
-    <title>logicplanes/kaeso v0.8.0</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.8.0" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.8.0</id>
-    <updated>2026-12-09T04:18:23Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.8.0.</summary>
-  </entry>
-  <entry>
     <title>seakee/CPA-Manager-Plus v1.14.12</title>
     <link href="https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12" />
     <id>https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12</id>
     <updated>2026-12-09T04:12:50Z</updated>
     <summary>seakee/CPA-Manager-Plus released v1.14.12.</summary>
-  </entry>
-  <entry>
-    <title>maximhq/bifrost ent-v2.9.0-base</title>
-    <link href="https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.0-base" />
-    <id>https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.0-base</id>
-    <updated>2026-12-08T23:55:20Z</updated>
-    <summary>maximhq/bifrost released Enterprise v2.9.0 base.</summary>
-  </entry>
-  <entry>
-    <title>stacklok/toolhive v0.78.1</title>
-    <link href="https://github.com/stacklok/toolhive/releases/tag/v0.78.1" />
-    <id>https://github.com/stacklok/toolhive/releases/tag/v0.78.1</id>
-    <updated>2026-12-08T22:55:05Z</updated>
-    <summary>stacklok/toolhive released v0.78.1.</summary>
-  </entry>
-  <entry>
-    <title>tashfeenahmed/freellmapi v0.16.70</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.70</id>
-    <updated>2026-12-08T21:08:10Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.70.</summary>
-  </entry>
-  <entry>
-    <title>askalf/dario v6.28.0</title>
-    <link href="https://github.com/askalf/dario/releases/tag/v6.28.0" />
-    <id>https://github.com/askalf/dario/releases/tag/v6.28.0</id>
-    <updated>2026-12-08T20:53:19Z</updated>
-    <summary>askalf/dario released v6.28.0.</summary>
   </entry>
   <entry>
     <title>anthony-chaudhary/fak v0.65.0</title>
@@ -153,13 +188,6 @@
     <id>https://github.com/obot-platform/obot/releases/tag/v0.29.1</id>
     <updated>2026-12-08T15:35:53Z</updated>
     <summary>obot-platform/obot released v0.29.1.</summary>
-  </entry>
-  <entry>
-    <title>tsouth89/toolport v2.4.7</title>
-    <link href="https://github.com/btsouth/toolport/releases/tag/v2.4.7" />
-    <id>https://github.com/btsouth/toolport/releases/tag/v2.4.7</id>
-    <updated>2026-12-08T00:22:21Z</updated>
-    <summary>tsouth89/toolport released Toolport v2.4.7.</summary>
   </entry>
   <entry>
     <title>shihabshahrier/freelm v0.7.1</title>
@@ -183,38 +211,10 @@
     <summary>inference-gateway/inference-gateway released 🚀 Version 0.71.3.</summary>
   </entry>
   <entry>
-    <title>ENTERPILOT/GoModel v0.2.11</title>
-    <link href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.11" />
-    <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.11</id>
-    <updated>2026-12-07T18:44:16Z</updated>
-    <summary>ENTERPILOT/GoModel released v0.2.11.</summary>
-  </entry>
-  <entry>
     <title>llm-d/llm-d v1.1.0</title>
     <link href="https://github.com/llm-d/llm-d/releases/tag/v1.1.0" />
     <id>https://github.com/llm-d/llm-d/releases/tag/v1.1.0</id>
     <updated>2026-12-07T15:10:38Z</updated>
     <summary>llm-d/llm-d released Release v1.1.0.</summary>
-  </entry>
-  <entry>
-    <title>LeenHawk/gproxy v4.3.4</title>
-    <link href="https://github.com/LeenHawk/gproxy/releases/tag/v4.3.4" />
-    <id>https://github.com/LeenHawk/gproxy/releases/tag/v4.3.4</id>
-    <updated>2026-12-07T11:17:33Z</updated>
-    <summary>LeenHawk/gproxy released gproxy v4.3.4.</summary>
-  </entry>
-  <entry>
-    <title>NadirRouter/NadirClaw v0.26.2</title>
-    <link href="https://github.com/NadirRouter/NadirClaw/releases/tag/v0.26.2" />
-    <id>https://github.com/NadirRouter/NadirClaw/releases/tag/v0.26.2</id>
-    <updated>2026-12-07T10:37:17Z</updated>
-    <summary>NadirRouter/NadirClaw released NadirClaw 0.26.2: off o3 and GPT-4.1 before retirement.</summary>
-  </entry>
-  <entry>
-    <title>Wei-Shaw/sub2api v0.2.28</title>
-    <link href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.28" />
-    <id>https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.28</id>
-    <updated>2026-12-07T09:49:17Z</updated>
-    <summary>Wei-Shaw/sub2api released Sub2API 0.2.28.</summary>
   </entry>
 </feed>
