@@ -324,7 +324,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AstraPro](https://astrapro.shop) — 俄语托管中转，提供 Claude 与 GPT 模型，余额以卢布预付。其公开的 new-api 价格 JSON（`/api/pricing`）列出 OpenAI 兼容的 `/v1/chat/completions` 与 Anthropic 风格的 `/v1/messages` 端点。**新且未经核实**（运营方提交）；运营方在 [#220](https://github.com/cuihuan/awesome-ai-gateway/issues/220) 中称上游为单一未具名的中转供应商，公开价格低于毛利下限（见观察名单），供应来源、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://astrapro.shop/docs)）。
 - [Shenme API（什么AI）](https://shenmeai.vip) — 托管的 OpenAI 兼容中转（API 基址 `https://shenmeai.vip/v1`，基于 new-api 搭建），以图片与视频生成为主，另有少量大语言模型；其公开站点列出模型目录与按模型的人民币定价，接入文档见 [shenmeai.vip/api-docs](https://shenmeai.vip/api-docs)。**新且未经核实**（运营方提交）；运营方称域名注册于 2026-11-21（本环境未核实），其“关于”页称整合未具名的上游渠道、且不声称与模型厂商有任何官方合作，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-02；[文档](https://shenmeai.vip/api-docs)）。
 
-
+- [Buzz](https://buzzai.cc) - 託管的 OpenAI 相容閘道，一個金鑰即可使用 Claude、GPT、Gemini、DeepSeek 等模型，同時接受 Anthropic Messages 請求，按 token 從預付餘額扣款，價格公開。**新且未經核實**（自行提交）——在生產環境使用前，請先用 canary_check.py 確認模型保真度。（[定價](https://buzzai.cc/models)，2026-12-13 核對）。
 </details>
 
 > 💡 任何网关都能再省一笔：开**语义缓存**（Kong、Bifrost、Zuplo），设**消费上限**（Cloudflare、Zuplo、Pydantic/Logfire），简单请求路由到便宜模型（见[智能路由](#-智能路由与模型选择)）。
