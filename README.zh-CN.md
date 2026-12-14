@@ -560,7 +560,6 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [AgentTaint](https://github.com/Marouane2005/AgentTaint) <!--s:Marouane2005/AgentTaint-->⭐ 2<!--/s--> — Apache-2.0 的 Python stdio MCP 代理：追踪每次工具调用中敏感参数（收件人、URL、路径、命令）的来源，由 Cedar 策略返回 ALLOW、CONFIRM 或 BLOCK；CONFIRM 会暂停调用，等待人工审批。仅支持 stdio（暂无 HTTP 传输）；研究版本，基准为合成数据；作者提交，未经独立测试。核心免费，另有面向团队的付费 Pro。
 
 
-
 ## 🔧 更多按能力分（横切关注点）
 
 *这些横跨上面按需求分的分区——路由智能、可观测、Kubernetes 基础设施，与你选的网关互补。*
