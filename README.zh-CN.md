@@ -596,6 +596,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Nivana](https://nivana.one/docs/routing) — 托管自动模型路由器，按任务及难度分析请求，依文档所述的质量、成本和速度信号对模型池排序，并返回路由信息。模型自动选择，不由调用方指定。**厂商提交，未经评估**；排序质量与节省费用为运营方主张。（来源核对于 2026-11-02）。
 - [Inferbase](https://inferbase.ai) — 托管网关，内置逐请求路由：一个 OpenAI 兼容 API（另提供 Responses 与 Anthropic Messages 端点），覆盖其托管模型目录、你自己的服务商密钥，以及你自己的 Azure OpenAI、AWS Bedrock 或 Google Vertex AI 账号。`model: "auto"` 会对每个请求分类，保留达到任务证据门槛的模型，按所选目标（成本、均衡、质量或延迟）排序，并随响应返回路由决策。**厂商提交，未经评估**；路由质量、节省费用与托管模型保真度为运营方主张，本清单未测试。（来源核对于 2026-11-30；[文档](https://inferbase.ai/docs/api/routing)）。
 - [Fronset](https://fronset.ai) — 托管、OpenAI 兼容的流水线步骤任务 API：`model` 填任务名，每次调用由该任务上 LLM 评审打分达到其质量档位（最佳模型得分的一定比例）的最便宜模型执行；响应头返回作答的模型、厂商以及该次调用的成本。可用自有厂商密钥或预付额度；不支持流式输出、工具调用与多轮对话。按其定价页：未声明 token 加价，每月前 10,000 次调用之后按次收费，预付额度购买收 5.5% 手续费；免费方案会保留提示词并与其他客户汇总评分，且该服务不面向受欧盟或英国 GDPR 约束的个人数据。**厂商提交，未经评估**；质量评分为运营方主张，其自身路由说明页也指出评审本身是模型，且评分不会自动对照人工标注校准。（来源核对于 2026-12-02；[文档](https://fronset.ai/docs/quickstart/)；[路由原理](https://fronset.ai/how-routing-works/)；[定价](https://fronset.ai/pricing/)）。
+- [Atlara](https://atlara.ai) — 托管网关，一个密钥即可调用开源模型（DeepSeek、GLM、Qwen）以及 Claude、GPT 与 Gemini，在 `https://api.atlara.ai/v1` 接受 OpenAI、Anthropic Messages 与 Gemini 三种请求格式。`model: "auto"` 按工作区的成本、均衡或性能排序逐请求选择模型（单次调用可用 `routing_strategy` 覆盖），`models` 数组可给出按顺序回退的模型列表。配套桌面应用可在用户自己的电脑上运行开源模型。**厂商提交，未经评估**；路由质量为运营方主张。（来源核对于 2026-12-12；[文档](https://cloud.atlara.ai/docs)）。
 
 
 ### 💾 缓存过网关——钱的问题
