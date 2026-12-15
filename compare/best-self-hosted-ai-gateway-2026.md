@@ -11,7 +11,7 @@ If you want one OpenAI-compatible endpoint for every model — but on **your own
 | Gateway | Language | Best at | Overhead (measured¹) | License | Stars |
 |---|---|---|---|---|---|
 | **LiteLLM** | Python | Breadth (100+ providers), features | 6.62 ms | MIT | <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s--> |
-| **Bifrost** | Go | Raw throughput | 0.57 ms | Apache-2.0 | <!--s:maximhq/bifrost-->⭐ 10.4k<!--/s--> |
+| **Bifrost** | Go | Raw throughput | 0.57 ms | Apache-2.0 | <!--s:maximhq/bifrost-->⭐ 10.5k<!--/s--> |
 | **Portkey Gateway** | TypeScript | Guardrails + governance built in | 1.27 ms | MIT | <!--s:Portkey-AI/gateway-->⭐ 13.5k<!--/s--> |
 | **Kong AI Gateway** | Lua/Go | Enterprise K8s + mature plugins | low | Apache-2.0 | <!--s:Kong/kong-->⭐ 44.5k<!--/s--> |
 
