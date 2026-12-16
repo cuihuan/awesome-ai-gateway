@@ -1,66 +1,66 @@
 {
-  "generated_at": "2026-12-15T21:51:48Z",
+  "generated_at": "2026-12-16T13:35:53Z",
   "stars": {
     "tensorzero/tensorzero": 11704,
     "pydantic/pydantic-ai-gateway": 192,
     "Helicone/helicone": 6317,
-    "BerriAI/litellm": 65090,
-    "maximhq/bifrost": 10457,
-    "cheaper-inference/OmniRoute": 94279,
-    "headroomlabs-ai/headroom": 82126,
-    "tashfeenahmed/freellmapi": 65865,
-    "router-for-me/CLIProxyAPI": 60727,
-    "QuantumNous/new-api": 53560,
-    "mudler/LocalAI": 50898,
-    "Wei-Shaw/sub2api": 47518,
-    "Kong/kong": 44492,
-    "musistudio/claude-code-router": 38605,
-    "songquanpeng/one-api": 37568,
-    "decolua/9router": 33474,
-    "mlflow/mlflow": 29240,
-    "lidge-jun/opencodex": 19078,
-    "apache/apisix": 17435,
-    "andrewyng/aisuite": 16481,
-    "Portkey-AI/gateway": 13517,
-    "higress-group/higress": 9969,
-    "coaidev/coai": 9342,
-    "ai-dynamo/dynamo": 8716,
-    "mnfst/manifest": 7705,
-    "tbphp/gpt-load": 7267,
+    "BerriAI/litellm": 65141,
+    "maximhq/bifrost": 10474,
+    "cheaper-inference/OmniRoute": 94401,
+    "headroomlabs-ai/headroom": 82161,
+    "tashfeenahmed/freellmapi": 66041,
+    "router-for-me/CLIProxyAPI": 60776,
+    "QuantumNous/new-api": 53619,
+    "mudler/LocalAI": 50909,
+    "Wei-Shaw/sub2api": 47596,
+    "Kong/kong": 44495,
+    "musistudio/claude-code-router": 38611,
+    "songquanpeng/one-api": 37576,
+    "decolua/9router": 33477,
+    "mlflow/mlflow": 29251,
+    "lidge-jun/opencodex": 19099,
+    "apache/apisix": 17438,
+    "andrewyng/aisuite": 16482,
+    "Portkey-AI/gateway": 13518,
+    "higress-group/higress": 9981,
+    "coaidev/coai": 9341,
+    "ai-dynamo/dynamo": 8723,
+    "mnfst/manifest": 7707,
+    "tbphp/gpt-load": 7269,
     "shihabshahrier/freelm": 38,
     "timchosen/freeaitokens": 3,
     "nullsink/nullsink": 12,
-    "seakee/CPA-Manager-Plus": 4153,
-    "mozilla-ai/otari": 1116,
+    "seakee/CPA-Manager-Plus": 4156,
+    "mozilla-ai/otari": 1120,
     "traceloop/hub": 235,
     "Helicone/ai-gateway": 650,
-    "katanemo/plano": 7149,
-    "looplj/axonhub": 5553,
-    "theopenco/llmgateway": 1781,
+    "katanemo/plano": 7150,
+    "looplj/axonhub": 5554,
+    "theopenco/llmgateway": 1783,
     "APIParkLab/APIPark": 1827,
-    "algorithmicsuperintelligence/optillm": 4353,
-    "lightseekorg/smg": 778,
+    "algorithmicsuperintelligence/optillm": 4355,
+    "lightseekorg/smg": 781,
     "RelayPlane/proxy": 212,
     "nehadangwal/sentrynode-gateway": 0,
-    "ENTERPILOT/GoModel": 1471,
+    "ENTERPILOT/GoModel": 1472,
     "etalab-ia/OpenGateLLM": 224,
-    "astaxie/TokenHub": 1482,
+    "astaxie/TokenHub": 1485,
     "askalf/dario": 604,
     "aurorallm/aurora": 43,
     "Paritok-official/paritok-4b-v1": 1418,
-    "caozhiyuan/copilot-api": 1156,
-    "kittors/CliRelay": 1082,
+    "caozhiyuan/copilot-api": 1157,
+    "kittors/CliRelay": 1083,
     "swobuforge/swobu": 21,
     "happy520ai/unified-ai-system": 11,
     "zangxin75/token-efficiency": 0,
-    "Continuum-AI-Corp/OrcaRouter-Lite": 4284,
+    "Continuum-AI-Corp/OrcaRouter-Lite": 4289,
     "geeks-accelerator/ollama-herd": 40,
     "NeuralTrust/TrustGate": 61,
     "Ghost011118/company-ai-hub": 0,
     "siva010928/agnos-proxy-oss": 4,
     "logicplanes/kaeso": 93,
     "maxceem/app-ai-gateway": 2,
-    "vayungodara/cliproxy-rs": 96,
+    "vayungodara/cliproxy-rs": 97,
     "bladedevoff/stuntd": 77,
     "crp4222/PrivAiTe": 80,
     "api7/aisix": 254,
@@ -68,7 +68,7 @@
     "bricks-cloud/BricksLLM": 1233,
     "EinStack/glide": 160,
     "ffseika0304/shanhai-gateway": 7,
-    "respanai/respan-gateway": 1495,
+    "respanai/respan-gateway": 1508,
     "huangjinpeng216/relay-failover": 0,
     "karmendra8386/argus": 0,
     "attnstack/omni-route": 1,
@@ -79,76 +79,76 @@
     "lazu-ai/lazu": 172,
     "eliransu/enterplace": 46,
     "zhaoxinxin463169493-sketch/llm-fallback-proxy": 0,
-    "theagentrouter/agent-router": 2526,
-    "kgateway-dev/kgateway": 5772,
+    "theagentrouter/agent-router": 2527,
+    "kgateway-dev/kgateway": 5773,
     "TheLunarCompany/lunar": 510,
-    "krakend/krakend-ce": 2714,
+    "krakend/krakend-ce": 2715,
     "emissary-ingress/emissary": 4530,
     "GetSHIM/shim": 10,
     "Rayyan-Oumlil/OpenProxyAI": 4,
     "Torvanis/janus": 6,
     "MartialBE/one-hub": 2898,
     "fruitbars/simple-one-api": 2338,
-    "bestruirui/octopus": 2766,
-    "yym68686/uni-api": 1279,
-    "HotRiceNoodles/CrossLink": 548,
-    "VoAPI/VoAPI": 1096,
-    "deanxv/done-hub": 816,
-    "beizhu-1209/AIHelms": 1048,
+    "bestruirui/octopus": 2765,
+    "yym68686/uni-api": 1278,
+    "HotRiceNoodles/CrossLink": 551,
+    "VoAPI/VoAPI": 1095,
+    "deanxv/done-hub": 817,
+    "beizhu-1209/AIHelms": 1049,
     "LianjiaTech/bella-openapi": 242,
-    "labring/aiproxy": 576,
-    "cita-777/metapi": 3351,
-    "agentgateway/agentgateway": 6846,
-    "IBM/mcp-context-forge": 5008,
+    "labring/aiproxy": 575,
+    "cita-777/metapi": 3350,
+    "agentgateway/agentgateway": 6862,
+    "IBM/mcp-context-forge": 5015,
     "docker/mcp-gateway": 1671,
     "metatool-ai/metamcp": 2761,
-    "stacklok/toolhive": 2389,
+    "stacklok/toolhive": 2392,
     "microsoft/mcp-gateway": 942,
-    "1mcp-app/agent": 547,
-    "smart-mcp-proxy/mcpproxy-go": 458,
+    "1mcp-app/agent": 548,
+    "smart-mcp-proxy/mcpproxy-go": 459,
     "mcpjungle/MCPJungle": 1659,
-    "obot-platform/obot": 1280,
+    "obot-platform/obot": 1283,
     "fdmtl/director": 483,
     "lasso-security/mcp-gateway": 404,
-    "archestra-ai/archestra": 4487,
+    "archestra-ai/archestra": 4489,
     "AmoyLab/Unla": 2276,
-    "ascending-llc/jarvis-registry": 4381,
+    "ascending-llc/jarvis-registry": 4394,
     "agentic-community/mcp-gateway-registry": 1097,
     "Nexus-Router/nexus": 440,
-    "pomerium/pomerium": 5144,
-    "oomol-lab/open-connector": 6394,
-    "tsouth89/toolport": 250,
+    "pomerium/pomerium": 5143,
+    "oomol-lab/open-connector": 6397,
+    "tsouth89/toolport": 251,
     "Omega-JS-Stack/omega": 5,
     "sandbaseai/cli": 184,
     "bymorning/bymorning": 2,
     "madarco/controlclaw": 5,
-    "lm-sys/RouteLLM": 5777,
+    "lm-sys/RouteLLM": 5781,
     "BlockRunAI/ClawRouter": 6674,
-    "weave-os/router": 6482,
+    "weave-os/router": 6491,
     "CommonstackAI/UncommonRoute": 704,
-    "RouteWorks/RouterArena": 168,
-    "vllm-project/semantic-router": 6714,
-    "NVIDIA-AI-Blueprints/llm-router": 364,
-    "ulab-uiuc/LLMRouter": 3125,
+    "RouteWorks/RouterArena": 169,
+    "vllm-project/semantic-router": 6725,
+    "NVIDIA-AI-Blueprints/llm-router": 365,
+    "ulab-uiuc/LLMRouter": 3126,
     "NadirRouter/NadirClaw": 664,
     "vllora/vllora": 809,
     "braintrustdata/braintrust-proxy": 414,
     "liaohch3/claude-tap": 3391,
     "jianshuo/ccglass": 1019,
-    "Continuum-AI-Corp/OrcaReplay": 1264,
+    "Continuum-AI-Corp/OrcaReplay": 1265,
     "spenceclark/Vessel": 8,
     "kubernetes-sigs/gateway-api-inference-extension": 816,
-    "vllm-project/aibrix": 5252,
-    "llm-d/llm-d": 5475,
+    "vllm-project/aibrix": 5257,
+    "llm-d/llm-d": 5480,
     "inference-gateway/inference-gateway": 212,
-    "thushan/olla": 353,
+    "thushan/olla": 354,
     "kserve/kserve": 6324,
-    "gpustack/gpustack": 6234,
+    "gpustack/gpustack": 6235,
     "vllm-project/production-stack": 2761,
     "InftyAI/llmaz": 312,
     "yinxulai/osw": 200,
-    "vllm-project/guidellm": 1856,
-    "ai-dynamo/aiperf": 965,
+    "vllm-project/guidellm": 1858,
+    "ai-dynamo/aiperf": 967,
     "kubernetes-sigs/inference-perf": 288,
     "huggingface/inference-benchmarker": 178,
     "ENTERPILOT/ai-gateway-reproducible-benchmark": 7,
@@ -156,11 +156,11 @@
     "MigoXLab/LMeterX": 222,
     "twerkmeister/tokenflood": 47,
     "uniteonline/modelseed-bench": 0,
-    "louislam/uptime-kuma": 95603,
+    "louislam/uptime-kuma": 95624,
     "llmstatus/llmstatus": 3,
     "fastrouter/uptime-benchmarks": 0,
-    "modelcontextprotocol/conformance": 156,
-    "MoonshotAI/kimi-vendor-verifier": 220,
+    "modelcontextprotocol/conformance": 157,
+    "MoonshotAI/kimi-vendor-verifier": 221,
     "ShishirPatil/gorilla": 13105,
     "trungdlp/ai-gateway-testkit": 3,
     "jayblast-spec/gatewayproof": 1,
@@ -170,14 +170,14 @@
     "TrustAIRLab/ShadowAPI": 2,
     "CyberAINet/GateScope": 2,
     "pasquini-dario/LLMmap": 529,
-    "toby-bridges/api-relay-audit": 942,
+    "toby-bridges/api-relay-audit": 941,
     "yiios/llm-api-purity-check": 4,
-    "NVIDIA/garak": 10450,
-    "microsoft/PyRIT": 5368,
-    "promptfoo/promptfoo": 28461,
-    "Giskard-AI/giskard-oss": 6012,
-    "snyk/agent-scan": 3354,
-    "cisco-ai-defense/mcp-scanner": 1149,
+    "NVIDIA/garak": 10459,
+    "microsoft/PyRIT": 5372,
+    "promptfoo/promptfoo": 28493,
+    "Giskard-AI/giskard-oss": 6013,
+    "snyk/agent-scan": 3361,
+    "cisco-ai-defense/mcp-scanner": 1150,
     "Ryan5453/cacheprobe": 1
   },
   "activity": {
@@ -190,31 +190,31 @@
       "archived": true
     },
     "Helicone/helicone": {
-      "pushed_at": "2026-12-14T01:48:27Z",
+      "pushed_at": "2026-12-15T23:44:41Z",
       "archived": false
     },
     "BerriAI/litellm": {
-      "pushed_at": "2026-12-15T21:49:52Z",
+      "pushed_at": "2026-12-16T13:28:15Z",
       "archived": false
     },
     "maximhq/bifrost": {
-      "pushed_at": "2026-12-15T21:46:03Z",
+      "pushed_at": "2026-12-16T13:32:37Z",
       "archived": false
     },
     "cheaper-inference/OmniRoute": {
-      "pushed_at": "2026-12-15T21:43:36Z",
+      "pushed_at": "2026-12-16T13:31:26Z",
       "archived": false
     },
     "headroomlabs-ai/headroom": {
-      "pushed_at": "2026-12-15T18:05:41Z",
+      "pushed_at": "2026-12-16T07:18:35Z",
       "archived": false
     },
     "tashfeenahmed/freellmapi": {
-      "pushed_at": "2026-12-11T23:14:14Z",
+      "pushed_at": "2026-12-16T09:42:39Z",
       "archived": false
     },
     "router-for-me/CLIProxyAPI": {
-      "pushed_at": "2026-12-15T17:50:59Z",
+      "pushed_at": "2026-12-16T13:22:04Z",
       "archived": false
     },
     "QuantumNous/new-api": {
@@ -222,11 +222,11 @@
       "archived": false
     },
     "mudler/LocalAI": {
-      "pushed_at": "2026-12-15T21:48:37Z",
+      "pushed_at": "2026-12-16T13:12:28Z",
       "archived": false
     },
     "Wei-Shaw/sub2api": {
-      "pushed_at": "2026-12-15T11:28:33Z",
+      "pushed_at": "2026-12-16T13:32:37Z",
       "archived": false
     },
     "Kong/kong": {
@@ -246,15 +246,15 @@
       "archived": false
     },
     "mlflow/mlflow": {
-      "pushed_at": "2026-12-15T21:48:35Z",
+      "pushed_at": "2026-12-16T13:33:52Z",
       "archived": false
     },
     "lidge-jun/opencodex": {
-      "pushed_at": "2026-12-15T19:03:19Z",
+      "pushed_at": "2026-12-16T13:33:25Z",
       "archived": false
     },
     "apache/apisix": {
-      "pushed_at": "2026-12-15T06:03:00Z",
+      "pushed_at": "2026-12-16T10:57:20Z",
       "archived": false
     },
     "andrewyng/aisuite": {
@@ -274,11 +274,11 @@
       "archived": false
     },
     "ai-dynamo/dynamo": {
-      "pushed_at": "2026-12-15T21:47:22Z",
+      "pushed_at": "2026-12-16T13:27:12Z",
       "archived": false
     },
     "mnfst/manifest": {
-      "pushed_at": "2026-12-15T21:26:04Z",
+      "pushed_at": "2026-12-16T13:14:31Z",
       "archived": false
     },
     "tbphp/gpt-load": {
@@ -298,11 +298,11 @@
       "archived": true
     },
     "seakee/CPA-Manager-Plus": {
-      "pushed_at": "2026-12-15T13:06:17Z",
+      "pushed_at": "2026-12-16T13:19:29Z",
       "archived": false
     },
     "mozilla-ai/otari": {
-      "pushed_at": "2026-12-15T21:40:54Z",
+      "pushed_at": "2026-12-16T13:30:43Z",
       "archived": false
     },
     "traceloop/hub": {
@@ -318,11 +318,11 @@
       "archived": false
     },
     "looplj/axonhub": {
-      "pushed_at": "2026-12-15T11:20:25Z",
+      "pushed_at": "2026-12-16T09:20:14Z",
       "archived": false
     },
     "theopenco/llmgateway": {
-      "pushed_at": "2026-12-15T21:13:23Z",
+      "pushed_at": "2026-12-16T13:27:01Z",
       "archived": false
     },
     "APIParkLab/APIPark": {
@@ -334,7 +334,7 @@
       "archived": false
     },
     "lightseekorg/smg": {
-      "pushed_at": "2026-12-15T21:49:34Z",
+      "pushed_at": "2026-12-16T13:32:17Z",
       "archived": false
     },
     "RelayPlane/proxy": {
@@ -346,19 +346,19 @@
       "archived": false
     },
     "ENTERPILOT/GoModel": {
-      "pushed_at": "2026-12-15T19:01:22Z",
+      "pushed_at": "2026-12-16T13:31:48Z",
       "archived": false
     },
     "etalab-ia/OpenGateLLM": {
-      "pushed_at": "2026-12-15T16:54:28Z",
+      "pushed_at": "2026-12-16T13:31:22Z",
       "archived": false
     },
     "astaxie/TokenHub": {
-      "pushed_at": "2026-12-15T06:08:45Z",
+      "pushed_at": "2026-12-16T03:21:30Z",
       "archived": false
     },
     "askalf/dario": {
-      "pushed_at": "2026-12-15T21:40:28Z",
+      "pushed_at": "2026-12-16T12:35:29Z",
       "archived": false
     },
     "aurorallm/aurora": {
@@ -370,7 +370,7 @@
       "archived": false
     },
     "caozhiyuan/copilot-api": {
-      "pushed_at": "2026-12-15T13:37:06Z",
+      "pushed_at": "2026-12-16T12:58:19Z",
       "archived": false
     },
     "kittors/CliRelay": {
@@ -382,7 +382,7 @@
       "archived": false
     },
     "happy520ai/unified-ai-system": {
-      "pushed_at": "2026-12-12T05:52:17Z",
+      "pushed_at": "2026-12-16T12:46:26Z",
       "archived": false
     },
     "zangxin75/token-efficiency": {
@@ -398,7 +398,7 @@
       "archived": false
     },
     "NeuralTrust/TrustGate": {
-      "pushed_at": "2026-12-15T16:24:01Z",
+      "pushed_at": "2026-12-16T11:14:15Z",
       "archived": false
     },
     "Ghost011118/company-ai-hub": {
@@ -410,11 +410,11 @@
       "archived": false
     },
     "logicplanes/kaeso": {
-      "pushed_at": "2026-12-15T21:43:44Z",
+      "pushed_at": "2026-12-16T13:28:31Z",
       "archived": false
     },
     "maxceem/app-ai-gateway": {
-      "pushed_at": "2026-12-15T15:22:15Z",
+      "pushed_at": "2026-12-16T09:25:52Z",
       "archived": false
     },
     "vayungodara/cliproxy-rs": {
@@ -430,11 +430,11 @@
       "archived": false
     },
     "api7/aisix": {
-      "pushed_at": "2026-12-15T15:10:49Z",
+      "pushed_at": "2026-12-16T12:13:15Z",
       "archived": false
     },
     "LeenHawk/gproxy": {
-      "pushed_at": "2026-12-14T19:01:34Z",
+      "pushed_at": "2026-12-15T22:57:43Z",
       "archived": false
     },
     "bricks-cloud/BricksLLM": {
@@ -482,7 +482,7 @@
       "archived": false
     },
     "lazu-ai/lazu": {
-      "pushed_at": "2026-12-15T18:58:00Z",
+      "pushed_at": "2026-12-16T10:38:07Z",
       "archived": false
     },
     "eliransu/enterplace": {
@@ -502,11 +502,11 @@
       "archived": false
     },
     "TheLunarCompany/lunar": {
-      "pushed_at": "2026-12-15T20:09:48Z",
+      "pushed_at": "2026-12-16T12:55:24Z",
       "archived": false
     },
     "krakend/krakend-ce": {
-      "pushed_at": "2026-12-15T15:30:27Z",
+      "pushed_at": "2026-12-16T12:15:11Z",
       "archived": false
     },
     "emissary-ingress/emissary": {
@@ -514,7 +514,7 @@
       "archived": false
     },
     "GetSHIM/shim": {
-      "pushed_at": "2026-12-14T22:31:55Z",
+      "pushed_at": "2026-12-16T10:54:40Z",
       "archived": false
     },
     "Rayyan-Oumlil/OpenProxyAI": {
@@ -522,7 +522,7 @@
       "archived": false
     },
     "Torvanis/janus": {
-      "pushed_at": "2026-11-30T19:54:31Z",
+      "pushed_at": "2026-12-16T00:02:53Z",
       "archived": false
     },
     "MartialBE/one-hub": {
@@ -538,7 +538,7 @@
       "archived": false
     },
     "yym68686/uni-api": {
-      "pushed_at": "2026-12-15T16:12:39Z",
+      "pushed_at": "2026-12-16T12:34:21Z",
       "archived": false
     },
     "HotRiceNoodles/CrossLink": {
@@ -566,15 +566,15 @@
       "archived": false
     },
     "cita-777/metapi": {
-      "pushed_at": "2026-12-15T14:02:13Z",
+      "pushed_at": "2026-12-16T02:39:14Z",
       "archived": false
     },
     "agentgateway/agentgateway": {
-      "pushed_at": "2026-12-15T21:41:26Z",
+      "pushed_at": "2026-12-16T08:26:59Z",
       "archived": false
     },
     "IBM/mcp-context-forge": {
-      "pushed_at": "2026-12-15T18:39:43Z",
+      "pushed_at": "2026-12-16T10:56:06Z",
       "archived": false
     },
     "docker/mcp-gateway": {
@@ -586,7 +586,7 @@
       "archived": true
     },
     "stacklok/toolhive": {
-      "pushed_at": "2026-12-15T14:19:35Z",
+      "pushed_at": "2026-12-16T12:53:31Z",
       "archived": false
     },
     "microsoft/mcp-gateway": {
@@ -598,7 +598,7 @@
       "archived": false
     },
     "smart-mcp-proxy/mcpproxy-go": {
-      "pushed_at": "2026-12-15T14:14:55Z",
+      "pushed_at": "2026-12-16T10:01:06Z",
       "archived": false
     },
     "mcpjungle/MCPJungle": {
@@ -618,7 +618,7 @@
       "archived": false
     },
     "archestra-ai/archestra": {
-      "pushed_at": "2026-12-15T21:49:51Z",
+      "pushed_at": "2026-12-16T13:33:05Z",
       "archived": false
     },
     "AmoyLab/Unla": {
@@ -626,11 +626,11 @@
       "archived": false
     },
     "ascending-llc/jarvis-registry": {
-      "pushed_at": "2026-12-15T21:03:44Z",
+      "pushed_at": "2026-12-16T08:57:03Z",
       "archived": false
     },
     "agentic-community/mcp-gateway-registry": {
-      "pushed_at": "2026-12-15T21:30:38Z",
+      "pushed_at": "2026-12-16T03:11:36Z",
       "archived": false
     },
     "Nexus-Router/nexus": {
@@ -638,11 +638,11 @@
       "archived": false
     },
     "pomerium/pomerium": {
-      "pushed_at": "2026-12-15T21:30:24Z",
+      "pushed_at": "2026-12-15T23:03:07Z",
       "archived": false
     },
     "oomol-lab/open-connector": {
-      "pushed_at": "2026-12-15T09:47:54Z",
+      "pushed_at": "2026-12-16T09:45:25Z",
       "archived": false
     },
     "tsouth89/toolport": {
@@ -670,11 +670,11 @@
       "archived": false
     },
     "BlockRunAI/ClawRouter": {
-      "pushed_at": "2026-12-15T01:32:20Z",
+      "pushed_at": "2026-12-16T05:22:20Z",
       "archived": false
     },
     "weave-os/router": {
-      "pushed_at": "2026-12-15T18:34:14Z",
+      "pushed_at": "2026-12-16T07:27:32Z",
       "archived": false
     },
     "CommonstackAI/UncommonRoute": {
@@ -686,7 +686,7 @@
       "archived": false
     },
     "vllm-project/semantic-router": {
-      "pushed_at": "2026-12-15T21:39:35Z",
+      "pushed_at": "2026-12-16T13:19:53Z",
       "archived": false
     },
     "NVIDIA-AI-Blueprints/llm-router": {
@@ -706,7 +706,7 @@
       "archived": false
     },
     "braintrustdata/braintrust-proxy": {
-      "pushed_at": "2026-12-15T17:21:18Z",
+      "pushed_at": "2026-12-16T11:09:29Z",
       "archived": false
     },
     "liaohch3/claude-tap": {
@@ -730,11 +730,11 @@
       "archived": false
     },
     "vllm-project/aibrix": {
-      "pushed_at": "2026-12-15T20:26:28Z",
+      "pushed_at": "2026-12-16T06:28:53Z",
       "archived": false
     },
     "llm-d/llm-d": {
-      "pushed_at": "2026-12-15T19:43:02Z",
+      "pushed_at": "2026-12-16T12:24:55Z",
       "archived": false
     },
     "inference-gateway/inference-gateway": {
@@ -746,11 +746,11 @@
       "archived": false
     },
     "kserve/kserve": {
-      "pushed_at": "2026-12-15T18:54:37Z",
+      "pushed_at": "2026-12-16T13:19:27Z",
       "archived": false
     },
     "gpustack/gpustack": {
-      "pushed_at": "2026-12-15T14:19:37Z",
+      "pushed_at": "2026-12-16T12:24:39Z",
       "archived": false
     },
     "vllm-project/production-stack": {
@@ -762,19 +762,19 @@
       "archived": false
     },
     "yinxulai/osw": {
-      "pushed_at": "2026-12-03T05:06:16Z",
+      "pushed_at": "2026-12-16T12:54:31Z",
       "archived": false
     },
     "vllm-project/guidellm": {
-      "pushed_at": "2026-12-15T18:11:37Z",
+      "pushed_at": "2026-12-16T11:38:41Z",
       "archived": false
     },
     "ai-dynamo/aiperf": {
-      "pushed_at": "2026-12-15T20:56:04Z",
+      "pushed_at": "2026-12-16T09:32:41Z",
       "archived": false
     },
     "kubernetes-sigs/inference-perf": {
-      "pushed_at": "2026-12-15T15:13:32Z",
+      "pushed_at": "2026-12-16T08:49:18Z",
       "archived": false
     },
     "huggingface/inference-benchmarker": {
@@ -802,7 +802,7 @@
       "archived": false
     },
     "louislam/uptime-kuma": {
-      "pushed_at": "2026-12-15T10:03:46Z",
+      "pushed_at": "2026-12-16T00:04:55Z",
       "archived": false
     },
     "llmstatus/llmstatus": {
@@ -870,15 +870,15 @@
       "archived": false
     },
     "microsoft/PyRIT": {
-      "pushed_at": "2026-12-15T19:28:17Z",
+      "pushed_at": "2026-12-16T12:46:52Z",
       "archived": false
     },
     "promptfoo/promptfoo": {
-      "pushed_at": "2026-12-15T17:43:21Z",
+      "pushed_at": "2026-12-16T07:11:24Z",
       "archived": false
     },
     "Giskard-AI/giskard-oss": {
-      "pushed_at": "2026-12-15T14:12:42Z",
+      "pushed_at": "2026-12-16T09:47:58Z",
       "archived": false
     },
     "snyk/agent-scan": {
@@ -886,7 +886,7 @@
       "archived": false
     },
     "cisco-ai-defense/mcp-scanner": {
-      "pushed_at": "2026-12-15T21:47:28Z",
+      "pushed_at": "2026-12-15T23:46:05Z",
       "archived": false
     },
     "Ryan5453/cacheprobe": {
@@ -903,19 +903,19 @@
     },
     {
       "repo": "tensorzero/tensorzero",
-      "days": 187,
+      "days": 188,
       "last_commit": "2026-06-11",
       "archived": true
     },
     {
       "repo": "nullsink/nullsink",
-      "days": 117,
+      "days": 118,
       "last_commit": "2026-08-20",
       "archived": true
     },
     {
       "repo": "metatool-ai/metamcp",
-      "days": 33,
+      "days": 34,
       "last_commit": "2026-11-12",
       "archived": true
     },
@@ -933,43 +933,43 @@
     },
     {
       "repo": "bricks-cloud/BricksLLM",
-      "days": 708,
+      "days": 709,
       "last_commit": "2025-01-05",
       "archived": false
     },
     {
       "repo": "pasquini-dario/LLMmap",
-      "days": 509,
+      "days": 510,
       "last_commit": "2025-07-24",
       "archived": false
     },
     {
       "repo": "Helicone/ai-gateway",
-      "days": 389,
+      "days": 390,
       "last_commit": "2025-11-21",
       "archived": false
     },
     {
       "repo": "songquanpeng/one-api",
-      "days": 340,
+      "days": 341,
       "last_commit": "2026-01-09",
       "archived": false
     },
     {
       "repo": "lasso-security/mcp-gateway",
-      "days": 327,
+      "days": 328,
       "last_commit": "2026-01-22",
       "archived": false
     },
     {
       "repo": "VoAPI/VoAPI",
-      "days": 322,
+      "days": 323,
       "last_commit": "2026-01-27",
       "archived": false
     },
     {
       "repo": "telagod/llm-probe",
-      "days": 304,
+      "days": 305,
       "last_commit": "2026-02-14",
       "archived": false
     },
@@ -981,7 +981,7 @@
     },
     {
       "repo": "coaidev/coai",
-      "days": 278,
+      "days": 279,
       "last_commit": "2026-03-12",
       "archived": false
     },
@@ -993,25 +993,67 @@
     },
     {
       "repo": "CyberAINet/GateScope",
-      "days": 246,
+      "days": 247,
       "last_commit": "2026-04-12",
       "archived": false
     }
   ],
   "releases": [
     {
+      "repo": "caozhiyuan/copilot-api",
+      "tag": "v2.10.27",
+      "name": "v2.10.27",
+      "published_at": "2026-12-16T12:59:59Z",
+      "url": "https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.27"
+    },
+    {
+      "repo": "tashfeenahmed/freellmapi",
+      "tag": "v0.16.74",
+      "name": "v0.16.74",
+      "published_at": "2026-12-16T09:58:04Z",
+      "url": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.74"
+    },
+    {
+      "repo": "api7/aisix",
+      "tag": "v1.14.0",
+      "name": "v1.14.0 — Chat through the Responses API, reasoning continuity, and object ownership",
+      "published_at": "2026-12-16T09:18:49Z",
+      "url": "https://github.com/api7/aisix/releases/tag/v1.14.0"
+    },
+    {
+      "repo": "askalf/dario",
+      "tag": "v6.31.1",
+      "name": "v6.31.1",
+      "published_at": "2026-12-16T07:48:30Z",
+      "url": "https://github.com/askalf/dario/releases/tag/v6.31.1"
+    },
+    {
+      "repo": "yinxulai/osw",
+      "tag": "v1.3.4",
+      "name": "OSW v1.3.4",
+      "published_at": "2026-12-16T06:06:41Z",
+      "url": "https://github.com/yinxulai/osw/releases/tag/v1.3.4"
+    },
+    {
+      "repo": "router-for-me/CLIProxyAPI",
+      "tag": "v8.1.28",
+      "name": "v8.1.28",
+      "published_at": "2026-12-16T02:24:30Z",
+      "url": "https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.28"
+    },
+    {
+      "repo": "Torvanis/janus",
+      "tag": "v2026.12.1",
+      "name": "Janus 2026.12.1",
+      "published_at": "2026-12-16T00:05:08Z",
+      "url": "https://github.com/Torvanis/janus/releases/tag/v2026.12.1"
+    },
+    {
       "repo": "mnfst/manifest",
       "tag": "manifest@6.33.0",
       "name": "manifest v6.33.0",
       "published_at": "2026-12-15T21:26:06Z",
       "url": "https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.33.0"
-    },
-    {
-      "repo": "askalf/dario",
-      "tag": "v6.30.5",
-      "name": "v6.30.5",
-      "published_at": "2026-12-15T21:13:34Z",
-      "url": "https://github.com/askalf/dario/releases/tag/v6.30.5"
     },
     {
       "repo": "NadirRouter/NadirClaw",
@@ -1047,13 +1089,6 @@
       "name": "platform: v1.5.3",
       "published_at": "2026-12-15T16:30:06Z",
       "url": "https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.3"
-    },
-    {
-      "repo": "caozhiyuan/copilot-api",
-      "tag": "v2.10.25",
-      "name": "v2.10.25",
-      "published_at": "2026-12-15T13:39:13Z",
-      "url": "https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.25"
     },
     {
       "repo": "NeuralTrust/TrustGate",
@@ -1117,13 +1152,6 @@
       "name": "Jarvis Registry asc0.6.0",
       "published_at": "2026-12-14T15:46:14Z",
       "url": "https://github.com/ascending-llc/jarvis-registry/releases/tag/asc0.6.0"
-    },
-    {
-      "repo": "router-for-me/CLIProxyAPI",
-      "tag": "v8.1.27",
-      "name": "v8.1.27",
-      "published_at": "2026-12-14T15:34:51Z",
-      "url": "https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.27"
     },
     {
       "repo": "Mattbusel/tokio-prompt-orchestrator",
@@ -1201,13 +1229,6 @@
       "name": "v1.9.71",
       "published_at": "2026-12-12T08:14:12Z",
       "url": "https://github.com/RelayPlane/proxy/releases/tag/v1.9.71"
-    },
-    {
-      "repo": "tashfeenahmed/freellmapi",
-      "tag": "v0.16.72",
-      "name": "v0.16.72",
-      "published_at": "2026-12-11T23:32:45Z",
-      "url": "https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.72"
     },
     {
       "repo": "agentic-community/mcp-gateway-registry",
@@ -1336,13 +1357,6 @@
       "url": "https://github.com/Continuum-AI-Corp/OrcaRouter-Lite/releases/tag/v0.1.1"
     },
     {
-      "repo": "api7/aisix",
-      "tag": "v1.13.0",
-      "name": "v1.13.0 — Cohere retrieval, Headroom compression, and SSE diagnostics",
-      "published_at": "2026-12-04T07:16:55Z",
-      "url": "https://github.com/api7/aisix/releases/tag/v1.13.0"
-    },
-    {
       "repo": "cita-777/metapi",
       "tag": "v1.4.0",
       "name": "v1.4.0",
@@ -1411,13 +1425,6 @@
       "name": "0.4.40",
       "published_at": "2026-11-30T22:05:38Z",
       "url": "https://github.com/katanemo/plano/releases/tag/0.4.40"
-    },
-    {
-      "repo": "Torvanis/janus",
-      "tag": "v2026.11.4",
-      "name": "Janus 2026.11.4",
-      "published_at": "2026-11-30T19:54:43Z",
-      "url": "https://github.com/Torvanis/janus/releases/tag/v2026.11.4"
     },
     {
       "repo": "higress-group/higress",
@@ -1593,13 +1600,6 @@
       "name": "v0.4.1",
       "published_at": "2026-11-02T05:00:25Z",
       "url": "https://github.com/algorithmicsuperintelligence/optillm/releases/tag/v0.4.1"
-    },
-    {
-      "repo": "yinxulai/osw",
-      "tag": "v1.3.3",
-      "name": "OSW v1.3.3",
-      "published_at": "2026-11-01T09:08:47Z",
-      "url": "https://github.com/yinxulai/osw/releases/tag/v1.3.3"
     },
     {
       "repo": "mcpjungle/MCPJungle",
