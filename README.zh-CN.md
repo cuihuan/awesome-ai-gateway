@@ -122,7 +122,7 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 | OpenRouter                                                              | **Stripe 已达成收购协议**（8 月 19 日宣布）；条款未披露，媒体报道 >70 亿美元     | 已签协议、交割未获独立确认——OpenRouter 承诺产品与 API 不变            |
 | BricksLLM、Glide                                                         | 2025-01 / 2024-08 起无提交           | 从未归档;失败形态是沉默              |
 
-但这不是崩塌——同一年，LiteLLM <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s--> 继续复利增长，Bifrost <!--s:maximhq/bifrost-->⭐ 10.5k<!--/s--> 靠性能卖点增长，独立测试测得的开销在亚毫秒级，Envoy AI Gateway 于 6/23 发布 v1.0 成为首个 CNCF 背书的生产级稳定选项，而编码 Agent 档与 token 压缩代理成了本清单里增长最快的品类。
+但这不是崩塌——同一年，LiteLLM <!--s:BerriAI/litellm-->⭐ 65.2k<!--/s--> 继续复利增长，Bifrost <!--s:maximhq/bifrost-->⭐ 10.5k<!--/s--> 靠性能卖点增长，独立测试测得的开销在亚毫秒级，Envoy AI Gateway 于 6/23 发布 v1.0 成为首个 CNCF 背书的生产级稳定选项，而编码 Agent 档与 token 压缩代理成了本清单里增长最快的品类。
 
 **这改变了你的三件事:** 先看最后提交日期再看功能矩阵;优先选你能留住的代码而不是留不住的控制面;如果你的流量本来就在某一朵云上，那朵云的原生网关现在是真答案。
 
@@ -165,12 +165,12 @@ _清单告诉你**选哪个**网关；这几章教你**它们如何工作、为�
 <!-- TOP-GATEWAYS:START -->
 | 网关                                                                     | Star                                                 | 是什么                                  | 跳转                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------ | ----------------------------- |
-| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) ⚠️              | <!--s:cheaper-inference/OmniRoute-->⭐ 94.4k<!--/s-->      | 编码 Agent 省 token，231+ 家上游            | [自托管](#-自托管开源)                |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) ⚠️              | <!--s:cheaper-inference/OmniRoute-->⭐ 94.6k<!--/s-->      | 编码 Agent 省 token，231+ 家上游            | [自托管](#-自托管开源)                |
 | [headroom](https://github.com/headroomlabs-ai/headroom)                | <!--s:headroomlabs-ai/headroom-->⭐ 82.2k<!--/s-->      | 上下文压缩代理，不是路由——每次调用少发 token           | [自托管](#-自托管开源)                |
-| [freellmapi](https://github.com/tashfeenahmed/freellmapi) ⚠️           | <!--s:tashfeenahmed/freellmapi-->⭐ 66k<!--/s-->    | 把 28 家的免费额度叠在一个端点后面                  | [性价比优先](#-性价比优先)              |
-| [LiteLLM](https://github.com/BerriAI/litellm)                          | <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s-->             | 事实标准的开源代理 + SDK，OpenAI 格式接 100+ 家    | [自托管](#-自托管开源)                |
+| [freellmapi](https://github.com/tashfeenahmed/freellmapi) ⚠️           | <!--s:tashfeenahmed/freellmapi-->⭐ 66.3k<!--/s-->    | 把 28 家的免费额度叠在一个端点后面                  | [性价比优先](#-性价比优先)              |
+| [LiteLLM](https://github.com/BerriAI/litellm)                          | <!--s:BerriAI/litellm-->⭐ 65.2k<!--/s-->             | 事实标准的开源代理 + SDK，OpenAI 格式接 100+ 家    | [自托管](#-自托管开源)                |
 | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) ⚠️         | <!--s:router-for-me/CLIProxyAPI-->⭐ 60.8k<!--/s-->   | 把编码 CLI 订阅（Claude Code、Codex…）包成 API | [自托管](#-自托管开源)                |
-| [new-api](https://github.com/QuantumNous/new-api)                      | <!--s:QuantumNous/new-api-->⭐ 53.6k<!--/s-->         | 最活跃的中转/计费面板                          | [国内](#-国内生态)                  |
+| [new-api](https://github.com/QuantumNous/new-api)                      | <!--s:QuantumNous/new-api-->⭐ 53.7k<!--/s-->         | 最活跃的中转/计费面板                          | [国内](#-国内生态)                  |
 | [LocalAI](https://github.com/mudler/LocalAI)                           | <!--s:mudler/LocalAI-->⭐ 50.9k<!--/s-->              | 本地推理服务，提供 OpenAI 兼容 API（MIT，Go）          | [自托管](#-自托管开源)                |
 | [sub2api](https://github.com/Wei-Shaw/sub2api) ⚠️                      | <!--s:Wei-Shaw/sub2api-->⭐ 47.6k<!--/s-->            | 把订阅账号拼车池化到一个端点                       | [国内](#-国内生态)                  |
 | [Kong](https://github.com/Kong/kong)                                   | <!--s:Kong/kong-->⭐ 44.5k<!--/s-->                   | 成熟 API 网关 + AI 插件（语义缓存、护栏）           | [企业](#-企业合规)                  |
@@ -214,7 +214,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 | `lasso-security/mcp-gateway` | 2026-01-22 | ⚠️ 已静默约 10 个月 |
 | `VoAPI/VoAPI` | 2026-01-27 | ⚠️ 已静默约 10 个月 |
 | `telagod/llm-probe` | 2026-02-14 | ⚠️ 已静默约 10 个月 |
-| `MartialBE/one-hub` | 2026-02-19 | ⚠️ 已静默约 9 个月 |
+| `MartialBE/one-hub` | 2026-02-19 | ⚠️ 已静默约 10 个月 |
 | `coaidev/coai` | 2026-03-12 | ⚠️ 已静默约 9 个月 |
 | `Nexus-Router/nexus` | 2026-03-16 | ⚠️ 已静默约 9 个月 |
 | `CyberAINet/GateScope` | 2026-04-12 | ⚠️ 已静默约 8 个月 |
@@ -237,8 +237,8 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Eden AI](https://www.edenai.co) — 统一 API 接入 500+ 模型及视觉/OCR/语音；欧盟公司，平台费约 5.5%。
 - [Helicone AI Gateway（云版）](https://www.helicone.ai) — **0 加价**直通计费，可观测能力打包赠送。
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.3k<!--/s--> — Go 写的高性能多渠道密钥轮询代理，把每把 Key 的额度榨干。
-- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 66k<!--/s--> — OpenAI 兼容代理（MIT），把 28 家厂商的免费额度叠加在一个 `/v1` 端点之后——智能路由、自动故障转移、按 Key 额度追踪、密钥加密存储。⚠️ 把各家免费额度池化到一个端点可能触碰厂商 ToS / 封号风险——仓库自己就标注"仅供个人实验"——运营方另售付费实时模型目录订阅（$19/年；路由器本体始终 MIT、自托管、用自己的 Key）。
-- [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 38<!--/s--> — MIT 开源路由器，可作为 Python / TypeScript 库嵌入进程内，也可用 `freelm serve` 作为本地 OpenAI 兼容端点运行：用你自己的 Key 汇聚 Gemini、Groq、OpenRouter、Cloudflare Workers AI 等官方免费额度，按模型追踪配额，并在某家厂商变慢时并行请求下一家、先返回者胜出。 ⚠️ 聚合厂商免费额度存在服务条款与额度耗尽风险。（来源核对于 2026-10-22）。
+- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 66.3k<!--/s--> — OpenAI 兼容代理（MIT），把 28 家厂商的免费额度叠加在一个 `/v1` 端点之后——智能路由、自动故障转移、按 Key 额度追踪、密钥加密存储。⚠️ 把各家免费额度池化到一个端点可能触碰厂商 ToS / 封号风险——仓库自己就标注"仅供个人实验"——运营方另售付费实时模型目录订阅（$19/年；路由器本体始终 MIT、自托管、用自己的 Key）。
+- [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 39<!--/s--> — MIT 开源路由器，可作为 Python / TypeScript 库嵌入进程内，也可用 `freelm serve` 作为本地 OpenAI 兼容端点运行：用你自己的 Key 汇聚 Gemini、Groq、OpenRouter、Cloudflare Workers AI 等官方免费额度，按模型追踪配额，并在某家厂商变慢时并行请求下一家、先返回者胜出。 ⚠️ 聚合厂商免费额度存在服务条款与额度耗尽风险。（来源核对于 2026-10-22）。
 - [AIMLAPI](https://aimlapi.com) — 一个 OpenAI/Anthropic 兼容端点打通 400+ 模型（对话/图像/视频/音频/向量）；预付费，OpenRouter 式聚合器。
 - [Novita AI](https://novita.ai) — 统一 API 接入 200+ 开源模型（DeepSeek/Qwen/Llama…），自带负载均衡、弹性扩缩与故障转移；另有 GPU 云。
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
@@ -367,11 +367,11 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 
 *痛点："Key 在我手里、跑在我机器上，不交按量过路费。"*
 
-- [LiteLLM](https://github.com/BerriAI/litellm) <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s--> — 默认之选：Python SDK + 代理服务，以 OpenAI 格式打通 100+ 厂商（含本地 Ollama），带虚拟 Key、预算、负载均衡与护栏；管理界面/虚拟 Key 需要 Postgres 数据库。
+- [LiteLLM](https://github.com/BerriAI/litellm) <!--s:BerriAI/litellm-->⭐ 65.2k<!--/s--> — 默认之选：Python SDK + 代理服务，以 OpenAI 格式打通 100+ 厂商（含本地 Ollama），带虚拟 Key、预算、负载均衡与护栏；管理界面/虚拟 Key 需要 Postgres 数据库。
 - [Portkey Gateway](https://github.com/Portkey-AI/gateway) <!--s:Portkey-AI/gateway-->⭐ 13.5k<!--/s--> — 高速 TypeScript 网关（1600+ 模型、50+ 护栏），同时是 Portkey 商业 LLMOps 平台的底座。
 - [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) <!--s:router-for-me/CLIProxyAPI-->⭐ 60.8k<!--/s--> — Go 网关，把各家编码 Agent 的 CLI 订阅（Claude Code、Codex、Gemini、Grok、Antigravity）包装成 OpenAI/Gemini/Claude/Codex 兼容 API，带多账号池、轮询负载均衡与管理 API；本领域星数最高的开源网关之一。自带账号——但把 OAuth 编码订阅档通过 API 转发可能违反厂商 ToS，需权衡封号风险。配套工具：[CPA-Manager-Plus](https://github.com/seakee/CPA-Manager-Plus) <!--s:seakee/CPA-Manager-Plus-->⭐ 4.2k<!--/s--> — 它的自托管管理面板 + 可观测仪表盘（请求、用量、成本、额度、失败、账号健康）；同样适用上述 ToS 注意事项。
 - [9router](https://github.com/decolua/9router) <!--s:decolua/9router-->⭐ 33.5k<!--/s--> — MIT 自托管 BYOK 本地代理，在 40+ 厂商间按「订阅→便宜→免费」自动回退路由，带多账号负载均衡与 token 压缩；性价比优先、非常热门。两条提醒，安全那条更重要：**已公布 19 条安全公告——6 条 critical、11 条 high，其中 12 条集中在 2026 年 7 月**，问题类型集中在「未认证即可访问代理及其持有的厂商密钥」，且**有 3 条未登记修复版本、其中 2 条是 critical**（详见下方供应链矩阵）。要用就跑在你自己可控的网络里，并锁定到最新版本。另外，它把免费/OAuth 编码档路由（Claude Code、Codex、Kiro）接进来，仍有厂商 ToS/封号风险。
-- [OmniRoute](https://github.com/cheaper-inference/OmniRoute) <!--s:cheaper-inference/OmniRoute-->⭐ 94.4k<!--/s--> — MIT 自托管 TypeScript 网关：一个端点接入 231+ 厂商（50+ 免费），把 Claude Code / Codex / Cursor / Cline / Copilot 接到免费的 Claude/GPT/Gemini，叠加 token 压缩（省 15–95%）、17 种路由策略、智能自动回退与 MCP/A2A。2026 编码 Agent「省 token」浪潮的黑马——是真实代码（非中转农场），但其免费/OAuth 编码档路由存在厂商 ToS/封号风险。
+- [OmniRoute](https://github.com/cheaper-inference/OmniRoute) <!--s:cheaper-inference/OmniRoute-->⭐ 94.6k<!--/s--> — MIT 自托管 TypeScript 网关：一个端点接入 231+ 厂商（50+ 免费），把 Claude Code / Codex / Cursor / Cline / Copilot 接到免费的 Claude/GPT/Gemini，叠加 token 压缩（省 15–95%）、17 种路由策略、智能自动回退与 MCP/A2A。2026 编码 Agent「省 token」浪潮的黑马——是真实代码（非中转农场），但其免费/OAuth 编码档路由存在厂商 ToS/封号风险。
 - [Chat Nio (CoAI)](https://github.com/coaidev/coai) <!--s:coaidev/coai-->⭐ 9.3k<!--/s--> — 多租户「一站式」网关，内置管理后台 + 积分/订阅计费面板，聚合 200+ 模型 / 35+ 厂商，带优先级负载均衡与模型缓存——与本清单已收录的 new-api / one-api / VoAPI 属同一商业面板品类。
 - [TensorZero](https://github.com/tensorzero/tensorzero) <!--s:tensorzero/tensorzero-->⭐ 11.7k<!--/s--> — ⚠️ **2026 年 6 月已归档**（公司关停；仓库只读，Apache-2.0 代码与社区分支尚存）。Rust 网关 + 可观测 + 评测 + 实验优化一体。
 - [Bifrost](https://github.com/maximhq/bifrost) <!--s:maximhq/bifrost-->⭐ 10.5k<!--/s--> — Maxim AI 出品的 Go 网关，号称比 LiteLLM 快约 50 倍；支持 MCP，内置 Web 管理界面（自适应负载均衡与集群仅企业版），官方文档支持本地 Ollama——`npx` 或 Docker 零配置起步。
@@ -392,7 +392,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [GoModel](https://github.com/ENTERPILOT/GoModel) <!--s:ENTERPILOT/GoModel-->⭐ 1.5k<!--/s--> — 轻量单文件 Go 网关（开源 LiteLLM 替代品），用一个 OpenAI/Anthropic 兼容 API 打通 18+ 厂商，带缓存、护栏与用量/成本追踪；增长迅速，但其「比 LiteLLM 快」的吞吐数据为厂商自测。
 - [OpenGateLLM](https://github.com/etalab-ia/OpenGateLLM) <!--s:etalab-ia/OpenGateLLM-->⭐ 224<!--/s--> — 法国 **Etalab**（政府数字化机构）出品的生产级开源 GenAI 网关（驱动政府的「Albert」助手）：一个 OpenAI 兼容 API 打通自托管 + 厂商模型，带鉴权、限流与用量追踪。公共部门 / 欧盟数据主权角度独特。
 - [TokenHub](https://github.com/astaxie/TokenHub) <!--s:astaxie/TokenHub-->⭐ 1.5k<!--/s--> — 私有化企业 AI 网关（Apache-2.0），带面向普通用户、团队负责人与管理员的角色制工作区——作者 astaxie 是 beego 框架的创造者。
-- [dario](https://github.com/askalf/dario) <!--s:askalf/dario-->⭐ 604<!--/s--> — 本地 OpenAI/Anthropic 双兼容代理（MIT），把 Claude Pro/Max 订阅接入 Cursor、Cline、Aider 与 Agent SDK，带会话亲和路由、多账号池与漂移检测。⚠️ 把 OAuth 编码订阅档经 API 路由存在厂商 ToS / 封号风险（与 CLIProxyAPI 同类）。
+- [dario](https://github.com/askalf/dario) <!--s:askalf/dario-->⭐ 605<!--/s--> — 本地 OpenAI/Anthropic 双兼容代理（MIT），把 Claude Pro/Max 订阅接入 Cursor、Cline、Aider 与 Agent SDK，带会话亲和路由、多账号池与漂移检测。⚠️ 把 OAuth 编码订阅档经 API 路由存在厂商 ToS / 封号风险（与 CLIProxyAPI 同类）。
 - [Aurora Gateway](https://github.com/aurorallm/aurora) <!--s:aurorallm/aurora-->⭐ 43<!--/s--> — Go 单二进制网关，从环境变量自动发现提供商，带提供商池、精确/语义/提示词缓存、护栏、审计日志与用量分析（Apache-2.0）。早期项目（2026 年中发布、单人维护）；其「比 LiteLLM 快」的性能数据为厂商自测。
 - [headroom](https://github.com/headroomlabs-ai/headroom) <!--s:headroomlabs-ai/headroom-->⭐ 82.2k<!--/s--> — Apache-2.0 的上下文压缩层,同时提供库、可直接接入的本地代理(`headroom proxy`)与 MCP server:在内容进入模型前,可逆地压缩工具输出、日志、文件与 RAG 片段。它不是多厂商路由——当账单是被上下文长度而非模型选择推高时用它,并与路由型网关搭配。其 15–20%(编码 agent)/ 60–95%(JSON)的省量数据为项目方自测。
 - [Paritok](https://github.com/Paritok-official/paritok-4b-v1) <!--s:Paritok-official/paritok-4b-v1-->⭐ 1.4k<!--/s--> — Apache-2.0 的编码 agent 压缩网关:挡在任意 `BASE_URL` agent(Claude Code、Cursor、Codex、OpenHands)前,用一个开放权重的 4B 代码模型压缩会话上下文,让同样的窗口塞下更多轮次。与 headroom 同一细分、机制不同——用训练出的模型而非内容感知规则。早期项目(仓库 2026-07 开放);其 25%→85% 的省量曲线为厂商自测。
@@ -406,13 +406,13 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [TrustGate](https://github.com/NeuralTrust/TrustGate) <!--s:NeuralTrust/TrustGate-->⭐ 61<!--/s--> — NeuralTrust 出品的 Go/Apache-2.0 Agent 网关：Admin/Proxy/MCP 三平面分离、多提供商 OpenAI 兼容路由、消费者鉴权与策略插件（限流/Token 限额、语义缓存）；强在治理与 MCP 聚合，而非提供商覆盖面。以星数看仍属早期，但三平面拆分是真实的架构选择而非改名。
 - [Company AI Hub](https://github.com/Ghost011118/company-ai-hub) <!--s:Ghost011118/company-ai-hub-->⭐ 0<!--/s--> — Apache-2.0 的 TypeScript 网关，面向 Codex 与 OpenAI 兼容客户端：在服务端注入经统一批准的 Agent、Skill 与 Prompt，员工投稿留有不可变的审核快照，并带网页管理台。早期项目（2026-08 开放、单人维护），目前只代理一个已配置的上游提供商——它的看点是治理模型，不是提供商覆盖面。
 - [Agnos](https://github.com/siva010928/agnos-proxy-oss) <!--s:siva010928/agnos-proxy-oss-->⭐ 4<!--/s--> — 自托管控制平面（MIT，Python/FastAPI）：把 LiteLLM、Bifrost 或 Portkey 当作可热插拔的无状态翻译引擎，统一在一个 OpenAI 兼容端点后运行；提供商密钥保存在它自己的加密保险库中、按单次请求注入，而不是留在翻译层里，并带鉴权、按工作区预算、CEL 护栏、成本统计与跨引擎的统一审计日志。早期项目（2026，单人维护）——看点是"自带控制平面、容纳网关"的架构切分，而非提供商覆盖面。
-- [Kaeso](https://github.com/logicplanes/kaeso) <!--s:logicplanes/kaeso-->⭐ 93<!--/s--> — MIT 自托管 Rust 网关，带 Web 控制台：以一个兼容 OpenAI / Anthropic / Gemini / ElevenLabs 的 API 连接内置的厂商集成及自有的 OpenAI 兼容服务器，支持组织、项目与 API Key、按组织配置的 OIDC 单点登录、SCIM、角色与按成员的权限、预算、护栏、带回退的别名路由、请求日志以及每个项目的 MCP 门户。项目方称无付费版。1.0 之前的版本（仓库 2026-10 开放）、单人维护。以上为项目方文档所述，本清单未独立评测（来源核对于 2026-11-30）。
+- [Kaeso](https://github.com/logicplanes/kaeso) <!--s:logicplanes/kaeso-->⭐ 94<!--/s--> — MIT 自托管 Rust 网关，带 Web 控制台：以一个兼容 OpenAI / Anthropic / Gemini / ElevenLabs 的 API 连接内置的厂商集成及自有的 OpenAI 兼容服务器，支持组织、项目与 API Key、按组织配置的 OIDC 单点登录、SCIM、角色与按成员的权限、预算、护栏、带回退的别名路由、请求日志以及每个项目的 MCP 门户。项目方称无付费版。1.0 之前的版本（仓库 2026-10 开放）、单人维护。以上为项目方文档所述，本清单未独立评测（来源核对于 2026-11-30）。
 - [App AI Gateway](https://github.com/maxceem/app-ai-gateway) <!--s:maxceem/app-ai-gateway-->⭐ 2<!--/s--> — Apache-2.0 TypeScript 网关，面向 iOS 应用运行于 Cloudflare Workers，也提供托管版本；在服务端保存厂商密钥，校验 Apple App Attest，并在转发前执行用户 / 应用预算。早期项目，目前仅支持 Apple 平台。以上为项目方文档所述，本清单未独立评测（来源核对于 2026-10-22）。
 - [cliproxy-rs](https://github.com/vayungodara/cliproxy-rs) <!--s:vayungodara/cliproxy-rs-->⭐ 97<!--/s--> — CLIProxyAPI 的 Rust 重写版，读取相同的 config.yaml 和凭证文件，提供相同的管理 API，并让 Codex CLI 用你自己的 API key 调用 DeepSeek、GLM、Kimi、OpenRouter 等仅支持 Chat Completions 的服务商；使用前请核对当前协议覆盖范围。⚠️ 可选的个人账号登录与 CLIProxyAPI 一样存在服务商条款／封号风险。（来源核对于 2026-10-22）。
 - [stuntd](https://github.com/bladedevoff/stuntd) <!--s:bladedevoff/stuntd-->⭐ 77<!--/s--> — Apache-2.0 本地 Python 决策代理，支持 Chat Completions、Messages、SystemOne 与 Decisions 格式；在冻结编码器上按决策训练小头，高于配置置信度时本地回答，否则回退厂商。早期项目，学习与一致率为项目方自报，本清单未独立评测。（来源核对于 2026-10-22）。
-- [PrivAiTe](https://github.com/crp4222/PrivAiTe) <!--s:crp4222/PrivAiTe-->⭐ 80<!--/s--> - BSD-3 许可的 Python 代理：在请求离开本机前把 PII 替换为可还原的占位符（含工具调用参数与多模态文本），并在回复中还原真实值；原生支持 Claude Code 与 Codex 路由，检测全部在本地运行（Presidio + ONNX 模型），无遥测。早期项目、单人维护；召回率为项目自测，但测试工具与语料公开且可复现。（来源核对于 2026-10-22）。
+- [PrivAiTe](https://github.com/crp4222/PrivAiTe) <!--s:crp4222/PrivAiTe-->⭐ 81<!--/s--> - BSD-3 许可的 Python 代理：在请求离开本机前把 PII 替换为可还原的占位符（含工具调用参数与多模态文本），并在回复中还原真实值；原生支持 Claude Code 与 Codex 路由，检测全部在本地运行（Presidio + ONNX 模型），无遥测。早期项目、单人维护；召回率为项目自测，但测试工具与语料公开且可复现。（来源核对于 2026-10-22）。
 - [AISIX AI Gateway](https://github.com/api7/aisix) <!--s:api7/aisix-->⭐ 254<!--/s--> — 由 API7.ai 维护的 Apache-2.0 许可 Rust 网关，提供 OpenAI 兼容端点和 Anthropic 兼容的 Messages 端点、声明式自托管、模型路由与故障转移、护栏、Prometheus 指标及 OTLP/HTTP Trace 导出。（来源核对于 2026-10-22）。
-- [GPROXY](https://github.com/LeenHawk/gproxy) <!--s:LeenHawk/gproxy-->⭐ 322<!--/s--> — AGPL-3.0 Rust 网关，接收 OpenAI Chat / Responses、Anthropic Messages 与 Gemini 格式，带凭据池、用户 / 团队 / 组织配额和管理控制台。早期项目，自有 OAuth 订阅渠道存在厂商条款与封号风险。（来源核对于 2026-10-22）。
+- [GPROXY](https://github.com/LeenHawk/gproxy) <!--s:LeenHawk/gproxy-->⭐ 323<!--/s--> — AGPL-3.0 Rust 网关，接收 OpenAI Chat / Responses、Anthropic Messages 与 Gemini 格式，带凭据池、用户 / 团队 / 组织配额和管理控制台。早期项目，自有 OAuth 订阅渠道存在厂商条款与封号风险。（来源核对于 2026-10-22）。
 
 - ⚠️ 已停滞但有历史意义：[BricksLLM](https://github.com/bricks-cloud/BricksLLM) <!--s:bricks-cloud/BricksLLM-->⭐ 1.2k<!--/s-->（PII 脱敏、按 Key 限额；2025 年初起不再活跃）、[Glide](https://github.com/EinStack/glide) <!--s:EinStack/glide-->⭐ 160<!--/s-->（2024 年起停更）。
 - [ShanHaiGateway](https://github.com/ffseika0304/shanhai-gateway) <!--s:ffseika0304/shanhai-gateway-->⭐ 7<!--/s--> — Go 网关（MIT），汇聚 OpenAI 兼容上游，提供加权路由、配额冷却、任务亲和与配置热加载。仅应路由获授权的账号和凭据；订阅及免费额度池化存在服务条款与封号风险。作者公布的节省费用和缓存命中率未在此独立验证。来源核对于 2026-10-28。
@@ -420,7 +420,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [relay-failover](https://github.com/huangjinpeng216/relay-failover) <!--s:huangjinpeng216/relay-failover-->⭐ 0<!--/s--> — Node.js 代理（MIT），以本地端点汇聚 OpenAI 兼容上游，提供加权路由、冷却、上游鉴权头适配和健康报告。协议透传不等于跨协议转换；本清单未独立测试断流恢复。来源核对于 2026-10-28。
 - [Argus](https://github.com/karmendra8386/argus) <!--s:karmendra8386/argus-->⭐ 0<!--/s--> — Python LLM 策略网关（MIT），提供可配置的密钥/个人信息检测、输入输出策略与审计记录。打包 CLI 仅运行 mock 演示；真实 OpenAI、Anthropic 或兼容后端需在代码中配置，流式支持仍在路线图中。检测效果未经独立测试。来源核对于 2026-10-28。
 - [omni-route](https://github.com/attnstack/omni-route) <!--s:attnstack/omni-route-->⭐ 1<!--/s--> — Go 网关（MIT），通过运营者提供的厂商密钥做 OpenAI 兼容路由，支持按任务的成本/质量评分和模型级联。级联仅覆盖非流式请求；流式选择单个模型。已发布的 mock/本地模型基准不代表云模型节省费用或质量已验证。本清单依据源码文档，未做运行测试。（来源核对于 2026-11-02）。
-- [Cognipeer Console](https://github.com/Cognipeer/console) <!--s:Cognipeer/console-->⭐ 28<!--/s--> — TypeScript/Next.js 网关与控制平面（AGPL-3.0 社区版），提供 OpenAI 兼容客户端 API、厂商故障转移链、配额及 MCP Hub。SSO、实时通信及成本优化模块属于商业企业版。厂商提交；能力依据文档，不代表已独立测试部署或隔离。（来源核对于 2026-11-02）。
+- [Cognipeer Console](https://github.com/Cognipeer/console) <!--s:Cognipeer/console-->⭐ 27<!--/s--> — TypeScript/Next.js 网关与控制平面（AGPL-3.0 社区版），提供 OpenAI 兼容客户端 API、厂商故障转移链、配额及 MCP Hub。SSO、实时通信及成本优化模块属于商业企业版。厂商提交；能力依据文档，不代表已独立测试部署或隔离。（来源核对于 2026-11-02）。
 - [LocalAI](https://github.com/mudler/LocalAI) <!--s:mudler/LocalAI-->⭐ 50.9k<!--/s--> — MIT 许可的 Go 服务，为自行运行的模型（LLM、嵌入、视觉、音频与图像）提供 OpenAI 与 Anthropic 兼容 API，可在 CPU 或 GPU 上运行，支持 llama.cpp、vLLM 等后端。文档描述了 API Key 鉴权与用户配额、请求中间件层（PII 过滤、模型路由）、可接入另一台 LocalAI、OpenAI 兼容服务或 Anthropic 的模型的远程（Remotes）功能（可作为故障转移链目标），以及在多个工作节点间调度模型的分布式模式。本质是推理引擎，而非网关。可选启用的本地 HTTPS 代理模式可对 Claude Code 与 Codex CLI 流量做 PII 脱敏，包括订阅套餐会话，仍受厂商条款约束。依据文档，未做运行测试。（来源核对于 2026-11-30）。
 - [nife-litellm](https://github.com/nifetency/nife-litellm) <!--s:nifetency/nife-litellm-->⭐ 0<!--/s--> — 基于 Flask 的服务（MIT），把 LiteLLM 封装成轻量 REST API（`/api/completion`、`/api/models`、`/health`），按模型名识别厂商；预构建镜像发布于 GHCR。不是 OpenAI 兼容端点：每次调用在请求体中携带厂商 API Key（该 Key 会写入进程级环境变量，宜按单租户使用），服务自身没有鉴权（其文档列为待办），请勿暴露在公网。创始人提交，处于早期阶段；未经独立测试。（来源核对于 2026-11-30）。
 - [tokio-prompt-orchestrator](https://github.com/Mattbusel/tokio-prompt-orchestrator) <!--s:Mattbusel/tokio-prompt-orchestrator-->⭐ 61<!--/s--> — Rust（Tokio）代理（MIT），提供兼容 OpenAI、兼容 Anthropic 及 Responses 的端点，可接 Anthropic、OpenAI、llama.cpp、vLLM 或其他 OpenAI 兼容上游，使用运营者自己的厂商密钥。相同请求共享一次进行中的上游调用，默认情况下已完成的答案（含采样请求）在可配置窗口（默认 300 秒）内复用，除非客户端发送 `x-orchestrator-fresh: 1`。触达花费上限后返回 429，每条路由有独立熔断器，配置静态 `--models` 表后可按模型名路由。作者提交；其基准数据为自测，本清单未复现，条目依据源码文档，未做运行测试。（来源核对于 2026-11-30）。
@@ -453,7 +453,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [IBM API Connect AI Gateway](https://www.ibm.com/docs/en/api-connect/software/10.0.x_cd?topic=definitions-using-ai-gateway-support-apis-ai-applications) — IBM API Connect 内置的 AI Gateway 能力：LLM 流量的策略执行、脱敏与审计（其独立文档线已迁移至下方的独立产品 DataPower Interact Gateway）。
 - [IBM DataPower Interact Gateway](https://www.ibm.com/products/datapower-interact-gateway) — 基于 DataPower Nano Gateway 的独立网关，在运行时治理 LLM 与 MCP 流量：MCP Gateway 把现有 API 暴露为可被 AI Agent 发现调用的 MCP 工具，LLM Gateway 提供访问外部 LLM 提供商的受治理端点（2026-07 发布）。
 - [MuleSoft AI / Omni Gateway](https://www.mulesoft.com/platform/ai-gateway) — 把 LLM、MCP、Agent 流量与传统 API 一起治理。
-- [Lunar.dev](https://github.com/TheLunarCompany/lunar) <!--s:TheLunarCompany/lunar-->⭐ 510<!--/s--> — 出口消费网关，已转向 MCP/Agent 治理。
+- [Lunar.dev](https://github.com/TheLunarCompany/lunar) <!--s:TheLunarCompany/lunar-->⭐ 511<!--/s--> — 出口消费网关，已转向 MCP/Agent 治理。
 - [KrakenD AI Gateway](https://www.krakend.io/docs/ai-gateway/) — 高性能、无状态的 Go API 网关（[krakend/krakend-ce](https://github.com/krakend/krakend-ce) <!--s:krakend/krakend-ce-->⭐ 2.7k<!--/s-->），带 AI 代理 + Prompt 安全层。
 - [Broadcom Layer7 AI Gateway](https://www.broadcom.com/products/software/api-management) — 在成熟的 Layer7 API 平台上做 LLM 流量治理、威胁防护与配额。
 - [Cequence AI Gateway](https://www.cequence.ai) — 以 API 安全为先的 AI 网关：发现、护栏、LLM/Agent 流量威胁防护。
@@ -491,7 +491,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 
 *痛点："国产模型（通义/DeepSeek/GLM/Kimi）、人民币支付、团队 Key 分发与计费。"*
 
-- [new-api](https://github.com/QuantumNous/new-api) <!--s:QuantumNous/new-api-->⭐ 53.6k<!--/s--> — 最活跃的 one-api 分支，已是"统一 AI 模型枢纽"：协议转换、精致管理面板下的多用户 Key 分发与计费、Rerank/Realtime 端点。不止面向国内——面板同样可前置 OpenAI 兼容、Claude、Gemini 渠道，适合任何想按人发 Key、设预算的家庭或小团队。AGPL-3.0。
+- [new-api](https://github.com/QuantumNous/new-api) <!--s:QuantumNous/new-api-->⭐ 53.7k<!--/s--> — 最活跃的 one-api 分支，已是"统一 AI 模型枢纽"：协议转换、精致管理面板下的多用户 Key 分发与计费、Rerank/Realtime 端点。不止面向国内——面板同样可前置 OpenAI 兼容、Claude、Gemini 渠道，适合任何想按人发 Key、设预算的家庭或小团队。AGPL-3.0。
 - [one-api](https://github.com/songquanpeng/one-api) <!--s:songquanpeng/one-api-->⭐ 37.6k<!--/s--> — 元祖级 LLM API 管理&分发系统（OpenAI/Azure/Claude/Gemini/DeepSeek/豆包…）；⚠️ 已停更：2025-02-21 之后无提交。
 - [Higress](https://github.com/higress-group/higress) <!--s:higress-group/higress-->⭐ 10k<!--/s--> — 阿里开源、基于 Envoy/Istio 的 AI 原生网关，通义/DeepSeek 一等公民；云版 higress.ai。
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.3k<!--/s--> — 智能密钥轮询的多渠道代理（Go）。
@@ -506,7 +506,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [sub2api](https://github.com/Wei-Shaw/sub2api) <!--s:Wei-Shaw/sub2api-->⭐ 47.6k<!--/s--> — Go 中转平台，把 Claude/OpenAI/Gemini/Antigravity 的订阅账号（OAuth、session key、API key）汇聚到一个 OpenAI/Anthropic 兼容端点，并加上「拼车」分摊计费（Stripe/支付宝/微信）、key 分发与按 token 限流。2026 年增长最快的国内生态中转之一——但账号拼池与本清单排除的「转售中转」类别相邻；请自带账号并先行验证。
 - [AIHelms](https://github.com/beizhu-1209/AIHelms) <!--s:beizhu-1209/AIHelms-->⭐ 1k<!--/s--> — GPL-3.0 的企业级 AI 资源纳管平台（FastAPI + Vue3）:统一网关纳管 OpenAI/Azure/Claude/DeepSeek，带 Token 调度、内外双轨定价、成本归因、统一身份认证、安全审计与 MCP 工具/Skill 集中分发。偏治理而非偏吞吐——比起上面的中转面板，它更接近企业合规那一档。
 - [Bella OpenAPI](https://github.com/LianjiaTech/bella-openapi) <!--s:LianjiaTech/bella-openapi-->⭐ 242<!--/s--> — 链家/贝壳出品的 MIT 网关，能力不止对话补全:文本向量化、语音识别、语音合成与文生图/图生图统一在一个 API 后面，并集成计费、限流与资源管理。其差异点是来路——这些能力出自一家大型企业自己的生产技术栈。
-- [AI Proxy](https://github.com/labring/aiproxy) <!--s:labring/aiproxy-->⭐ 575<!--/s--> — Sealos 团队出品的自托管 Go 网关，接受 OpenAI/Claude/Gemini 协议并互转，加上多渠道路由、负载均衡、限流、多租户隔离，以及缓存/联网搜索/推理的插件层。
+- [AI Proxy](https://github.com/labring/aiproxy) <!--s:labring/aiproxy-->⭐ 576<!--/s--> — Sealos 团队出品的自托管 Go 网关，接受 OpenAI/Claude/Gemini 协议并互转，加上多渠道路由、负载均衡、限流、多租户隔离，以及缓存/联网搜索/推理的插件层。
 - [metapi](https://github.com/cita-777/metapi) <!--s:cita-777/metapi-->⭐ 3.4k<!--/s--> — 自托管的「中转之中转」：把你在 new-api/one-api/OneHub/DoneHub/Veloera/AnyRouter/sub2api 上的账号聚合成一个 key，按成本/余额/利用率加权智能路由，带渠道冷却重试、模型自动发现与 OpenAI⇄Claude 互转（TypeScript，MIT）。仅为路由软件——请自行核验它指向的上游中转。
 - [Volcengine AI Gateway](https://www.volcengine.com/docs/6569/1356167) — 火山引擎（字节）云 AI 网关：豆包 + 第三方模型的统一接入、路由与治理。
 - [AIWave](https://aiwave.live/) — 专做国产模型路由的托管 OpenAI 兼容网关:九个厂商家族（DeepSeek、GLM、Kimi、文心、MiniMax、通义、豆包、阶跃、MiMo）收口到一个 Key，并统一用**美元**余额结算——这一点反而是它的特殊之处，本节的国产面板几乎都以人民币结算。公开带日期的价目表（标准 x1 / VIP x0.9），并给出逐请求扣费流水，拆分新增输入、缓存命中输入与输出，账单可以逐行对平。**新增且未经核实**（自荐）——投产前请先用 [canary_check.py](scripts/canary_check.py) 核实模型保真度。
@@ -520,7 +520,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 
 - [agentgateway](https://github.com/agentgateway/agentgateway) <!--s:agentgateway/agentgateway-->⭐ 6.9k<!--/s--> — Linux Foundation 旗下的 Agent 流量代理（据其 CHARTER 属 LF Projects，并非 CNCF 托管项目）：MCP 治理与 Agent 间（A2A）通信。
 - [TrustGate](https://docs.neuraltrust.ai/trustgate) <!--s:NeuralTrust/TrustGate-->⭐ 61<!--/s--> — 自托管 Go 网关：MCP 平面把上游 MCP 服务聚合到单一端点，并与其 LLM 代理共享租户、鉴权与策略模型——两类流量共用一套治理面，而不是各搭一套。
-- [Lunar.dev MCPX](https://github.com/TheLunarCompany/lunar) <!--s:TheLunarCompany/lunar-->⭐ 510<!--/s--> — 管理 MCP server 消费的网关。
+- [Lunar.dev MCPX](https://github.com/TheLunarCompany/lunar) <!--s:TheLunarCompany/lunar-->⭐ 511<!--/s--> — 管理 MCP server 消费的网关。
 - [Tetrate Agent Router Service](https://tetrate.io/products/tetrate-agent-router-service) — 托管 Agent Router（原 Envoy AI Gateway）集群：LLM + MCP 网关与护栏（约 5% 费率）。
 - [Zuplo AI Gateway](https://zuplo.com/ai-gateway) — 可编程策略：美元消费上限、Prompt 注入检测、密钥脱敏、MCP 支持。
 - [NetFoundry MCP/LLM Gateways](https://netfoundry.io) — 零信任 AI 网关（2026 年 6 月发布）。
@@ -530,8 +530,8 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [MetaMCP](https://github.com/metatool-ai/metamcp) <!--s:metatool-ai/metamcp-->⭐ 2.8k<!--/s--> — 把多个 MCP server 聚合成一个端点，带中间件（鉴权、过滤）与管理界面。⚠️ 仓库已于 2026 年 11 月归档（只读），代码仍可用但不再维护。
 - [ToolHive](https://github.com/stacklok/toolhive) <!--s:stacklok/toolhive-->⭐ 2.4k<!--/s--> — Go 平台，把多个 MCP server 跑在隔离容器里，并以统一、加固的网关收口（访问策略、"虚拟 MCP"聚合）。
 - [Microsoft MCP Gateway](https://github.com/microsoft/mcp-gateway) <!--s:microsoft/mcp-gateway-->⭐ 942<!--/s--> — 微软维护的 MCP 反向代理 + 管理层：无状态 MCP 路由（仅支持 2026-07-28，无旧版握手）与生命周期管理，运行在 Kubernetes 上。
-- [1MCP](https://github.com/1mcp-app/agent) <!--s:1mcp-app/agent-->⭐ 548<!--/s--> — 统一 MCP server（TypeScript），把多个 MCP server 聚合到一个端点，带 HTTP 访问与面向 Agent 的 CLI 发现。
-- [mcpproxy-go](https://github.com/smart-mcp-proxy/mcpproxy-go) <!--s:smart-mcp-proxy/mcpproxy-go-->⭐ 459<!--/s--> — 本地 Go MCP 代理，把多个 MCP server 聚合到一个端点，带 BM25 工具检索过滤、token 压缩，以及对新接入 server 的自动隔离/安全扫描。
+- [1MCP](https://github.com/1mcp-app/agent) <!--s:1mcp-app/agent-->⭐ 549<!--/s--> — 统一 MCP server（TypeScript），把多个 MCP server 聚合到一个端点，带 HTTP 访问与面向 Agent 的 CLI 发现。
+- [mcpproxy-go](https://github.com/smart-mcp-proxy/mcpproxy-go) <!--s:smart-mcp-proxy/mcpproxy-go-->⭐ 460<!--/s--> — 本地 Go MCP 代理，把多个 MCP server 聚合到一个端点，带 BM25 工具检索过滤、token 压缩，以及对新接入 server 的自动隔离/安全扫描。
 - [MCPJungle](https://github.com/mcpjungle/MCPJungle) <!--s:mcpjungle/MCPJungle-->⭐ 1.7k<!--/s--> — 自托管 MCP 注册中心 + 网关，面向企业的工具集中治理。
 - [Obot](https://github.com/obot-platform/obot) <!--s:obot-platform/obot-->⭐ 1.3k<!--/s--> — 开源 Agent 平台，自带 MCP 网关管控工具访问。
 - [Director](https://github.com/fdmtl/director) <!--s:fdmtl/director-->⭐ 483<!--/s--> — 中间件：在一个连接后运行、加固并观测 MCP server。
@@ -644,13 +644,13 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 *痛点："集群内路由到自托管模型（vLLM/Ollama），还要懂 GPU。"*
 
-- [Gateway API Inference Extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) <!--s:kubernetes-sigs/gateway-api-inference-extension-->⭐ 816<!--/s--> — Kubernetes 推理感知路由标准。
+- [Gateway API Inference Extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) <!--s:kubernetes-sigs/gateway-api-inference-extension-->⭐ 817<!--/s--> — Kubernetes 推理感知路由标准。
 - [AIBrix](https://github.com/vllm-project/aibrix) <!--s:vllm-project/aibrix-->⭐ 5.3k<!--/s--> — vLLM on K8s 的低成本控制面（字节跳动发起）。
 - [llm-d](https://github.com/llm-d/llm-d) <!--s:llm-d/llm-d-->⭐ 5.5k<!--/s--> — K8s 原生分布式推理服务（红帽/谷歌/IBM 背书）。
 - [Higress](https://github.com/higress-group/higress) <!--s:higress-group/higress-->⭐ 10k<!--/s--> / [Kong](https://github.com/Kong/kong) <!--s:Kong/kong-->⭐ 44.5k<!--/s--> / [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway) <!--s:theagentrouter/agent-router-->⭐ 2.5k<!--/s--> — 均已实现 inference-extension 式路由。
 - [Traefik Hub AI Gateway](https://traefik.io) — Traefik 商业运行时内的 LLM 路由/安全。
 - [Inference Gateway](https://github.com/inference-gateway/inference-gateway) <!--s:inference-gateway/inference-gateway-->⭐ 212<!--/s--> — 统一云端 + 本地（Ollama）模型的小型云原生网关。
-- [Olla](https://github.com/thushan/olla) <!--s:thushan/olla-->⭐ 354<!--/s--> — 轻量级 Go 代理与负载均衡，在多个推理后端（Ollama、vLLM、LM Studio、OpenAI 兼容）间做智能路由与自动兜底。
+- [Olla](https://github.com/thushan/olla) <!--s:thushan/olla-->⭐ 355<!--/s--> — 轻量级 Go 代理与负载均衡，在多个推理后端（Ollama、vLLM、LM Studio、OpenAI 兼容）间做智能路由与自动兜底。
 - [KServe](https://github.com/kserve/kserve) <!--s:kserve/kserve-->⭐ 6.3k<!--/s--> — K8s 上的标准模型推理平台；LLM 服务带推理网关 / OpenAI 兼容运行时。
 - [GPUStack](https://github.com/gpustack/gpustack) <!--s:gpustack/gpustack-->⭐ 6.2k<!--/s--> — 管理 GPU 集群并把 LLM 服务收口到一个 OpenAI 兼容端点。
 - [vLLM Production Stack](https://github.com/vllm-project/production-stack) <!--s:vllm-project/production-stack-->⭐ 2.8k<!--/s--> — 规模化部署 vLLM 的参考 K8s 栈，带 KV 缓存感知的路由层。
@@ -667,8 +667,8 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 | 项目                                                                     | 类型                    | 星数                                             | 协议         | 多厂商                         | 故障转移/负载均衡 | 缓存           | 护栏    | 成本核算   | Web 管理界面       | 本地模型（Ollama） |
 | ---------------------------------------------------------------------- | --------------------- | ---------------------------------------------- | ---------- | --------------------------- | --------- | ------------ | ----- | ------ | -------------- | ------------ |
-| [LiteLLM](https://github.com/BerriAI/litellm)                          | 开源代理 + SDK            | <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s-->       | MIT¹       | ✅ 100+                      | ✅         | ✅            | ✅     | ✅      | ✅ 需数据库         | ✅            |
-| [new-api](https://github.com/QuantumNous/new-api)                      | 开源中转/计费               | <!--s:QuantumNous/new-api-->⭐ 53.6k<!--/s-->   | AGPL-3.0   | ✅                           | ✅         | ➕            | ➕     | ✅      | ✅              | 未注明          |
+| [LiteLLM](https://github.com/BerriAI/litellm)                          | 开源代理 + SDK            | <!--s:BerriAI/litellm-->⭐ 65.2k<!--/s-->       | MIT¹       | ✅ 100+                      | ✅         | ✅            | ✅     | ✅      | ✅ 需数据库         | ✅            |
+| [new-api](https://github.com/QuantumNous/new-api)                      | 开源中转/计费               | <!--s:QuantumNous/new-api-->⭐ 53.7k<!--/s-->   | AGPL-3.0   | ✅                           | ✅         | ➕            | ➕     | ✅      | ✅              | 未注明          |
 | [one-api](https://github.com/songquanpeng/one-api)                     | 开源中转/计费               | <!--s:songquanpeng/one-api-->⭐ 37.6k<!--/s-->  | MIT        | ✅                           | ✅         | ❌            | ❌     | ✅      | ✅              | ✅            |
 | [Kong AI Gateway](https://github.com/Kong/kong)                        | 开源 API 网关             | <!--s:Kong/kong-->⭐ 44.5k<!--/s-->             | Apache-2.0 | ✅                           | ✅         | 💰 语义缓存（企业版） | ✅     | ✅      | ✅ Kong Manager | ✅            |
 | [Apache APISIX](https://github.com/apache/apisix)                      | 开源 API 网关             | <!--s:apache/apisix-->⭐ 17.4k<!--/s-->         | Apache-2.0 | ✅                           | ✅         | ➕            | ➕     | ➕      | ➕ 独立 Dashboard | ➕ OpenAI 兼容  |
@@ -894,9 +894,9 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 ### 负载、延迟与网关开销
 
 - [GuideLLM](https://github.com/vllm-project/guidellm) <!--s:vllm-project/guidellm-->⭐ 1.9k<!--/s--> — Apache-2.0 的 OpenAI 兼容端点压测工具，提供 synchronous、concurrent、constant、Poisson 与 sweep 负载模式，报告 TTFT、token 间延迟与端到端延迟分布，并在检测到过饱和时自动停止。围绕推理服务器设计，没有保真度、缓存或计费检查（v0.8.1，2026-10-08）。
-- [AIPerf](https://github.com/ai-dynamo/aiperf) <!--s:ai-dynamo/aiperf-->⭐ 967<!--/s--> — NVIDIA 的 Apache-2.0 基准 CLI，提供开环请求速率模式，以及把客户端排队等待计入请求的 effective_latency 指标，可暴露 coordinated omission。测 TTFT 必须开流式，且即使固定随机种子，性能指标也无法逐次复现（v0.14.0，2026-11-20）。
+- [AIPerf](https://github.com/ai-dynamo/aiperf) <!--s:ai-dynamo/aiperf-->⭐ 969<!--/s--> — NVIDIA 的 Apache-2.0 基准 CLI，提供开环请求速率模式，以及把客户端排队等待计入请求的 effective_latency 指标，可暴露 coordinated omission。测 TTFT 必须开流式，且即使固定随机种子，性能指标也无法逐次复现（v0.14.0，2026-11-20）。
 - [Inference Perf](https://github.com/kubernetes-sigs/inference-perf) <!--s:kubernetes-sigs/inference-perf-->⭐ 288<!--/s--> — Kubernetes wg-serving 的 Apache-2.0 工具，用分阶段的 constant、Poisson 或 concurrent 负载压 OpenAI 兼容服务器，报告 TTFT、TPOT、ITL 与 goodput。没有预热阶段，默认输出长度也不固定，对比前要先固定长度（v0.7.1，2026-11-28）。
-- [Inference Benchmarker](https://github.com/huggingface/inference-benchmarker) <!--s:huggingface/inference-benchmarker-->⭐ 178<!--/s--> — Hugging Face 的 Apache-2.0 Rust 工具，支持自动吞吐扫描，并可在开环恒定到达率与闭环恒定虚拟用户之间选择（其 README 称前者更接近真实负载）。仅支持 chat API；最近一次打 tag 的发布是 v1.1.0（2025-03-28）。
+- [Inference Benchmarker](https://github.com/huggingface/inference-benchmarker) <!--s:huggingface/inference-benchmarker-->⭐ 179<!--/s--> — Hugging Face 的 Apache-2.0 Rust 工具，支持自动吞吐扫描，并可在开环恒定到达率与闭环恒定虚拟用户之间选择（其 README 称前者更接近真实负载）。仅支持 chat API；最近一次打 tag 的发布是 v1.1.0（2025-03-28）。
 - [ai-gateway-reproducible-benchmark](https://github.com/ENTERPILOT/ai-gateway-reproducible-benchmark) <!--s:ENTERPILOT/ai-gateway-reproducible-benchmark-->⭐ 7<!--/s--> — MIT 的 Terraform 测试台，用公开镜像把多个开源网关接到同一个 mock 上游，记录 p50/p90/p99 开销、流式 TTFT、峰值每秒请求数与内存（最近一次记录于 2026-11-11：AWS c7i.large，每个变体 20,000 次请求，3 轮，7 个网关）。属厂商自测：维护者同时维护被测网关之一 GoModel；mock 上游意味着没有真实模型与上游行为，完整跑一次约需 2 小时付费 AWS 资源。
 - [Bifrost benchmarking](https://github.com/maximhq/bifrost-benchmarking) <!--s:maximhq/bifrost-benchmarking-->⭐ 17<!--/s--> — Apache-2.0 的 Go 压测器（基于 Vegeta），可按固定请求速率或固定并发用户数施压，并附带能模拟 OpenAI、Anthropic、Gemini 与 Bedrock 格式的 mock 提供方服务。由 Bifrost 维护者自测；省略 -provider 时还会用你的 key 向 api.openai.com 发真实请求（最近推送 2026-11-23）。
 - [LMeterX](https://github.com/MigoXLab/LMeterX) <!--s:MigoXLab/LMeterX-->⭐ 222<!--/s--> — Apache-2.0 的 Web 压测平台，覆盖 OpenAI chat 与 Responses 以及 Anthropic Messages 端点，报告 TTFT、每秒请求数与 token 数，并监控压测机自身的 CPU、内存与网络。比 CLI 部署更重（后端、MySQL、VictoriaMetrics），其指标未经独立验证（v1.13.0，2026-08-25）。
@@ -907,7 +907,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 
 - [Artificial Analysis 性能方法论](https://artificialanalysis.ai/methodology/performance-benchmarking) — 公开自身方法的托管基准（v3.0.0，2026-11-03）：每 6 小时测输出速度、TTFT 与端点错误率，覆盖 1k、10k、100k token 输入，取五天平均。它从 Google Cloud Run us-central1 发起，TTFT 含该网络路径，短时故障会被平滑掉；测的是各提供方端点，不是网关。
 - [OpenRouter 提供方端点 API](https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model) — 公开每个模型在 OpenRouter 上各提供方端点的 5 分钟、30 分钟、1 天可用率，以及 30 分钟延迟与吞吐分位数。可用率定义为「至少 80% 的尝试成功的分钟」所占比例（只计尝试数不少于 10 次的分钟，限流与调用方导致的失败不计入）；反映的是 OpenRouter 自己的路由流量，2026-11-30 实测部分端点的延迟字段为 null。
-- [LiteLLM 健康检查](https://docs.litellm.ai/docs/proxy/health) <!--s:BerriAI/litellm-->⭐ 65.1k<!--/s--> — 提供存活、就绪与逐部署模型健康端点，另有可选的后台探测（默认间隔 300 秒），可把失败的部署移出路由；litellm/enterprise 之外为 MIT。它只能从网关自身的网络位置探测，不是客户路径上的检查（v1.111.1，2026-11-29）。
+- [LiteLLM 健康检查](https://docs.litellm.ai/docs/proxy/health) <!--s:BerriAI/litellm-->⭐ 65.2k<!--/s--> — 提供存活、就绪与逐部署模型健康端点，另有可选的后台探测（默认间隔 300 秒），可把失败的部署移出路由；litellm/enterprise 之外为 MIT。它只能从网关自身的网络位置探测，不是客户路径上的检查（v1.111.1，2026-11-29）。
 - [Uptime Kuma](https://github.com/louislam/uptime-kuma) <!--s:louislam/uptime-kuma-->⭐ 95.6k<!--/s--> — MIT 的自托管监控，其 HTTP（方法、请求头、请求体）、JSON 查询与 Push 检查都能指向 chat-completions 端点。没有 LLM 专用监控类型，TTFT 与每秒 token 数需要外部脚本通过 Push 上报（v2.5.12，2026-11-17）。
 - [Claude 状态页](https://status.claude.com) — Anthropic 的 Statuspage，提供 JSON API（`/api/v2/summary.json`、`/api/v2/incidents.json`），可作为与自家拨测并列的参照序列。由厂商自己运营，只到组件粒度，不分模型或地区（已核对的最新事件：2026-11-27）。
 - [llmstatus.io](https://llmstatus.io/methodology) <!--s:llmstatus/llmstatus-->⭐ 3<!--/s--> — 公开状态板，用自己的付费账号探测各 AI 提供方，并公布检测与失败分类规则；代码为 Apache-2.0（[仓库](https://github.com/llmstatus/llmstatus)），数据另有单独的许可。线上方法页列出 7 个探测点，而仓库的 METHODOLOGY.md（main 最后提交于 2026-08-28）写的是单个新加坡节点；运营方 SoxAI.io 团队同时售卖 API 网关（[soxai.io](https://soxai.io)）。
@@ -916,7 +916,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 ### 协议保真与一致性
 
 - [MCP Conformance Test Framework](https://github.com/modelcontextprotocol/conformance) <!--s:modelcontextprotocol/conformance-->⭐ 157<!--/s--> — 官方的 MCP 服务端/客户端场景套件，还会按 wire schema 校验每条 JSON-RPC 消息，带按规范修订划分的要求集与供 CI 用的预期失败基线（Apache-2.0，较早的贡献为 MIT）。一次只测一个服务端或客户端，没有网关感知模式；最近一次打 tag 的发布（v0.1.16）是 2026-03-27，多数人直接用 main。
-- [Kimi Vendor Verifier](https://github.com/MoonshotAI/kimi-vendor-verifier) <!--s:MoonshotAI/kimi-vendor-verifier-->⭐ 221<!--/s--> — MIT，由 Moonshot AI 厂商自测：用 pytest 检查 chat-completions 契约（参数约束、流式与非流式下按 JSON schema 校验工具调用参数、畸形工具调用请求应返回 HTTP 400、`prompt_tokens` 与预期常量比对），另含准确率基准。阈值针对 Kimi 模型；官方博客称完整流程在两台 8 卡 H20 服务器上约需 15 小时（最近推送 2026-11-26）。
+- [Kimi Vendor Verifier](https://github.com/MoonshotAI/kimi-vendor-verifier) <!--s:MoonshotAI/kimi-vendor-verifier-->⭐ 223<!--/s--> — MIT，由 Moonshot AI 厂商自测：用 pytest 检查 chat-completions 契约（参数约束、流式与非流式下按 JSON schema 校验工具调用参数、畸形工具调用请求应返回 HTTP 400、`prompt_tokens` 与预期常量比对），另含准确率基准。阈值针对 Kimi 模型；官方博客称完整流程在两台 8 卡 H20 服务器上约需 15 小时（最近推送 2026-11-26）。
 - [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) <!--s:ShishirPatil/gorilla-->⭐ 13.1k<!--/s--> — Apache-2.0 的可执行函数调用基准，用 AST 匹配或状态检查打分而非 LLM 裁判，分原生与 prompt 两种模式，可指向 OpenAI 兼容端点。它评的是模型而不是网关，所以网关的影响只体现为同一模型、同一模式下直连与经网关两次运行的差距（榜单最后更新 2026-04-12）。
 - [AI Gateway Testkit](https://github.com/trungdlp/ai-gateway-testkit) <!--s:trungdlp/ai-gateway-testkit-->⭐ 3<!--/s--> — Apache-2.0 的 Go CLI，对 OpenAI Responses 与 Anthropic Messages 网关运行带版本的兼容性 profile，给出 PASS、FAIL 或 INDETERMINATE 判定、永久断言 ID，以及逐断言的运行对比。profile 都是非流式，SSE 事件顺序要另用工具；项目较新（创建于 2026-08-27，暂无 tag 发布）。
 - [gatewayproof](https://github.com/jayblast-spec/gatewayproof) <!--s:jayblast-spec/gatewayproof-->⭐ 1<!--/s--> — MIT 套件，让请求经 OpenAI 兼容网关到达脚本化的 mock 上游，再与已知的真值比对：流式保真、usage、成本、并发流隔离与流中途错误。需要能把网关的上游指向该 mock，因此适用于自托管与预发网关，不适用于封闭中转；仅支持 chat completions（创建于 2026-09-15）。
@@ -943,7 +943,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [Promptfoo](https://github.com/promptfoo/promptfoo) <!--s:promptfoo/promptfoo-->⭐ 28.5k<!--/s--> — MIT 的评测与红队 CLI/库，可通过 base URL 环境变量指向任意 OpenAI 兼容网关（v0.126.0，2026-11-18）。项目于 2026-03-09 宣布加入 OpenAI 并保持 MIT；红队攻击输入默认由 Promptfoo 的远程服务生成，除非设置 `PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`，文档提醒这样生成的攻击质量较低。
 - [Giskard](https://github.com/Giskard-AI/giskard-oss) <!--s:Giskard-AI/giskard-oss-->⭐ 6k<!--/s--> — Apache-2.0 的 Python 库（v3：giskard-checks 与 giskard-scan），用于评测与漏洞扫描，覆盖提示注入、越狱与有害内容；扫描目标是一个 Python callable，所以测网关要写一个小适配函数去调用它的 OpenAI 兼容 URL。v3 是重写版，v2 不再积极维护；扫描结果取决于生成攻击和评判输出的那个 LLM（giskard-scan v1.0.2，2026-11-16）。
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) <!--s:snyk/agent-scan-->⭐ 3.4k<!--/s--> — Apache-2.0 扫描器（GitHub 会把原 Invariant Labs 的 mcp-scan 仓库重定向到这里），发现机器或配置里的 MCP 服务器与 agent skill，并标出其描述中的提示注入、敏感数据处理与恶意载荷；把远程 MCP 网关列为一个服务器即可扫描它。它检查的是 MCP 元数据而不是聊天流量，需要 SNYK_TOKEN（免费档有每日额度），且会启动 stdio 服务器，应在沙箱里运行（v0.7.1，2026-11-24）。
-- [Cisco MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner) <!--s:cisco-ai-defense/mcp-scanner-->⭐ 1.1k<!--/s--> — Apache-2.0 的 MCP 服务器、工具、prompt 与资源扫描器，组合 YARA 规则、LLM 分析与 Cisco AI Defense API，可作 CLI、SDK 或 REST 服务，也能在 CI 中离线运行。LLM 与 Cisco 引擎需要各自的凭证，YARA 引擎只匹配已知模式，检查的是服务器定义而不是网关对实时流量做了什么（v4.8.7，2026-10-20）。
+- [Cisco MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner) <!--s:cisco-ai-defense/mcp-scanner-->⭐ 1.2k<!--/s--> — Apache-2.0 的 MCP 服务器、工具、prompt 与资源扫描器，组合 YARA 规则、LLM 分析与 Cisco AI Defense API，可作 CLI、SDK 或 REST 服务，也能在 CI 中离线运行。LLM 与 Cisco 引擎需要各自的凭证，YARA 引擎只匹配已知模式，检查的是服务器定义而不是网关对实时流量做了什么（v4.8.7，2026-10-20）。
 - [CacheProbe](https://github.com/Ryan5453/cacheprobe) <!--s:Ryan5453/cacheprobe-->⭐ 1<!--/s--> — MIT 的计时侧信道测试工具，来自 Fahey（[arXiv:2605.30613](https://arxiv.org/abs/2605.30613)，2026-05-28，SAGAI '26），检查网关共用的上游凭证是否让不同账号之间泄露 prompt 缓存命中；论文发现三家提供方在 OpenRouter 默认模式下存在共享，直连 API 或 BYOK 则相互隔离，各提供方的效应大小不同。只有一位作者、只研究了一个网关，计时受负载影响，且它测的是隔离性而不是计费（最近推送 2026-11-04）。
 
 ## 📊 评测速递
@@ -1050,18 +1050,18 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 ## 🚀 最新版本发布（自动更新）
 
 <!-- RELEASES:START -->
-- 2026-12-16 · [caozhiyuan/copilot-api v2.10.27](https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.27) — v2.10.27
-- 2026-12-16 · [tashfeenahmed/freellmapi v0.16.74](https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.74) — v0.16.74
-- 2026-12-16 · [api7/aisix v1.14.0](https://github.com/api7/aisix/releases/tag/v1.14.0) — v1.14.0 — Chat through the Responses API, reasoning continuity, and object ow...
-- 2026-12-16 · [askalf/dario v6.31.1](https://github.com/askalf/dario/releases/tag/v6.31.1) — v6.31.1
-- 2026-12-16 · [yinxulai/osw v1.3.4](https://github.com/yinxulai/osw/releases/tag/v1.3.4) — OSW v1.3.4
-- 2026-12-16 · [router-for-me/CLIProxyAPI v8.1.28](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.28) — v8.1.28
-- 2026-12-16 · [Torvanis/janus v2026.12.1](https://github.com/Torvanis/janus/releases/tag/v2026.12.1) — Janus 2026.12.1
-- 2026-12-15 · [mnfst/manifest manifest@6.33.0](https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.33.0) — manifest v6.33.0
-- 2026-12-15 · [NadirRouter/NadirClaw v0.26.3](https://github.com/NadirRouter/NadirClaw/releases/tag/v0.26.3) — NadirClaw 0.26.3: Gemini thinking tokens counted; README without unmeasured p...
-- 2026-12-15 · [pomerium/pomerium v0.34.4](https://github.com/pomerium/pomerium/releases/tag/v0.34.4) — v0.34.4
-- 2026-12-15 · [lidge-jun/opencodex v2.100.27](https://github.com/lidge-jun/opencodex/releases/tag/v2.100.27) — v2.100.27
-- 2026-12-15 · [mozilla-ai/otari v0.76.0](https://github.com/mozilla-ai/otari/releases/tag/v0.76.0) — v0.76.0
+- 2026-12-17 · [labring/aiproxy v0.8.9](https://github.com/labring/aiproxy/releases/tag/v0.8.9) — Version 0.8.9
+- 2026-12-17 · [askalf/dario v6.31.6](https://github.com/askalf/dario/releases/tag/v6.31.6) — v6.31.6
+- 2026-12-17 · [oomol-lab/open-connector v1.12.1](https://github.com/oomol-lab/open-connector/releases/tag/v1.12.1) — v1.12.1
+- 2026-12-17 · [BlockRunAI/ClawRouter v0.12.354](https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.354) — v0.12.354 — spend limits count every paid call
+- 2026-12-17 · [yinxulai/osw v1.3.5](https://github.com/yinxulai/osw/releases/tag/v1.3.5) — OSW v1.3.5
+- 2026-12-16 · [tashfeenahmed/freellmapi v0.16.75](https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.75) — v0.16.75
+- 2026-12-16 · [maximhq/bifrost framework/v1.17.1](https://github.com/maximhq/bifrost/releases/tag/framework/v1.17.1) — Framework v1.17.1
+- 2026-12-16 · [BerriAI/litellm v1.114.0](https://github.com/BerriAI/litellm/releases/tag/v1.114.0) — v1.114.0
+- 2026-12-16 · [logicplanes/kaeso v0.10.2](https://github.com/logicplanes/kaeso/releases/tag/v0.10.2) — Kaeso 0.10.2
+- 2026-12-16 · [ENTERPILOT/GoModel v0.2.14](https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14) — v0.2.14
+- 2026-12-16 · [1mcp-app/agent v0.41.0](https://github.com/1mcp-app/agent/releases/tag/v0.41.0) — Release v0.41.0
+- 2026-12-16 · [lightseekorg/smg v1.17.0](https://github.com/smg-project/smg/releases/tag/v1.17.0) — v1.17.0
 <!-- RELEASES:END -->
 
 ## 📚 必读精选

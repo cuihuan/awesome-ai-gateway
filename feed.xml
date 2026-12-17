@@ -5,8 +5,99 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-16T12:59:59Z</updated>
+  <updated>2026-12-17T08:18:19Z</updated>
   <author><name>Awesome AI Gateway</name></author>
+  <entry>
+    <title>labring/aiproxy v0.8.9</title>
+    <link href="https://github.com/labring/aiproxy/releases/tag/v0.8.9" />
+    <id>https://github.com/labring/aiproxy/releases/tag/v0.8.9</id>
+    <updated>2026-12-17T08:18:19Z</updated>
+    <summary>labring/aiproxy released Version 0.8.9.</summary>
+  </entry>
+  <entry>
+    <title>askalf/dario v6.31.6</title>
+    <link href="https://github.com/askalf/dario/releases/tag/v6.31.6" />
+    <id>https://github.com/askalf/dario/releases/tag/v6.31.6</id>
+    <updated>2026-12-17T06:38:23Z</updated>
+    <summary>askalf/dario released v6.31.6.</summary>
+  </entry>
+  <entry>
+    <title>oomol-lab/open-connector v1.12.1</title>
+    <link href="https://github.com/oomol-lab/open-connector/releases/tag/v1.12.1" />
+    <id>https://github.com/oomol-lab/open-connector/releases/tag/v1.12.1</id>
+    <updated>2026-12-17T05:30:40Z</updated>
+    <summary>oomol-lab/open-connector released v1.12.1.</summary>
+  </entry>
+  <entry>
+    <title>BlockRunAI/ClawRouter v0.12.354</title>
+    <link href="https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.354" />
+    <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.354</id>
+    <updated>2026-12-17T04:32:00Z</updated>
+    <summary>BlockRunAI/ClawRouter released v0.12.354 — spend limits count every paid call.</summary>
+  </entry>
+  <entry>
+    <title>yinxulai/osw v1.3.5</title>
+    <link href="https://github.com/yinxulai/osw/releases/tag/v1.3.5" />
+    <id>https://github.com/yinxulai/osw/releases/tag/v1.3.5</id>
+    <updated>2026-12-17T02:20:36Z</updated>
+    <summary>yinxulai/osw released OSW v1.3.5.</summary>
+  </entry>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.75</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.75" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.75</id>
+    <updated>2026-12-16T23:23:46Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.75.</summary>
+  </entry>
+  <entry>
+    <title>maximhq/bifrost framework/v1.17.1</title>
+    <link href="https://github.com/maximhq/bifrost/releases/tag/framework/v1.17.1" />
+    <id>https://github.com/maximhq/bifrost/releases/tag/framework/v1.17.1</id>
+    <updated>2026-12-16T20:53:14Z</updated>
+    <summary>maximhq/bifrost released Framework v1.17.1.</summary>
+  </entry>
+  <entry>
+    <title>BerriAI/litellm v1.114.0</title>
+    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.114.0" />
+    <id>https://github.com/BerriAI/litellm/releases/tag/v1.114.0</id>
+    <updated>2026-12-16T19:32:16Z</updated>
+    <summary>BerriAI/litellm released v1.114.0.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.10.2</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.2" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.2</id>
+    <updated>2026-12-16T18:46:40Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.10.2.</summary>
+  </entry>
+  <entry>
+    <title>ENTERPILOT/GoModel v0.2.14</title>
+    <link href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14" />
+    <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14</id>
+    <updated>2026-12-16T16:09:58Z</updated>
+    <summary>ENTERPILOT/GoModel released v0.2.14.</summary>
+  </entry>
+  <entry>
+    <title>1mcp-app/agent v0.41.0</title>
+    <link href="https://github.com/1mcp-app/agent/releases/tag/v0.41.0" />
+    <id>https://github.com/1mcp-app/agent/releases/tag/v0.41.0</id>
+    <updated>2026-12-16T15:47:30Z</updated>
+    <summary>1mcp-app/agent released Release v0.41.0.</summary>
+  </entry>
+  <entry>
+    <title>lightseekorg/smg v1.17.0</title>
+    <link href="https://github.com/smg-project/smg/releases/tag/v1.17.0" />
+    <id>https://github.com/smg-project/smg/releases/tag/v1.17.0</id>
+    <updated>2026-12-16T15:15:47Z</updated>
+    <summary>lightseekorg/smg released v1.17.0.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.29</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.29" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.29</id>
+    <updated>2026-12-16T13:48:53Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.29.</summary>
+  </entry>
   <entry>
     <title>caozhiyuan/copilot-api v2.10.27</title>
     <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.27" />
@@ -15,39 +106,11 @@
     <summary>caozhiyuan/copilot-api released v2.10.27.</summary>
   </entry>
   <entry>
-    <title>tashfeenahmed/freellmapi v0.16.74</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.74" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.74</id>
-    <updated>2026-12-16T09:58:04Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.74.</summary>
-  </entry>
-  <entry>
     <title>api7/aisix v1.14.0</title>
     <link href="https://github.com/api7/aisix/releases/tag/v1.14.0" />
     <id>https://github.com/api7/aisix/releases/tag/v1.14.0</id>
     <updated>2026-12-16T09:18:49Z</updated>
     <summary>api7/aisix released v1.14.0 — Chat through the Responses API, reasoning continuity, and object ownership.</summary>
-  </entry>
-  <entry>
-    <title>askalf/dario v6.31.1</title>
-    <link href="https://github.com/askalf/dario/releases/tag/v6.31.1" />
-    <id>https://github.com/askalf/dario/releases/tag/v6.31.1</id>
-    <updated>2026-12-16T07:48:30Z</updated>
-    <summary>askalf/dario released v6.31.1.</summary>
-  </entry>
-  <entry>
-    <title>yinxulai/osw v1.3.4</title>
-    <link href="https://github.com/yinxulai/osw/releases/tag/v1.3.4" />
-    <id>https://github.com/yinxulai/osw/releases/tag/v1.3.4</id>
-    <updated>2026-12-16T06:06:41Z</updated>
-    <summary>yinxulai/osw released OSW v1.3.4.</summary>
-  </entry>
-  <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.28</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.28" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.28</id>
-    <updated>2026-12-16T02:24:30Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.28.</summary>
   </entry>
   <entry>
     <title>Torvanis/janus v2026.12.1</title>
@@ -106,13 +169,6 @@
     <summary>NeuralTrust/TrustGate released v1.7.0 (from v1.6.1).</summary>
   </entry>
   <entry>
-    <title>logicplanes/kaeso v0.10.1</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.1" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.1</id>
-    <updated>2026-12-15T12:24:25Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.10.1.</summary>
-  </entry>
-  <entry>
     <title>seakee/CPA-Manager-Plus v1.14.14</title>
     <link href="https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.14" />
     <id>https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.14</id>
@@ -120,39 +176,11 @@
     <summary>seakee/CPA-Manager-Plus released v1.14.14.</summary>
   </entry>
   <entry>
-    <title>oomol-lab/open-connector v1.12.0</title>
-    <link href="https://github.com/oomol-lab/open-connector/releases/tag/v1.12.0" />
-    <id>https://github.com/oomol-lab/open-connector/releases/tag/v1.12.0</id>
-    <updated>2026-12-15T06:06:41Z</updated>
-    <summary>oomol-lab/open-connector released v1.12.0.</summary>
-  </entry>
-  <entry>
-    <title>labring/aiproxy v0.8.8</title>
-    <link href="https://github.com/labring/aiproxy/releases/tag/v0.8.8" />
-    <id>https://github.com/labring/aiproxy/releases/tag/v0.8.8</id>
-    <updated>2026-12-15T05:24:59Z</updated>
-    <summary>labring/aiproxy released Version 0.8.8.</summary>
-  </entry>
-  <entry>
-    <title>BerriAI/litellm v1.113.5</title>
-    <link href="https://github.com/BerriAI/litellm/releases/tag/v1.113.5" />
-    <id>https://github.com/BerriAI/litellm/releases/tag/v1.113.5</id>
-    <updated>2026-12-15T04:05:24Z</updated>
-    <summary>BerriAI/litellm released v1.113.5.</summary>
-  </entry>
-  <entry>
     <title>stacklok/toolhive v0.80.0</title>
     <link href="https://github.com/stacklok/toolhive/releases/tag/v0.80.0" />
     <id>https://github.com/stacklok/toolhive/releases/tag/v0.80.0</id>
     <updated>2026-12-14T18:16:17Z</updated>
     <summary>stacklok/toolhive released v0.80.0.</summary>
-  </entry>
-  <entry>
-    <title>ENTERPILOT/GoModel v0.2.13</title>
-    <link href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.13" />
-    <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.13</id>
-    <updated>2026-12-14T17:08:17Z</updated>
-    <summary>ENTERPILOT/GoModel released v0.2.13.</summary>
   </entry>
   <entry>
     <title>ascending-llc/jarvis-registry asc0.6.0</title>
@@ -169,25 +197,11 @@
     <summary>Mattbusel/tokio-prompt-orchestrator released tokio-prompt-orchestrator v3.1.0.</summary>
   </entry>
   <entry>
-    <title>lightseekorg/smg v1.16.0</title>
-    <link href="https://github.com/smg-project/smg/releases/tag/v1.16.0" />
-    <id>https://github.com/smg-project/smg/releases/tag/v1.16.0</id>
-    <updated>2026-12-14T14:14:15Z</updated>
-    <summary>lightseekorg/smg released v1.16.0.</summary>
-  </entry>
-  <entry>
     <title>theopenco/llmgateway v1.30.0</title>
     <link href="https://github.com/theopenco/llmgateway/releases/tag/v1.30.0" />
     <id>https://github.com/theopenco/llmgateway/releases/tag/v1.30.0</id>
     <updated>2026-12-14T09:18:01Z</updated>
     <summary>theopenco/llmgateway released v1.30.0.</summary>
-  </entry>
-  <entry>
-    <title>BlockRunAI/ClawRouter v0.12.353</title>
-    <link href="https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.353" />
-    <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.353</id>
-    <updated>2026-12-13T22:36:30Z</updated>
-    <summary>BlockRunAI/ClawRouter released v0.12.353 — a hang-up and resend pays once.</summary>
   </entry>
   <entry>
     <title>looplj/axonhub v1.0.0-rc.6</title>
@@ -202,19 +216,5 @@
     <id>https://github.com/shihabshahrier/freelm/releases/tag/v0.7.2</id>
     <updated>2026-12-13T02:06:20Z</updated>
     <summary>shihabshahrier/freelm released v0.7.2: freelm doctor runs its checks side by side.</summary>
-  </entry>
-  <entry>
-    <title>LeenHawk/gproxy v4.3.5</title>
-    <link href="https://github.com/LeenHawk/gproxy/releases/tag/v4.3.5" />
-    <id>https://github.com/LeenHawk/gproxy/releases/tag/v4.3.5</id>
-    <updated>2026-12-13T01:58:21Z</updated>
-    <summary>LeenHawk/gproxy released gproxy v4.3.5.</summary>
-  </entry>
-  <entry>
-    <title>vayungodara/cliproxy-rs v0.4.7</title>
-    <link href="https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.7" />
-    <id>https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.7</id>
-    <updated>2026-12-12T20:46:14Z</updated>
-    <summary>vayungodara/cliproxy-rs released v0.4.7.</summary>
   </entry>
 </feed>
