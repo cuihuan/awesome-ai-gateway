@@ -508,6 +508,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Bella OpenAPI](https://github.com/LianjiaTech/bella-openapi) <!--s:LianjiaTech/bella-openapi-->⭐ 242<!--/s--> — 链家/贝壳出品的 MIT 网关，能力不止对话补全:文本向量化、语音识别、语音合成与文生图/图生图统一在一个 API 后面，并集成计费、限流与资源管理。其差异点是来路——这些能力出自一家大型企业自己的生产技术栈。
 - [AI Proxy](https://github.com/labring/aiproxy) <!--s:labring/aiproxy-->⭐ 576<!--/s--> — Sealos 团队出品的自托管 Go 网关，接受 OpenAI/Claude/Gemini 协议并互转，加上多渠道路由、负载均衡、限流、多租户隔离，以及缓存/联网搜索/推理的插件层。
 - [metapi](https://github.com/cita-777/metapi) <!--s:cita-777/metapi-->⭐ 3.4k<!--/s--> — 自托管的「中转之中转」：把你在 new-api/one-api/OneHub/DoneHub/Veloera/AnyRouter/sub2api 上的账号聚合成一个 key，按成本/余额/利用率加权智能路由，带渠道冷却重试、模型自动发现与 OpenAI⇄Claude 互转（TypeScript，MIT）。仅为路由软件——请自行核验它指向的上游中转。
+- [AI Panel](https://github.com/ai-dashboad/ai-panel) <!--s:ai-dashboad/ai-panel-->⭐ 2<!--/s--> — MIT 协议的自托管网关，Go（Kratos）+ React 控制台：一个 OpenAI/Anthropic 兼容端点接入 OpenAI、Anthropic、Gemini、DeepSeek 等，内置按 token 计费、用户配额、故障切换和用量统计。
 - [Volcengine AI Gateway](https://www.volcengine.com/docs/6569/1356167) — 火山引擎（字节）云 AI 网关：豆包 + 第三方模型的统一接入、路由与治理。
 - [AIWave](https://aiwave.live/) — 专做国产模型路由的托管 OpenAI 兼容网关:九个厂商家族（DeepSeek、GLM、Kimi、文心、MiniMax、通义、豆包、阶跃、MiMo）收口到一个 Key，并统一用**美元**余额结算——这一点反而是它的特殊之处，本节的国产面板几乎都以人民币结算。公开带日期的价目表（标准 x1 / VIP x0.9），并给出逐请求扣费流水，拆分新增输入、缓存命中输入与输出，账单可以逐行对平。**新增且未经核实**（自荐）——投产前请先用 [canary_check.py](scripts/canary_check.py) 核实模型保真度。
 
