@@ -351,6 +351,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [Shenme API](https://shenmeai.vip) - Hosted OpenAI-compatible relay (API base `https://shenmeai.vip/v1`, running new-api) centred on image and video generation alongside a small set of LLMs; its public site lists the model catalog with per-model RMB pricing, and integration docs are at [shenmeai.vip/api-docs](https://shenmeai.vip/api-docs). **New & unverified** (operator-submitted); the operator says the domain was registered on 2026-11-21 (not checked here), its About page says it aggregates unnamed upstream channels and claims no official partnership with model providers, and upstream identity, model fidelity and billing are not independently tested. (Source reviewed 2026-12-02; [documentation](https://shenmeai.vip/api-docs)).
 
 
+- [QCode](https://qcode.cc) - Independent API service exposing Anthropic Messages and OpenAI-compatible endpoints for AI coding tools (Claude Code, Codex CLI, Cursor, Cline), with personal 30-day plans from $9 and 7-day pay-as-you-go packs from $4. **New & unverified** (operator-submitted); model fidelity, uptime and billing have not been independently tested. ([Docs](https://docs.qcode.cc), [Pricing](https://qcode.cc/en/models), submitted 2026-12-18).
 </details>
 
 > 💡 Squeeze more from any gateway: enable **semantic caching** (Bifrost, Zuplo; Kong's `ai-semantic-cache` is Enterprise), set **spend limits** (Cloudflare, Zuplo, Pydantic/Logfire), and route easy prompts to cheap models (see Smart routing).
