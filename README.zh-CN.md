@@ -429,6 +429,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Lazu](https://github.com/lazu-ai/lazu) <!--s:lazu-ai/lazu-->⭐ 172<!--/s--> — Go 网关与控制台（AGPL-3.0，源自 new-api），原生支持 OpenAI Chat Completions 与 Responses、Anthropic Messages 及 Gemini 格式；仅在无损时才做跨协议转换，否则返回 400 并指明不支持的功能。提供按优先级与权重的渠道路由、会话亲和、按 Key 预算及逐请求用量记录。自托管使用你自己的上游账号，但代码还内置了面向第三方订阅池的“agent 通道”，运营方的托管服务 lazu.ai 在其文档中说明该通道通过官方客户端而非官方 API 提供服务。⚠️ 订阅池访问存在违反厂商服务条款及封号风险，本清单不收录也不背书。厂商提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-11-30；[FAQ](https://lazu.ai/faq)）。
 - [Enterplace](https://github.com/eliransu/enterplace) <!--s:eliransu/enterplace-->⭐ 46<!--/s--> — Rust 网关（单个二进制或容器镜像；`enterprise/` 目录为商业许可，其余部分 MIT），为编码 Agent、应用和 MCP 客户端提供 OpenAI、Anthropic、Gemini 兼容端点：每个调用者独立密钥、按人和按团队预算、护栏、厂商重试与回退，以及在转发前写入的哈希链审计日志。透传模式会把调用者自己的 Claude 或 ChatGPT 订阅登录原样转发，这可能违反厂商条款，请权衡封号风险。厂商提交；仓库创建于 2026-11-15，治理控制依据文档，未经独立测试。（来源核对于 2026-11-30）。
 - [llm-fallback-proxy](https://github.com/zhaoxinxin463169493-sketch/llm-fallback-proxy) <!--s:zhaoxinxin463169493-sketch/llm-fallback-proxy-->⭐ 0<!--/s--> — 零依赖 Node.js 代理（MIT），遇到 429、500、502、503、504（可配置）、超时或网络错误时，把请求改发到第二家 OpenAI 兼容供应商，并可为回退请求重映射模型名。流式响应开始后若失败不会重放，也不含缓存、鉴权层或仪表盘。仅在设置 `FALLBACK_KEY` 时才会回退，默认回退端点是项目维护者自己维护的中转服务（可通过 `FALLBACK_BASE` 改用其他供应商）。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-11-30）。
+- [Voidwall](https://github.com/adaqus/voidwall) <!--s:adaqus/voidwall-->⭐ 10<!--/s--> — Apache-2.0 许可的 Rust 反向代理：部署在模型 API 之前，使用规则与本地 ONNX 分类器检查请求和响应，发现提示词注入、个人信息或密钥即拦截；检查请求之前，先解码其中的 base64、十六进制、百分号编码与 HTML 实体。
 
 
 ## 🏢 企业合规
