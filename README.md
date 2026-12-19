@@ -689,6 +689,7 @@ _Pain point: "Routing to self-hosted models (vLLM/Ollama) inside the cluster, GP
 ### 🖥️ Local desktop gateways
 
 - [OSW (One Switch)](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> - Local desktop gateway for the OpenAI-/Anthropic-compatible channels you already have keys for, with priority failover, request logs and rewrite rules. **Source-available under PolyForm Noncommercial 1.0.0, not OSI open source**; commercial use needs a separate license. (Source reviewed 2026-10-22).
+- [keyless-agent](https://github.com/yashgupta-11/keyless-agent) <!--s:yashgupta-11/keyless-agent-->⭐ 0<!--/s--> - Local HTTPS proxy (Apache-2.0, TypeScript, npm) for coding agents: the agent runs in a sandbox with placeholder API keys, and the proxy inserts the real keys from an encrypted vault only for each key's scoped hosts, also scrubbing them from responses; a cleaner removes keys already leaked into agent files. macOS tested, Linux experimental, Windows unsupported. **Operator-submitted.**
 
 ## Quick comparison
 
