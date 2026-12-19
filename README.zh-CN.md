@@ -247,7 +247,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 5<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（99 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（100 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Appmo](https://appmo.com/llm-api) — 托管的 OpenAI 兼容 API，一个密钥访问多个模型；`model: appmo/auto` 会把每个请求路由到达到质量门槛的最便宜模型。预付额度，按 token 计费。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-29；[文档](https://appmo.com/llm-api)）。
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -348,6 +348,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Straitly](https://straitly.ai) — 托管 OpenAI 兼容网关：一个密钥、一个 base URL（`https://api.straitly.ai/v1`）接入 Anthropic、OpenAI、Google、xAI、DeepSeek 等实验室的 118 个模型，支持 OpenAI Chat Completions、Responses 与 Anthropic Messages，按 token 从预付额度扣费（最低 $5 起充，无订阅，0 充值手续费；失败请求不计费）；运营方宣称价格最多比各实验室官方价低 20%。**新且未经核实**（运营方提交）；低于官方标价更值得先跑独立验证（见中转避雷观察名单），模型保真度与计费未经独立测试。（来源核对于 2026-12-28；[文档](https://straitly.ai/agents.md)，[定价](https://straitly.ai/pricing)）。
 - [nRouter](https://nrouter.ai) — 托管 OpenAI 兼容网关（`https://api.nrouter.ai/v1`），采用预付额度按服务商标价计费且 0% 平台费（$5 起充，创建首个密钥前需通过 $0 Stripe 银行卡验证），另提供 $20/月可选 BYOK 附加包（含 5 亿 token/月），并具备按密钥预算、故障回退链、护栏与 7 天请求日志。**新且未经核实**（运营方提交）；零加价且零平台费的按量转售无可见毛利空间（见中转避雷观察名单），模型保真度、护栏与计费未经独立测试。（来源核对于 2026-12-28；[定价](https://nrouter.ai/pricing)，[文档](https://nrouter.ai/docs)）。
 - [Heli](https://getheli.ru) — 俄语托管 OpenAI 兼容网关（`https://getheli.ru/v1`），公开目录列出 478 个文本与多媒体模型（[`/models`](https://getheli.ru/models)），面向俄罗斯用户无需 VPN 访问；预付余额以卢布计费，支持俄罗斯银行卡、SBP 或企业/个体户账单充值。**新且未经核实**（运营方提交）；上游来源、模型保真度与计费未经独立测试。（来源核对于 2026-12-28）。
+- [GetAPI](https://getapi.pro) — 托管多模型 API 网关（`api.getapi.pro`），统一美元预付费余额下提供原生 OpenAI Chat Completions / Responses、Anthropic Messages（保留 Prompt Caching 与 Extended Thinking）与 Gemini GenerateContent 接口，并支持异步图像与视频生成。公开模型目录与按规格美元计费表见 [getapi.pro/models](https://getapi.pro/models) 与 [`/api/public/catalog`](https://getapi.pro/api/public/catalog)，接入文档见 [getapi.pro/docs/quickstart](https://getapi.pro/docs/quickstart)，MIT 开源校验脚本与示例仓库见 [getapi-pro](https://github.com/getapi-pro)。**新且未经核实**（运营方提交）——投入生产前建议先用 canary_check.py 核实模型保真度。
 
 
 </details>
