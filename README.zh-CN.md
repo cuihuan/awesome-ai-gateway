@@ -325,7 +325,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AstraPro](https://astrapro.shop) — 俄语托管中转，提供 Claude 与 GPT 模型，余额以卢布预付。其公开的 new-api 价格 JSON（`/api/pricing`）列出 OpenAI 兼容的 `/v1/chat/completions` 与 Anthropic 风格的 `/v1/messages` 端点。**新且未经核实**（运营方提交）；运营方在 [#220](https://github.com/cuihuan/awesome-ai-gateway/issues/220) 中称上游为单一未具名的中转供应商，公开价格低于毛利下限（见观察名单），供应来源、模型保真度及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://astrapro.shop/docs)）。
 - [Shenme API（什么AI）](https://shenmeai.vip) — 托管的 OpenAI 兼容中转（API 基址 `https://shenmeai.vip/v1`，基于 new-api 搭建），以图片与视频生成为主，另有少量大语言模型；其公开站点列出模型目录与按模型的人民币定价，接入文档见 [shenmeai.vip/api-docs](https://shenmeai.vip/api-docs)。**新且未经核实**（运营方提交）；运营方称域名注册于 2026-11-21（本环境未核实），其“关于”页称整合未具名的上游渠道、且不声称与模型厂商有任何官方合作，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-02；[文档](https://shenmeai.vip/api-docs)）。
 
-
+- [Buzz](https://buzzai.cc) - 託管的 OpenAI 相容閘道，一個金鑰即可使用 Claude、GPT、Gemini、DeepSeek 等模型，同時接受 Anthropic Messages 請求，按 token 從預付餘額扣款，價格公開。**新且未經核實**（自行提交）——在生產環境使用前，請先用 canary_check.py 確認模型保真度。（[定價](https://buzzai.cc/models)，2026-12-13 核對）。
 </details>
 
 > 💡 任何网关都能再省一笔：开**语义缓存**（Kong、Bifrost、Zuplo），设**消费上限**（Cloudflare、Zuplo、Pydantic/Logfire），简单请求路由到便宜模型（见[智能路由](#-智能路由与模型选择)）。
@@ -883,6 +883,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Bridge by Wekoya | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-11-30。对话价格以奈拉按每百万 token 报价并随汇率变动；文档说明首个 token 之后的失败会直接返回给调用方，不会重试。 |
 | AstraPro | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 俄语中转；无 Key 时 `/v1/chat/completions` 与 `/v1/messages` 返回 401。其 /about 页给出的价格公式为 Anthropic 官网价 x 85 卢布/美元 x 0.30，而 2026-11-29 的定价页折算更低（按该汇率，Haiku 4.5、Opus 与 Fable 约为 Anthropic 官网价的 0.17×，官网价取自本清单 2026-09-14 的价格快照）。未说明折扣机制；运营方在 #220 中称上游为单一未具名中转，而 /about 称其运行在官方 API 上。条款页仍留有执行方名称与版本日期的未填写占位符。运营方提交；文档核对于 2026-11-30。用前先跑 canary。 |
 | Shenme API（什么AI） | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-12-02。托管的 new-api 部署：其公开的 `/api/status` 与 `/api/pricing` 返回 new-api JSON，无 Key 时 `/v1/models` 返回 401。运营方称域名注册于 2026-11-21（本环境未核实）。其“关于”页称整合上游渠道，但未点名任何上游，也未点名运营主体，并声明不声称与模型厂商有官方合作；其定价接口列出以图片与视频为主的按次人民币价格，部分模型带有“官转”“满血”等运营方自定标签，既无解释也无佐证；本次未将价格与任何官方标价比较。模型是否为真属未决问题——用前先跑 canary。 |
+| Buzz (buzzai.cc) | 性價比優先 | ⚠️ 未驗證——用前自測 | 營運方自行提交；公開文件核對於 2026-12-13。託管閘道，一個金鑰同時提供 OpenAI Chat Completions、Anthropic Messages 與 Gemini 原生格式，按 token 從預付美元餘額扣款；免鑑權的 `/api/pricing` JSON 公開計費表達式與分組倍率。模型保真度與計費未經獨立測試。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
 
