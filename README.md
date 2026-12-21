@@ -456,6 +456,7 @@ _Pain point: "My keys, my infra, no per-token middleman fee."_
 - [Enterplace](https://github.com/eliransu/enterplace) <!--s:eliransu/enterplace-->⭐ 47<!--/s--> - Rust gateway (single binary or container image; MIT outside the commercial-licensed `enterprise/` folder) with OpenAI-, Anthropic- and Gemini-compatible endpoints for coding agents, apps and MCP clients: a personal key per caller, per-person and per-team budgets, guardrails, provider retries and fallbacks, and a hash-chained audit log written before each request is forwarded. A passthrough mode forwards each caller's own Claude or ChatGPT subscription login; that can conflict with provider terms, so weigh account-ban risk. Vendor-submitted; the repository was created 2026-11-15, and the governance controls are documented, not independently tested. (Source reviewed 2026-11-30).
 - [llm-fallback-proxy](https://github.com/zhaoxinxin463169493-sketch/llm-fallback-proxy) <!--s:zhaoxinxin463169493-sketch/llm-fallback-proxy-->⭐ 0<!--/s--> - Zero-dependency Node.js proxy (MIT) that retries a request against a second OpenAI-compatible provider on 429, 500, 502, 503 or 504 (configurable), a timeout or a network error, with an optional model-name remap for the fallback request. A stream that fails after it has started is not replayed, and there is no caching, auth layer or dashboard. The fallback runs only when `FALLBACK_KEY` is set, and its default endpoint is a reseller maintained by the project's own maintainer (set `FALLBACK_BASE` to use another provider). Maintainer-submitted; source-documented, not runtime-tested here. (Source reviewed 2026-11-30).
 
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 145<!--/s--> - Local LLM API gateway (Go; GPL-3.0 client, AGPL-3.0 server) with an open-source desktop client and open-core server: one endpoint across multiple provider channels, with smart routing, session stickiness, cost optimization and full-chain observability; API keys stay in the local keychain.
 
 ## 🏢 Enterprise & compliance
 
@@ -689,6 +690,7 @@ _Pain point: "Routing to self-hosted models (vLLM/Ollama) inside the cluster, GP
 ### 🖥️ Local desktop gateways
 
 - [OSW (One Switch)](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> - Local desktop gateway for the OpenAI-/Anthropic-compatible channels you already have keys for, with priority failover, request logs and rewrite rules. **Source-available under PolyForm Noncommercial 1.0.0, not OSI open source**; commercial use needs a separate license. (Source reviewed 2026-10-22).
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 145<!--/s--> - Local LLM API gateway (Go; GPL-3.0 client, AGPL-3.0 server) with an open-source desktop client and open-core server: one endpoint across multiple provider channels, with smart routing, session stickiness, cost optimization and full-chain observability; API keys stay in the local keychain.
 
 ## Quick comparison
 

@@ -430,6 +430,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Enterplace](https://github.com/eliransu/enterplace) <!--s:eliransu/enterplace-->⭐ 47<!--/s--> — Rust 网关（单个二进制或容器镜像；`enterprise/` 目录为商业许可，其余部分 MIT），为编码 Agent、应用和 MCP 客户端提供 OpenAI、Anthropic、Gemini 兼容端点：每个调用者独立密钥、按人和按团队预算、护栏、厂商重试与回退，以及在转发前写入的哈希链审计日志。透传模式会把调用者自己的 Claude 或 ChatGPT 订阅登录原样转发，这可能违反厂商条款，请权衡封号风险。厂商提交；仓库创建于 2026-11-15，治理控制依据文档，未经独立测试。（来源核对于 2026-11-30）。
 - [llm-fallback-proxy](https://github.com/zhaoxinxin463169493-sketch/llm-fallback-proxy) <!--s:zhaoxinxin463169493-sketch/llm-fallback-proxy-->⭐ 0<!--/s--> — 零依赖 Node.js 代理（MIT），遇到 429、500、502、503、504（可配置）、超时或网络错误时，把请求改发到第二家 OpenAI 兼容供应商，并可为回退请求重映射模型名。流式响应开始后若失败不会重放，也不含缓存、鉴权层或仪表盘。仅在设置 `FALLBACK_KEY` 时才会回退，默认回退端点是项目维护者自己维护的中转服务（可通过 `FALLBACK_BASE` 改用其他供应商）。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-11-30）。
 
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 145<!--/s--> — 本地大语言模型 API 网关（Go；客户端 GPL-3.0，服务端 AGPL-3.0），开源桌面客户端 + 服务端开放核心：一个端点统一多个服务商渠道，智能路由、会话粘性、成本优化、全链路可观测；API 密钥只存在本地钥匙串。
 
 ## 🏢 企业合规
 
@@ -661,6 +662,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 ### 🖥️ 本地桌面网关
 
 - [OSW（原 One Switch）](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> — 本地桌面网关，将已有密钥的 OpenAI / Anthropic 兼容渠道统一接入，支持优先级故障转移、请求日志和重写规则。**源码可见，采用 PolyForm Noncommercial 1.0.0，非 OSI 开源**；商业使用需另行授权。（来源核对于 2026-10-22）。
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 145<!--/s--> — 本地大语言模型 API 网关（Go；客户端 GPL-3.0，服务端 AGPL-3.0），开源桌面客户端 + 服务端开放核心：一个端点统一多个服务商渠道，智能路由、会话粘性、成本优化、全链路可观测；API 密钥只存在本地钥匙串。
 
 ## 快速对比
 
