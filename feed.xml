@@ -5,8 +5,64 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-20T04:34:08Z</updated>
+  <updated>2026-12-21T08:52:51Z</updated>
   <author><name>Awesome AI Gateway</name></author>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.80</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.80" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.80</id>
+    <updated>2026-12-21T08:52:51Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.80.</summary>
+  </entry>
+  <entry>
+    <title>lidge-jun/opencodex v2.100.30</title>
+    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.30" />
+    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.30</id>
+    <updated>2026-12-21T08:23:06Z</updated>
+    <summary>lidge-jun/opencodex released v2.100.30.</summary>
+  </entry>
+  <entry>
+    <title>mlflow/mlflow v3.19.0</title>
+    <link href="https://github.com/mlflow/mlflow/releases/tag/v3.19.0" />
+    <id>https://github.com/mlflow/mlflow/releases/tag/v3.19.0</id>
+    <updated>2026-12-21T05:24:01Z</updated>
+    <summary>mlflow/mlflow released MLflow 3.19.0.</summary>
+  </entry>
+  <entry>
+    <title>tbphp/gpt-load v2.0.0-rc.72</title>
+    <link href="https://github.com/tbphp/gpt-load/releases/tag/v2.0.0-rc.72" />
+    <id>https://github.com/tbphp/gpt-load/releases/tag/v2.0.0-rc.72</id>
+    <updated>2026-12-21T05:01:08Z</updated>
+    <summary>tbphp/gpt-load released v2.0.0-rc.72.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.10.4</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.4" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.4</id>
+    <updated>2026-12-21T03:15:56Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.10.4.</summary>
+  </entry>
+  <entry>
+    <title>archestra-ai/archestra platform-v1.5.7</title>
+    <link href="https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.7" />
+    <id>https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.7</id>
+    <updated>2026-12-20T23:29:55Z</updated>
+    <summary>archestra-ai/archestra released Archestra Platform v1.5.7.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.33</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.33" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.33</id>
+    <updated>2026-12-20T16:10:12Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.33.</summary>
+  </entry>
+  <entry>
+    <title>LeenHawk/gproxy v4.3.6</title>
+    <link href="https://github.com/LeenHawk/gproxy/releases/tag/v4.3.6" />
+    <id>https://github.com/LeenHawk/gproxy/releases/tag/v4.3.6</id>
+    <updated>2026-12-20T14:02:51Z</updated>
+    <summary>LeenHawk/gproxy released gproxy v4.3.6.</summary>
+  </entry>
   <entry>
     <title>vayungodara/cliproxy-rs v0.4.8</title>
     <link href="https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.8" />
@@ -36,34 +92,6 @@
     <summary>Torvanis/janus released Janus 2026.12.2.</summary>
   </entry>
   <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.32</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.32" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.32</id>
-    <updated>2026-12-19T20:34:44Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.32.</summary>
-  </entry>
-  <entry>
-    <title>archestra-ai/archestra platform-v1.5.6</title>
-    <link href="https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.6" />
-    <id>https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.6</id>
-    <updated>2026-12-19T15:39:42Z</updated>
-    <summary>archestra-ai/archestra released platform: v1.5.6.</summary>
-  </entry>
-  <entry>
-    <title>logicplanes/kaeso v0.10.3</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.3" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.3</id>
-    <updated>2026-12-19T12:25:21Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.10.3.</summary>
-  </entry>
-  <entry>
-    <title>tashfeenahmed/freellmapi v0.16.78</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.78" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.78</id>
-    <updated>2026-12-19T11:11:28Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.78.</summary>
-  </entry>
-  <entry>
     <title>mozilla-ai/otari v0.80.0</title>
     <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.80.0" />
     <id>https://github.com/mozilla-ai/otari/releases/tag/v0.80.0</id>
@@ -83,13 +111,6 @@
     <id>https://github.com/agentic-community/mcp-gateway-registry/releases/tag/1.41.0</id>
     <updated>2026-12-19T04:06:18Z</updated>
     <summary>agentic-community/mcp-gateway-registry released 1.41.0 - Skill Content Refresh Behind a Scan, MCP-Aware Tracing, and Generic Proxy Hardening.</summary>
-  </entry>
-  <entry>
-    <title>lidge-jun/opencodex v2.100.29</title>
-    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.29" />
-    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.29</id>
-    <updated>2026-12-19T02:51:20Z</updated>
-    <summary>lidge-jun/opencodex released v2.100.29.</summary>
   </entry>
   <entry>
     <title>BerriAI/litellm v1.114.2</title>
@@ -148,13 +169,6 @@
     <summary>stacklok/toolhive released v0.81.0.</summary>
   </entry>
   <entry>
-    <title>mlflow/mlflow v3.18.2</title>
-    <link href="https://github.com/mlflow/mlflow/releases/tag/v3.18.2" />
-    <id>https://github.com/mlflow/mlflow/releases/tag/v3.18.2</id>
-    <updated>2026-12-17T17:52:35Z</updated>
-    <summary>mlflow/mlflow released MLflow 3.18.2.</summary>
-  </entry>
-  <entry>
     <title>kgateway-dev/kgateway v2.5.3</title>
     <link href="https://github.com/kgateway-dev/kgateway/releases/tag/v2.5.3" />
     <id>https://github.com/kgateway-dev/kgateway/releases/tag/v2.5.3</id>
@@ -202,19 +216,5 @@
     <id>https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.30</id>
     <updated>2026-12-17T09:22:25Z</updated>
     <summary>Wei-Shaw/sub2api released Sub2API 0.2.30.</summary>
-  </entry>
-  <entry>
-    <title>oomol-lab/open-connector v1.12.1</title>
-    <link href="https://github.com/oomol-lab/open-connector/releases/tag/v1.12.1" />
-    <id>https://github.com/oomol-lab/open-connector/releases/tag/v1.12.1</id>
-    <updated>2026-12-17T05:30:40Z</updated>
-    <summary>oomol-lab/open-connector released v1.12.1.</summary>
-  </entry>
-  <entry>
-    <title>yinxulai/osw v1.3.5</title>
-    <link href="https://github.com/yinxulai/osw/releases/tag/v1.3.5" />
-    <id>https://github.com/yinxulai/osw/releases/tag/v1.3.5</id>
-    <updated>2026-12-17T02:20:36Z</updated>
-    <summary>yinxulai/osw released OSW v1.3.5.</summary>
   </entry>
 </feed>
