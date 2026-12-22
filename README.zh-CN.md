@@ -924,6 +924,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [Claude 状态页](https://status.claude.com) — Anthropic 的 Statuspage，提供 JSON API（`/api/v2/summary.json`、`/api/v2/incidents.json`），可作为与自家拨测并列的参照序列。由厂商自己运营，只到组件粒度，不分模型或地区（已核对的最新事件：2026-11-27）。
 - [llmstatus.io](https://llmstatus.io/methodology) <!--s:llmstatus/llmstatus-->⭐ 3<!--/s--> — 公开状态板，用自己的付费账号探测各 AI 提供方，并公布检测与失败分类规则；代码为 Apache-2.0（[仓库](https://github.com/llmstatus/llmstatus)），数据另有单独的许可。线上方法页列出 7 个探测点，而仓库的 METHODOLOGY.md（main 最后提交于 2026-08-28）写的是单个新加坡节点；运营方 SoxAI.io 团队同时售卖 API 网关（[soxai.io](https://soxai.io)）。
 - [uptime-benchmarks](https://github.com/fastrouter/uptime-benchmarks) <!--s:fastrouter/uptime-benchmarks-->⭐ 0<!--/s--> — FastRouter 厂商自测的脚本与原始 CSV：2026-09-03 经其网关向三个 Claude 模型 ID 发 150 次请求（全部返回 HTTP 200），并从 `usage.provider` 读取实际服务的上游（Bedrock、Vertex 或官方直连）。可借来学习如何归因故障转移，但它只是厂商自测的一个两分钟窗口，且未声明许可。
+- [ModelSpeeds](https://modelspeeds.com/methodology) <!--s:lorem111/modelspeeds-data-->⭐ 0<!--/s--> — 每日同步的目录与快照看板，基于 OpenRouter 目录与 `/endpoints` API 覆盖 18 个提供方的 81 个托管模型（定价、提示缓存费率、上下文长度、13 个免费档），并提供 MIT 许可的 JSON/CSV 导出（[数据仓库](https://github.com/lorem111/modelspeeds-data)）。流式 TTFT 与 tok/s 快照由运营方在单地区发起，2026-12-22 核对时有 22 个新鲜样本（超过 7 天会标为过期，缺失 usage 会标为 `est.`）；它测的是模型端点而非网关开销。
 
 ### 协议保真与一致性
 
