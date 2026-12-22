@@ -5,14 +5,84 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-21T08:52:51Z</updated>
+  <updated>2026-12-22T09:10:27Z</updated>
   <author><name>Awesome AI Gateway</name></author>
   <entry>
-    <title>tashfeenahmed/freellmapi v0.16.80</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.80" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.80</id>
-    <updated>2026-12-21T08:52:51Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.80.</summary>
+    <title>tashfeenahmed/freellmapi v0.16.81</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.81" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.81</id>
+    <updated>2026-12-22T09:10:27Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.81.</summary>
+  </entry>
+  <entry>
+    <title>shihabshahrier/freelm v0.7.4</title>
+    <link href="https://github.com/shihabshahrier/freelm/releases/tag/v0.7.4" />
+    <id>https://github.com/shihabshahrier/freelm/releases/tag/v0.7.4</id>
+    <updated>2026-12-22T03:25:23Z</updated>
+    <summary>shihabshahrier/freelm released v0.7.4: Groq and Cerebras limits, Gemini built-in list.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.10.5</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.5" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.5</id>
+    <updated>2026-12-22T03:14:09Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.10.5.</summary>
+  </entry>
+  <entry>
+    <title>Wei-Shaw/sub2api v0.2.32</title>
+    <link href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.32" />
+    <id>https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.32</id>
+    <updated>2026-12-22T03:05:24Z</updated>
+    <summary>Wei-Shaw/sub2api released Sub2API 0.2.32.</summary>
+  </entry>
+  <entry>
+    <title>respanai/respan-gateway v0.4.0</title>
+    <link href="https://github.com/respanai/respan-gateway/releases/tag/v0.4.0" />
+    <id>https://github.com/respanai/respan-gateway/releases/tag/v0.4.0</id>
+    <updated>2026-12-21T23:40:49Z</updated>
+    <summary>respanai/respan-gateway released v0.4.0.</summary>
+  </entry>
+  <entry>
+    <title>askalf/dario v6.33.3</title>
+    <link href="https://github.com/askalf/dario/releases/tag/v6.33.3" />
+    <id>https://github.com/askalf/dario/releases/tag/v6.33.3</id>
+    <updated>2026-12-21T21:08:43Z</updated>
+    <summary>askalf/dario released v6.33.3.</summary>
+  </entry>
+  <entry>
+    <title>NeuralTrust/TrustGate v1.10.1</title>
+    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.10.1" />
+    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.10.1</id>
+    <updated>2026-12-21T15:14:10Z</updated>
+    <summary>NeuralTrust/TrustGate released v1.10.1 (from v1.10.0).</summary>
+  </entry>
+  <entry>
+    <title>mozilla-ai/otari v0.81.0</title>
+    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.81.0" />
+    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.81.0</id>
+    <updated>2026-12-21T14:53:42Z</updated>
+    <summary>mozilla-ai/otari released v0.81.0.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.35</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.35" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.35</id>
+    <updated>2026-12-21T14:27:23Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.35.</summary>
+  </entry>
+  <entry>
+    <title>caozhiyuan/copilot-api v2.11.0</title>
+    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.11.0" />
+    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.11.0</id>
+    <updated>2026-12-21T13:01:46Z</updated>
+    <summary>caozhiyuan/copilot-api released v2.11.0.</summary>
+  </entry>
+  <entry>
+    <title>theopenco/llmgateway v1.31.0</title>
+    <link href="https://github.com/theopenco/llmgateway/releases/tag/v1.31.0" />
+    <id>https://github.com/theopenco/llmgateway/releases/tag/v1.31.0</id>
+    <updated>2026-12-21T09:14:06Z</updated>
+    <summary>theopenco/llmgateway released v1.31.0.</summary>
   </entry>
   <entry>
     <title>lidge-jun/opencodex v2.100.30</title>
@@ -36,25 +106,11 @@
     <summary>tbphp/gpt-load released v2.0.0-rc.72.</summary>
   </entry>
   <entry>
-    <title>logicplanes/kaeso v0.10.4</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.4" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.4</id>
-    <updated>2026-12-21T03:15:56Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.10.4.</summary>
-  </entry>
-  <entry>
     <title>archestra-ai/archestra platform-v1.5.7</title>
     <link href="https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.7" />
     <id>https://github.com/archestra-ai/archestra/releases/tag/platform-v1.5.7</id>
     <updated>2026-12-20T23:29:55Z</updated>
     <summary>archestra-ai/archestra released Archestra Platform v1.5.7.</summary>
-  </entry>
-  <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.33</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.33" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.33</id>
-    <updated>2026-12-20T16:10:12Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.33.</summary>
   </entry>
   <entry>
     <title>LeenHawk/gproxy v4.3.6</title>
@@ -71,32 +127,11 @@
     <summary>vayungodara/cliproxy-rs released v0.4.8.</summary>
   </entry>
   <entry>
-    <title>caozhiyuan/copilot-api v2.10.30</title>
-    <link href="https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.30" />
-    <id>https://github.com/caozhiyuan/copilot-api/releases/tag/v2.10.30</id>
-    <updated>2026-12-20T04:12:42Z</updated>
-    <summary>caozhiyuan/copilot-api released v2.10.30.</summary>
-  </entry>
-  <entry>
-    <title>askalf/dario v6.33.1</title>
-    <link href="https://github.com/askalf/dario/releases/tag/v6.33.1" />
-    <id>https://github.com/askalf/dario/releases/tag/v6.33.1</id>
-    <updated>2026-12-19T23:48:26Z</updated>
-    <summary>askalf/dario released v6.33.1.</summary>
-  </entry>
-  <entry>
     <title>Torvanis/janus v2026.12.2</title>
     <link href="https://github.com/Torvanis/janus/releases/tag/v2026.12.2" />
     <id>https://github.com/Torvanis/janus/releases/tag/v2026.12.2</id>
     <updated>2026-12-19T23:37:04Z</updated>
     <summary>Torvanis/janus released Janus 2026.12.2.</summary>
-  </entry>
-  <entry>
-    <title>mozilla-ai/otari v0.80.0</title>
-    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.80.0" />
-    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.80.0</id>
-    <updated>2026-12-19T09:41:04Z</updated>
-    <summary>mozilla-ai/otari released v0.80.0.</summary>
   </entry>
   <entry>
     <title>BlockRunAI/ClawRouter v0.12.356</title>
@@ -141,13 +176,6 @@
     <summary>mnfst/manifest released manifest v6.34.1.</summary>
   </entry>
   <entry>
-    <title>Mattbusel/tokio-prompt-orchestrator v3.1.2</title>
-    <link href="https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/tag/v3.1.2" />
-    <id>https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/tag/v3.1.2</id>
-    <updated>2026-12-18T15:56:29Z</updated>
-    <summary>Mattbusel/tokio-prompt-orchestrator released tokio-prompt-orchestrator v3.1.2 · LLM Retry Budget Replay.</summary>
-  </entry>
-  <entry>
     <title>maximhq/bifrost ent-v2.9.2-base</title>
     <link href="https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.2-base" />
     <id>https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.2-base</id>
@@ -188,33 +216,5 @@
     <id>https://github.com/madarco/controlclaw/releases/tag/v0.17.0</id>
     <updated>2026-12-17T16:28:28Z</updated>
     <summary>madarco/controlclaw released ControlClaw firewall 0.17.0.</summary>
-  </entry>
-  <entry>
-    <title>QuantumNous/new-api v1.0.0-rc.53</title>
-    <link href="https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.53" />
-    <id>https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.53</id>
-    <updated>2026-12-17T16:10:30Z</updated>
-    <summary>QuantumNous/new-api released v1.0.0-rc.53.</summary>
-  </entry>
-  <entry>
-    <title>labring/aiproxy v0.8.10</title>
-    <link href="https://github.com/labring/aiproxy/releases/tag/v0.8.10" />
-    <id>https://github.com/labring/aiproxy/releases/tag/v0.8.10</id>
-    <updated>2026-12-17T13:15:45Z</updated>
-    <summary>labring/aiproxy released Version 0.8.10.</summary>
-  </entry>
-  <entry>
-    <title>NeuralTrust/TrustGate v1.8.0</title>
-    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.8.0" />
-    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.8.0</id>
-    <updated>2026-12-17T12:27:55Z</updated>
-    <summary>NeuralTrust/TrustGate released v1.8.0 (from v1.7.0).</summary>
-  </entry>
-  <entry>
-    <title>Wei-Shaw/sub2api v0.2.30</title>
-    <link href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.30" />
-    <id>https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.30</id>
-    <updated>2026-12-17T09:22:25Z</updated>
-    <summary>Wei-Shaw/sub2api released Sub2API 0.2.30.</summary>
   </entry>
 </feed>
