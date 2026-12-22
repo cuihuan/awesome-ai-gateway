@@ -328,6 +328,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AimRoute](https://aimroute.ai) — 托管的 OpenAI 兼容 API 网关，覆盖 OpenAI、Anthropic、Google、xAI 与 Mistral 模型，支持有序兜底列表、BYOK、工作区预算与支出控制，从预付余额按额度计费（充值收 $0.50 手续费加 7.5% 佣金；自动路由选用比可用最高质量模型更便宜的模型时，平台保留节省额的 25%）。无订阅制。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-22；[文档](https://aimroute.ai/docs)，[价格](https://aimroute.ai/pricing)）。
 - [ycore-api](https://sub.nyoru.com) — 托管的 OpenAI 兼容中转（API 基址 `https://sub.nyoru.com/v1`，基于 [sub2api](https://github.com/Wei-Shaw/sub2api) 搭建），整合未具名的第三方上游渠道。它提供机器可读价格文件 [`/pricing.json`](https://sub.nyoru.com/pricing.json)（`ycore.pricing/v1`）与 new-api 风格的 `/api/pricing`，并有公开状态页。**新且未经核实**（运营方提交）；运营方称站点于 2026 年 10 月上线（本环境未核实），价格远低于厂商官网价，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；[价格](https://sub.nyoru.com/pricing)）。
 - [Vitrie](https://vitrie.com.tr) — 托管的 OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），并提供每日免费抽取与若干免费模型供起步使用。**新且未经核实**（运营方提交）；此处信息来自落地页文案，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；落地页）。
+- [11book](https://11book.ai) — 托管中转，一个 key 覆盖 33 个 Claude/GPT 系列模型，同时提供 OpenAI 兼容与 Anthropic Messages 双端点；按量计费、每笔请求带明细账单，价格目录为公开 JSON。注册不送体验额度——优惠留给真实充值用户。**新且未经核实**（运营方提交）；模型保真度未获独立确认。（[价格目录](https://11book.ai/api/pricing)，核对于 2026-12-22）。
 
 
 </details>
