@@ -325,6 +325,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Brocoding](https://brocod.ing) — 面向 AI 编码 Agent 的托管网关，提供 OpenAI 兼容 API（`https://brocod.ing/v1`）与面向 Claude Code 的 Anthropic Messages 端点（`https://brocod.ing`），覆盖 Claude、GPT、Gemini、Grok、DeepSeek、GLM、Kimi、MiMo、MiniMax 等模型，从预付美元余额按 token 计费（加密货币、支付宝、微信支付）。它在 `/models` 公布按模型价格，并提供 JSON 价格端点 `/api/pricing`；请求经由第三方上游渠道转发。**新且未经核实**（运营方提交）；其公开价格远低于厂商官网价，模型保真度与计费未经独立核实。（来源核对于 2026-12-22；[文档](https://brocod.ing/docs)，[价格 JSON](https://brocod.ing/api/pricing)）。
 - [AimRoute](https://aimroute.ai) — 托管的 OpenAI 兼容 API 网关，覆盖 OpenAI、Anthropic、Google、xAI 与 Mistral 模型，支持有序兜底列表、BYOK、工作区预算与支出控制，从预付余额按额度计费（充值收 $0.50 手续费加 7.5% 佣金；自动路由选用比可用最高质量模型更便宜的模型时，平台保留节省额的 25%）。无订阅制。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-22；[文档](https://aimroute.ai/docs)，[价格](https://aimroute.ai/pricing)）。
 - [ycore-api](https://sub.nyoru.com) — 托管的 OpenAI 兼容中转（API 基址 `https://sub.nyoru.com/v1`，基于 [sub2api](https://github.com/Wei-Shaw/sub2api) 搭建），整合未具名的第三方上游渠道。它提供机器可读价格文件 [`/pricing.json`](https://sub.nyoru.com/pricing.json)（`ycore.pricing/v1`）与 new-api 风格的 `/api/pricing`，并有公开状态页。**新且未经核实**（运营方提交）；运营方称站点于 2026 年 10 月上线（本环境未核实），价格远低于厂商官网价，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；[价格](https://sub.nyoru.com/pricing)）。
+- [MixAI](https://imixai.xyz/) — 提供 OpenAI 兼容接口（基址 `https://imixai.xyz/v1`）的托管网关，可在[模型目录](https://imixai.xyz/pricing)查看各模型支持的接口格式和不同分组的价格。**新且未经核实**（运营方提交）。上游身份、模型保真度与计费均未经独立测试。（[目录数据](https://imixai.xyz/api/pricing)核对于 2026-12-24）。
 - [Vitrie](https://vitrie.com.tr) — 托管的 OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），并提供每日免费抽取与若干免费模型供起步使用。**新且未经核实**（运营方提交）；此处信息来自落地页文案，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；落地页）。
 
 
@@ -896,6 +897,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | AimRoute | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；主页、文档与定价核对于 2026-12-22。OpenAI 兼容网关，覆盖 OpenAI、Anthropic、Google、xAI 与 Mistral，支持有序兜底、BYOK 与工作区预算；预付额度、无订阅（充值收 $0.50 手续费加 7.5% 佣金；自动路由相对可用最高质量模型保留节省额的 25%）。模型保真度与计费未经独立测试；用前先跑 canary。 |
 | ycore-api | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；定价页与 `/pricing.json` 核对于 2026-12-22。基于 sub2api 的托管部署，整合未具名的第三方上游渠道，提供 OpenAI 兼容 `/v1` 与公开价格feed；价格远低于厂商官网价，运营方称站点于 2026 年 10 月上线（本环境未核实）。上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 | TokenDesk | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；定价页核对于 2026-12-23。预付费中转，每个通道按厂商官网价的固定百分比报价（页面称官网价核对于 2026-12-05）：GPT 走 Azure OpenAI 与 OpenAI 通道（官网价的 40–70%，另有一个“OpenAI 号池”通道为 10%），Claude 走 AWS Bedrock 通道（65–70%，另有企业订阅中转 85% 与 ccmax 中转 30%），Gemini 走 Google Cloud 通道（45%），并列出部分国产模型。支持 USDT 与对公转账；需要发票时加收 6% 税。10% 与 30% 的通道已跌破毛利下限，页面未说明低于官网价的通道如何供货。模型身份与计费未经独立核验；用前先跑 canary。 |
+| MixAI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交。[目录](https://imixai.xyz/pricing)列出分组价格和各模型支持的接口格式（核对于 2026-12-24）。使用前请核实所选渠道和计费。 |
 | Vitrie | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；落地页核对于 2026-12-22。OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），提供每日免费抽取与若干免费模型。信息仅来自落地页文案；上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
