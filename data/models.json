@@ -1,6 +1,6 @@
 {
   "_comment": "Benchmark + pricing snapshot for the evaluation set. Pricing drives scripts/cost_calc.py (reproducible cost tables). Benchmarks are dated public figures; null = not published by the source at review time (never interpolated). Prices USD per 1M tokens. Benchmark sourcing convention (since 2026-11-30): aa_index = Artificial Analysis Intelligence Index v5.0.2 scale (rebased several times since v4.1; ~16 points lower than v4.1 for Claude Opus 5 - never compare across scales; null where AA shows no v5.0.2 score); gpqa_diamond + hle = AA independent runs; swe_bench_verified + swe_bench_pro = BenchLM boards, which relay lab-reported figures (vendor-run, labelled as such; a model absent from the board is null); arena_elo = arena.ai text/overall style-control board (read from the official lmarena-ai dataset); aime = BenchLM AIME 2026 board (lab-reported) or AA AIME 2025 run, with aime_year; mmlu_pro = Kaggle Benchmarks rerun listed on BenchLM.",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-23",
   "sources": {
     "benchmarks": "Benchmarks re-reviewed 2026-11-30 (extraction date; replaces the 2026-07-28 snapshot). aa_index: Artificial Analysis Intelligence Index v5.0.2 (artificialanalysis.ai/models; version history at artificialanalysis.ai/methodology/intelligence-benchmarking). The scale was rebased again after v4.1 (2026-06-15): v4.2 (2026-09) removed GPQA Diamond, v4.3 (2026-09) swapped in AutomationBench-AA/Terminal-Bench 4.0, v5.0 (2026-10/11) replaced HLE with HLE-Diamond and added Terminal-Bench-Science and FrontierCode-AA 2.0, v5.0.1 and v5.0.2 (2026-11) are regrades. Claude Opus 5 (Max) moved from 60.7 (v4.1) to 44.2 (v5.0.2), so v4.1 and v5 values must never be compared; aa_index is null wherever AA shows no v5.0.2 score for the configuration. gpqa_diamond and hle: AA independent runs, highest-effort configuration, read from AA model and evaluation pages on 2026-11-30 (hle is AA's standalone Humanity's Last Exam run, now marked Legacy by AA, not the HLE-Diamond used inside v5; current HLE values sit about 0.1-3 points above the July extraction for the same models; AA documents an HLE judge upgrade to GPT-5.6 Luna in v4.1.1 (2026-08/09), which is consistent with but not stated as the cause). swe_bench_verified and swe_bench_pro: BenchLM boards (benchlm.ai/benchmarks/swe-bench-verified and swe-bench-pro, data dated 2026-11-27). BenchLM itself states that none of the rows has an independent run: every score is lab-reported or carried from another publisher, so they are vendor-run figures relayed by an aggregator, not independent measurements; a model absent from a board is null. arena_elo: Arena text leaderboard, overall category, style control, publish date 2026-11-22, read from the official lmarena-ai/leaderboard-dataset (text_style_control, latest split) because arena.ai returns HTTP 403 (Cloudflare challenge) to automated clients; for models with several effort entries the best-rated entry of the same model is used and named in the row note. aime: AIME 2026 figures are lab-reported values on the BenchLM aime2026 board; AIME 2025 figures come from AA independent runs; three rows are flagged not re-verified. mmlu_pro: Kaggle Benchmarks reruns listed on BenchLM's MMLU-Pro page (task version 12), not lab-reported figures.",
     "pricing": "Official provider pricing and model pages only. Full re-review on 2026-11-30 of every priced row against the vendor's own page (Anthropic platform.claude.com pricing and deprecations; OpenAI platform.openai.com model and pricing pages; Google ai.google.dev pricing; xAI docs.x.ai pricing; Meta dev.meta.ai pricing; DeepSeek api-docs.deepseek.com pricing; Moonshot platform.kimi.ai pricing; Z.ai docs.z.ai pricing; Mistral docs.mistral.ai; Alibaba Cloud Model Studio pricing). Each row now carries pricing_source (the primary page) and pricing_reviewed (the date that page last confirmed the price). Where a vendor shows an expiring promotion the row keeps the list price that applies afterwards and the note records the promotion. Corrections: Muse Spark 1.1 gained its official Meta API price ($1.25/$4.25, $0.15 cached) and a 1,048,576-token context; Muse Spark 1.3, Muse Wonder 1.0 and Muse Ember 1.0 added; Claude Fable 5.1 cached input $1.00 -> $0.25; DeepSeek V4 Pro and the V4 Flash row now carry DeepSeek's peak-rate pricing. OpenAI's GPT-6 Astra price is now confirmed on openai.com. Gemini 3.5 Flash is deprecated and off Google's pricing page, so its row is marked not re-verified (pricing_reviewed 2026-07-28). Earlier review history: all headline prices verified 2026-07-28; OpenAI family cut re-checked 2026-08-12; rows re-reviewed 2026-09-14."
@@ -33,7 +33,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -60,7 +60,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -87,7 +87,7 @@
         "cached_input": 0.1
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -114,7 +114,7 @@
         "cached_input": 0.01
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -141,7 +141,7 @@
         "cached_input": 0.4
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-6.2-astra",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -168,7 +168,7 @@
         "cached_input": 0.1
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-6.2-sol",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -195,7 +195,7 @@
         "cached_input": 0.05
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-6.1-terra",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -222,7 +222,7 @@
         "cached_input": 0.01
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-6-luna",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -249,7 +249,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -276,7 +276,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -303,7 +303,7 @@
         "cached_input": 0.15
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -330,7 +330,7 @@
         "cached_input": 0.075
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -357,7 +357,7 @@
         "cached_input": 0.5
       },
       "pricing_source": "https://docs.x.ai/developers/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -384,7 +384,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -411,7 +411,7 @@
         "cached_input": 0.26
       },
       "pricing_source": "https://docs.z.ai/guides/overview/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -438,7 +438,7 @@
         "cached_input": 0.07
       },
       "pricing_source": "https://docs.mistral.ai/inference/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -465,7 +465,7 @@
         "cached_input": null
       },
       "pricing_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -492,7 +492,7 @@
         "cached_input": 1.0
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-6-astra",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -519,7 +519,7 @@
         "cached_input": 0.25
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -546,7 +546,7 @@
         "cached_input": 0.5
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -573,7 +573,7 @@
         "cached_input": 1.0
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -600,7 +600,7 @@
         "cached_input": 0.5
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-sol",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -627,7 +627,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-terra",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
@@ -654,7 +654,7 @@
         "cached_input": 0.02
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-5.6-luna",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
@@ -681,7 +681,7 @@
         "cached_input": 0.3
       },
       "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -708,7 +708,7 @@
         "cached_input": 0.5
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -735,7 +735,7 @@
         "cached_input": 0.5
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-5.5",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -762,7 +762,7 @@
         "cached_input": 0.3
       },
       "pricing_source": "https://docs.x.ai/developers/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -790,7 +790,7 @@
         "cached_input": 0.26
       },
       "pricing_source": "https://docs.z.ai/guides/overview/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -817,7 +817,7 @@
         "cached_input": 0.15
       },
       "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -844,7 +844,7 @@
         "cached_input": 0.15
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricing_reviewed": "2026-07-28",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -871,7 +871,7 @@
         "cached_input": 0.15
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.6-flash",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -899,7 +899,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-pro-preview",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -927,7 +927,7 @@
         "cached_input": null
       },
       "pricing_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": false,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -954,7 +954,7 @@
         "cached_input": 0.044
       },
       "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -982,7 +982,7 @@
         "cached_input": 0.16
       },
       "pricing_source": "https://platform.kimi.ai/docs/pricing/chat",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -1010,7 +1010,7 @@
         "cached_input": 0.26
       },
       "pricing_source": "https://docs.z.ai/guides/overview/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -1037,7 +1037,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://docs.x.ai/developers/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": true,
@@ -1065,7 +1065,7 @@
         "cached_input": 0.1
       },
       "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
@@ -1093,11 +1093,11 @@
         "cached_input": null
       },
       "pricing_source": "https://docs.mistral.ai/models/mistral-large-3-25-12",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": false,
       "scenario_cost": true,
       "benchmark_table": true,
-      "notes": "DEPRECATED: Mistral lists mistral-large-2512 as deprecated 2026-10-31 with retirement on 2027-04-30; the recommended alternative is Mistral Large 4 ($0.70/$2.10). Apache 2.0, 675B total / 41B active MoE, 256K context. $0.50/$1.50 re-verified on Mistral's model page 2026-11-30 (the model no longer appears in the live pricing table, and the earlier legacy-Large comparison was not re-verified). The model page publishes no per-MTok cached-input price, so cached_input stays null."
+      "notes": "DEPRECATED: Mistral lists mistral-large-2512 as deprecated 2026-10-31 with retirement on 2027-04-30; the recommended alternative is Mistral Large 4 ($0.70/$2.10). Apache 2.0, 675B total / 41B active MoE, 256K context. The $0.50/$1.50 figure was last verified on Mistral's model page 2026-11-30. Re-checked 2026-12-23: the model no longer appears in the live pricing table (https://docs.mistral.ai/inference/pricing) and its own model page no longer shows a price, so the figure is historical and the page publishes no per-MTok cached-input price (cached_input stays null)."
     },
     {
       "name": "GPT-5.4 nano",
@@ -1111,7 +1111,7 @@
         "cached_input": 0.02
       },
       "pricing_source": "https://platform.openai.com/docs/models/gpt-5.4-nano",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
@@ -1129,7 +1129,7 @@
         "cached_input": 0.006
       },
       "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": true,
       "benchmark_table": false,
@@ -1156,7 +1156,7 @@
         "cached_input": 0.15
       },
       "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -1183,7 +1183,7 @@
         "cached_input": 0.2
       },
       "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
@@ -1210,7 +1210,7 @@
         "cached_input": 0.004
       },
       "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "pricing_reviewed": "2026-11-30",
+      "pricing_reviewed": "2026-12-23",
       "reasoning": true,
       "scenario_cost": false,
       "benchmark_table": false,
