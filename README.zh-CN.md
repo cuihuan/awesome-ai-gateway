@@ -246,7 +246,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 4<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（79 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（80 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -327,6 +327,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AimRoute](https://aimroute.ai) — 托管的 OpenAI 兼容 API 网关，覆盖 OpenAI、Anthropic、Google、xAI 与 Mistral 模型，支持有序兜底列表、BYOK、工作区预算与支出控制，从预付余额按额度计费（充值收 $0.50 手续费加 7.5% 佣金；自动路由选用比可用最高质量模型更便宜的模型时，平台保留节省额的 25%）。无订阅制。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-22；[文档](https://aimroute.ai/docs)，[价格](https://aimroute.ai/pricing)）。
 - [ycore-api](https://sub.nyoru.com) — 托管的 OpenAI 兼容中转（API 基址 `https://sub.nyoru.com/v1`，基于 [sub2api](https://github.com/Wei-Shaw/sub2api) 搭建），整合未具名的第三方上游渠道。它提供机器可读价格文件 [`/pricing.json`](https://sub.nyoru.com/pricing.json)（`ycore.pricing/v1`）与 new-api 风格的 `/api/pricing`，并有公开状态页。**新且未经核实**（运营方提交）；运营方称站点于 2026 年 10 月上线（本环境未核实），价格远低于厂商官网价，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；[价格](https://sub.nyoru.com/pricing)）。
 - [Vitrie](https://vitrie.com.tr) — 托管的 OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），并提供每日免费抽取与若干免费模型供起步使用。**新且未经核实**（运营方提交）；此处信息来自落地页文案，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；落地页）。
+- [Kitool](https://kitool.ai) — 托管的按量付费 AI API 网关（基础月费 $0，运营主体 Kitool, Inc.，美国特拉华州 Dover），通过单个 API Key 接入 OpenAI、Anthropic、Google Gemini、xAI Grok、DeepSeek、Qwen、GLM 与 Kimi，支持多渠道优先级路由。站内公开免鉴权模型与价格 JSON（[`/api/v1/models`](https://kitool.ai/api/v1/models)）与实时价格广场（[`/model-plaza`](https://kitool.ai/model-plaza)），并提供 MIT 协议开源 MCP 服务器（[`Kitool-Inc/kitool-mcp-server`](https://github.com/Kitool-Inc/kitool-mcp-server)，npm `kitool-mcp-server`，Official MCP Registry `io.github.Kitool-Inc/kitool-mcp-server`）。**新且未经核实**（运营方提交）；上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-24；[模型广场](https://kitool.ai/model-plaza)，[价格 JSON](https://kitool.ai/api/v1/models)）。
 
 
 </details>
