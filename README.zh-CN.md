@@ -339,12 +339,11 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 <!-- TOPUP_TERMS:START -->
 | 网关 / 计费方式 | 最低充值 / 起步费用 | 手续费 | 余额有效期 / 周期 | 退款 | 来源与核对日期 |
 | --- | --- | --- | --- | --- | --- |
-| OpenRouter / 预付费 | 每笔交易 $5（上限 $25,000），依据服务条款第 4.1 节 | Standard 套餐购买额度收取 5.5% 手续费（最低 $0.80）；加密货币付款 5%；Business 套餐 8%；token 价格零加价 | 保留在购买一年（365 天）后使未使用额度过期的权利；不是保证一年有效 | 未使用余额须在购买后 24 小时内申请退款；平台手续费不退；加密货币付款一律不退 | [1](https://openrouter.ai/docs/faq), [2](https://openrouter.ai/terms), [3](https://openrouter.ai/pricing) · 2026-11-30 |
-| Vercel AI Gateway / 预付费 | 所查定价页未写明；充值金额在控制台对话框中自选 | token 零加价、无平台费；支付处理费（如有）由客户承担；企业发票结算无此费用 | 已购买额度自购买起一年后过期（FAQ）；定价页本身未写明；每月赠金另算，购买额度后不再适用 | 所查定价页和 FAQ 未写明 | [1](https://vercel.com/docs/ai-gateway/pricing), [2](https://vercel.com/docs/ai-gateway/faq) · 2026-11-30 |
-| RouterPlex / 预付费 | 银行卡 $5；加密货币 $15 | 充值零手续费、token 零加价（运营方所述） | 已购买额度不过期（条款，2026-11-06 更新）；可选套餐另有 4 小时、每周、每月消费窗口；促销额度无现金价值，滥用时可被收回 | 额度一经售出不退：充值与套餐付款无论是否已用均不可退款，法律要求或支付服务商按其买家条款退款的情形除外 | [1](https://routerplex.com/pricing.md), [2](https://docs.routerplex.com/billing), [3](https://routerplex.com/terms) · 2026-11-30 |
-| onomeo / 预付费 | $5 | 未单列充值手续费；结账由第三方支付服务商按其自身条款处理；另有促销充值赠送和首充礼金，礼金为赠送余额，按正常费率的 10 倍扣减 | 余额不过期；合格充值后 35 天内，免费模型额度为每 5 小时 90 次调用 | 2026-10-11 及之后完成的付款不退款，含未使用余额，法律另有规定除外；赠送与礼金不可退 | [1](https://onomeo.com/pricing), [2](https://onomeo.com/terms), [3](https://onomeo.com/llms.txt) · 2026-11-30 |
-| Standard Compute / 订阅 | 不适用：套餐 $19/月起 | 不适用：购买订阅而非充值；套餐价格即计算预算、无额外费用；另有按量付费充值，个人版（Economy 及以上）用量 +5%，Teams 7.5%，Enterprise 10% | 每月计算预算，用尽后等待续期 / 升级；所查页面未写明结转 | 仅限首次订阅：7 天内取消，退还当月款项扣除已用计算量；此后及续订不退当期剩余部分 | [1](https://standardcompute.com/pricing), [2](https://standardcompute.com/terms) · 2026-11-30 |
-| INFRO / 自有密钥 | 不适用：厂商直接向客户收费；INFRO 套餐 $35/月起，含 14 天试用（需绑卡） | 模型用量零加价；另收软件订阅费（Developer $35、Startup $79、Team $199、Business $599，按月） | 网关侧不适用；以各厂商的额度条款为准；付费订阅在已付周期结束时到期 | 厂商余额退款依厂商条款；INFRO 订阅：未用周期不按比例退，仅在重复或错误扣费、取消后仍扣费及经核实的服务缺陷时退款 | [1](https://infro.io/llms.txt), [2](https://infro.io/pricing), [3](https://infro.io/refund-policy) · 2026-11-30 |
+| OpenRouter / 预付费 | 每笔交易 $5（上限 $25,000），依据服务条款第 4.1 节 | Standard 套餐购买额度收取 5.5% 手续费（最低 $0.80）；加密货币付款 5%；Business 套餐 8%；token 价格零加价 | 保留在购买一年（365 天）后使未使用额度过期的权利；不是保证一年有效 | 未使用余额须在购买后 24 小时内申请退款；平台手续费不退；加密货币付款一律不退 | [1](https://openrouter.ai/docs/faq), [2](https://openrouter.ai/terms), [3](https://openrouter.ai/pricing) · 2026-12-24 |
+| Vercel AI Gateway / 预付费 | 所查定价页未写明；充值金额在控制台对话框中自选 | token 零加价、无平台费；支付处理费（如有）由客户承担；企业发票结算无此费用 | 已购买额度自购买起一年后过期（FAQ）；定价页本身未写明；每月赠金另算，购买额度后不再适用 | 所查定价页和 FAQ 未写明 | [1](https://vercel.com/docs/ai-gateway/pricing), [2](https://vercel.com/docs/ai-gateway/faq) · 2026-12-24 |
+| RouterPlex / 预付费 | 银行卡 $5；加密货币 $15 | 充值零手续费、token 零加价（运营方所述） | 已购买额度不过期（条款，2026-11-06 更新）；可选套餐另有 4 小时、每周、每月消费窗口；促销额度无现金价值，滥用时可被收回 | 额度一经售出不退：充值与套餐付款无论是否已用均不可退款，法律要求或支付服务商按其买家条款退款的情形除外 | [1](https://routerplex.com/pricing.md), [2](https://docs.routerplex.com/billing), [3](https://routerplex.com/terms) · 2026-12-24 |
+| Standard Compute / 订阅 | 不适用：套餐 $39/月起（Economy） | 不适用：购买订阅而非充值；套餐价格即计算预算、无额外费用；另有按量付费充值，个人版（Economy 及以上）用量 +5%，Enterprise 10% | 每月计算预算，用尽后等待续期 / 升级；所查页面未写明结转 | 仅限首次订阅：7 天内取消，退还当月款项扣除已用计算量；此后及续订不退当期剩余部分 | [1](https://standardcompute.com/pricing), [2](https://standardcompute.com/terms) · 2026-12-24 |
+| INFRO / 自有密钥 | 不适用：厂商直接向客户收费；INFRO 套餐 $35/月起，含 14 天试用（需绑卡） | 模型用量零加价；另收软件订阅费（Developer $35、Startup $79、Team $199、Business $599，按月） | 网关侧不适用；以各厂商的额度条款为准；付费订阅在已付周期结束时到期 | 厂商余额退款依厂商条款；INFRO 订阅：未用周期不按比例退，仅在重复或错误扣费、取消后仍扣费及经核实的服务缺陷时退款 | [1](https://infro.io/llms.txt), [2](https://infro.io/pricing), [3](https://infro.io/refund-policy) · 2026-12-24 |
 <!-- TOPUP_TERMS:END -->
 
 ### 🆓 哪些免费额度还活着？—— 核实限额表
@@ -670,6 +669,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 ### 🖥️ 本地桌面网关
 
+- [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 102<!--/s--> — 采用 MIT 许可的桌面网关，将供应商密钥存储在本地加密保险库中（AES-256-GCM + PBKDF2-HMAC-SHA256），为 Claude Code、Codex 和兼容 OpenAI 的客户端提供路由，并按优先级进行故障转移。**Own-account 路由保留供应商 ToS/账号封禁警告**。
 - [OSW（原 One Switch）](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> — 本地桌面网关，将已有密钥的 OpenAI / Anthropic 兼容渠道统一接入，支持优先级故障转移、请求日志和重写规则。**源码可见，采用 PolyForm Noncommercial 1.0.0，非 OSI 开源**；商业使用需另行授权。（来源核对于 2026-10-22）。
 
 ## 快速对比

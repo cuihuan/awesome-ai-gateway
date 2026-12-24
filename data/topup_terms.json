@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-24",
   "scope": "Public operator documentation only; not an independent billing test. Not stated means absent from the pages reviewed, not proof that no policy exists. A listing does not endorse a relay.",
   "entries": [
     {
@@ -14,7 +14,7 @@
         "https://openrouter.ai/terms",
         "https://openrouter.ai/pricing"
       ],
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-24"
     },
     {
       "gateway": "Vercel AI Gateway",
@@ -27,7 +27,7 @@
         "https://vercel.com/docs/ai-gateway/pricing",
         "https://vercel.com/docs/ai-gateway/faq"
       ],
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-24"
     },
     {
       "gateway": "RouterPlex",
@@ -41,34 +41,20 @@
         "https://docs.routerplex.com/billing",
         "https://routerplex.com/terms"
       ],
-      "checked_on": "2026-11-30"
-    },
-    {
-      "gateway": "onomeo",
-      "billing_model": "prepaid",
-      "minimum_topup": "$5",
-      "topup_fee": "No separate top-up fee stated; checkout runs through a third-party payment provider under its own terms; promotional top-up bonuses and a first-top-up gift are added, and the gift is bonus balance charged at 10 times the normal rate",
-      "credit_expiry": "Balance never expires; free-model allowance of 90 calls per 5 hours lasts 35 days after a qualifying top-up",
-      "refunds": "Payments completed on or after 2026-10-11 are not refunded, including unused balance, except where law requires; bonuses and gifts cannot be refunded",
-      "sources": [
-        "https://onomeo.com/pricing",
-        "https://onomeo.com/terms",
-        "https://onomeo.com/llms.txt"
-      ],
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-24"
     },
     {
       "gateway": "Standard Compute",
       "billing_model": "subscription",
-      "minimum_topup": "N/A: plans from $19/month",
-      "topup_fee": "N/A: subscription, not a credit purchase; plan price becomes the compute budget with no fee; separate pay-as-you-go top-ups cost usage + 5% for individuals on Economy and above, 7.5% on Teams, 10% on Enterprise",
+      "minimum_topup": "N/A: plans from $39/month (Economy)",
+      "topup_fee": "N/A: subscription, not a credit purchase; plan price becomes the compute budget with no fee; separate pay-as-you-go top-ups cost usage + 5% for individuals on Economy and above, 10% on Enterprise",
       "credit_expiry": "Monthly compute budget; requests stop at budget until renewal/upgrade; rollover not stated on reviewed pages",
       "refunds": "First subscription only: cancel within 7 days for a refund of the month minus compute used; no refunds for the rest of a period after that or on renewals",
       "sources": [
         "https://standardcompute.com/pricing",
         "https://standardcompute.com/terms"
       ],
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-24"
     },
     {
       "gateway": "INFRO",
@@ -82,7 +68,8 @@
         "https://infro.io/pricing",
         "https://infro.io/refund-policy"
       ],
-      "checked_on": "2026-11-30"
+      "note": "INFRO is a BYOK (bring your own key) control plane - customers connect their own provider accounts and pay providers directly. INFRO charges only a software subscription and adds 0% to model spend.",
+      "checked_on": "2026-12-24"
     }
   ]
 }
