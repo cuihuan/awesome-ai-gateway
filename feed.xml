@@ -5,21 +5,119 @@
   <link href="https://cuihuan.github.io/awesome-ai-gateway/" />
   <link rel="self" type="application/atom+xml" href="https://cuihuan.github.io/awesome-ai-gateway/feed.xml" />
   <id>https://cuihuan.github.io/awesome-ai-gateway/feed.xml</id>
-  <updated>2026-12-23T07:54:52Z</updated>
+  <updated>2026-12-24T05:08:15Z</updated>
   <author><name>Awesome AI Gateway</name></author>
   <entry>
-    <title>NeuralTrust/TrustGate v1.10.2</title>
-    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.10.2" />
-    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.10.2</id>
-    <updated>2026-12-23T07:54:52Z</updated>
-    <summary>NeuralTrust/TrustGate released v1.10.2 (from v1.10.1).</summary>
+    <title>askalf/dario v6.34.5</title>
+    <link href="https://github.com/askalf/dario/releases/tag/v6.34.5" />
+    <id>https://github.com/askalf/dario/releases/tag/v6.34.5</id>
+    <updated>2026-12-24T05:08:15Z</updated>
+    <summary>askalf/dario released v6.34.5.</summary>
   </entry>
   <entry>
-    <title>askalf/dario v6.34.3</title>
-    <link href="https://github.com/askalf/dario/releases/tag/v6.34.3" />
-    <id>https://github.com/askalf/dario/releases/tag/v6.34.3</id>
-    <updated>2026-12-23T05:43:01Z</updated>
-    <summary>askalf/dario released v6.34.3.</summary>
+    <title>cita-777/metapi v1.4.1</title>
+    <link href="https://github.com/cita-777/metapi/releases/tag/v1.4.1" />
+    <id>https://github.com/cita-777/metapi/releases/tag/v1.4.1</id>
+    <updated>2026-12-24T02:59:55Z</updated>
+    <summary>cita-777/metapi released v1.4.1.</summary>
+  </entry>
+  <entry>
+    <title>ENTERPILOT/GoModel v0.2.15</title>
+    <link href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.15" />
+    <id>https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.15</id>
+    <updated>2026-12-23T20:49:25Z</updated>
+    <summary>ENTERPILOT/GoModel released v0.2.15.</summary>
+  </entry>
+  <entry>
+    <title>tashfeenahmed/freellmapi v0.16.84</title>
+    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.84" />
+    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.84</id>
+    <updated>2026-12-23T19:58:38Z</updated>
+    <summary>tashfeenahmed/freellmapi released v0.16.84.</summary>
+  </entry>
+  <entry>
+    <title>stacklok/toolhive v0.82.0</title>
+    <link href="https://github.com/stacklok/toolhive/releases/tag/v0.82.0" />
+    <id>https://github.com/stacklok/toolhive/releases/tag/v0.82.0</id>
+    <updated>2026-12-23T18:36:11Z</updated>
+    <summary>stacklok/toolhive released v0.82.0.</summary>
+  </entry>
+  <entry>
+    <title>kittors/CliRelay v0.7.1</title>
+    <link href="https://github.com/kittors/CliRelay/releases/tag/v0.7.1" />
+    <id>https://github.com/kittors/CliRelay/releases/tag/v0.7.1</id>
+    <updated>2026-12-23T18:11:18Z</updated>
+    <summary>kittors/CliRelay released v0.7.1 - Steadier Codex Streams, GPT Image 2.6, Isolated Grok Connections, and Security Fixes.</summary>
+  </entry>
+  <entry>
+    <title>shihabshahrier/freelm v0.7.5</title>
+    <link href="https://github.com/shihabshahrier/freelm/releases/tag/v0.7.5" />
+    <id>https://github.com/shihabshahrier/freelm/releases/tag/v0.7.5</id>
+    <updated>2026-12-23T18:03:23Z</updated>
+    <summary>shihabshahrier/freelm released v0.7.5: OpenRouter UTC day, benched models in health.</summary>
+  </entry>
+  <entry>
+    <title>mudler/LocalAI v5.3.1</title>
+    <link href="https://github.com/mudler/LocalAI/releases/tag/v5.3.1" />
+    <id>https://github.com/mudler/LocalAI/releases/tag/v5.3.1</id>
+    <updated>2026-12-23T17:11:33Z</updated>
+    <summary>mudler/LocalAI released v5.3.1.</summary>
+  </entry>
+  <entry>
+    <title>router-for-me/CLIProxyAPI v8.1.37</title>
+    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.37" />
+    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.37</id>
+    <updated>2026-12-23T17:00:45Z</updated>
+    <summary>router-for-me/CLIProxyAPI released v8.1.37.</summary>
+  </entry>
+  <entry>
+    <title>logicplanes/kaeso v0.10.7</title>
+    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.7" />
+    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.7</id>
+    <updated>2026-12-23T15:34:25Z</updated>
+    <summary>logicplanes/kaeso released Kaeso 0.10.7.</summary>
+  </entry>
+  <entry>
+    <title>mnfst/manifest manifest@6.35.0</title>
+    <link href="https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.35.0" />
+    <id>https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.35.0</id>
+    <updated>2026-12-23T15:24:30Z</updated>
+    <summary>mnfst/manifest released manifest v6.35.0.</summary>
+  </entry>
+  <entry>
+    <title>NeuralTrust/TrustGate v1.11.0</title>
+    <link href="https://github.com/NeuralTrust/TrustGate/releases/tag/v1.11.0" />
+    <id>https://github.com/NeuralTrust/TrustGate/releases/tag/v1.11.0</id>
+    <updated>2026-12-23T15:10:32Z</updated>
+    <summary>NeuralTrust/TrustGate released v1.11.0 (from v1.10.2).</summary>
+  </entry>
+  <entry>
+    <title>lidge-jun/opencodex v2.100.35</title>
+    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.35" />
+    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.35</id>
+    <updated>2026-12-23T12:09:33Z</updated>
+    <summary>lidge-jun/opencodex released v2.100.35.</summary>
+  </entry>
+  <entry>
+    <title>krakend/krakend-ce v3.0.8</title>
+    <link href="https://github.com/krakend/krakend-ce/releases/tag/v3.0.8" />
+    <id>https://github.com/krakend/krakend-ce/releases/tag/v3.0.8</id>
+    <updated>2026-12-23T11:57:21Z</updated>
+    <summary>krakend/krakend-ce released v3.0.8.</summary>
+  </entry>
+  <entry>
+    <title>oomol-lab/open-connector v1.13.0</title>
+    <link href="https://github.com/oomol-lab/open-connector/releases/tag/v1.13.0" />
+    <id>https://github.com/oomol-lab/open-connector/releases/tag/v1.13.0</id>
+    <updated>2026-12-23T09:39:13Z</updated>
+    <summary>oomol-lab/open-connector released v1.13.0 — Batch OAuth, Shared Google Authorization &amp; Streaming Transfers.</summary>
+  </entry>
+  <entry>
+    <title>mozilla-ai/otari v0.84.0</title>
+    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.84.0" />
+    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.84.0</id>
+    <updated>2026-12-23T09:13:07Z</updated>
+    <summary>mozilla-ai/otari released v0.84.0.</summary>
   </entry>
   <entry>
     <title>caozhiyuan/copilot-api v2.11.3</title>
@@ -29,25 +127,11 @@
     <summary>caozhiyuan/copilot-api released v2.11.3.</summary>
   </entry>
   <entry>
-    <title>lidge-jun/opencodex v2.100.34</title>
-    <link href="https://github.com/lidge-jun/opencodex/releases/tag/v2.100.34" />
-    <id>https://github.com/lidge-jun/opencodex/releases/tag/v2.100.34</id>
-    <updated>2026-12-23T03:51:46Z</updated>
-    <summary>lidge-jun/opencodex released v2.100.34.</summary>
-  </entry>
-  <entry>
     <title>smart-mcp-proxy/mcpproxy-go v0.78.1</title>
     <link href="https://github.com/smart-mcp-proxy/mcpproxy-go/releases/tag/v0.78.1" />
     <id>https://github.com/smart-mcp-proxy/mcpproxy-go/releases/tag/v0.78.1</id>
     <updated>2026-12-23T02:17:07Z</updated>
     <summary>smart-mcp-proxy/mcpproxy-go released v0.78.1.</summary>
-  </entry>
-  <entry>
-    <title>tashfeenahmed/freellmapi v0.16.82</title>
-    <link href="https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.82" />
-    <id>https://github.com/tashfeenahmed/freellmapi/releases/tag/v0.16.82</id>
-    <updated>2026-12-22T22:55:12Z</updated>
-    <summary>tashfeenahmed/freellmapi released v0.16.82.</summary>
   </entry>
   <entry>
     <title>BerriAI/litellm v1.115.0</title>
@@ -64,32 +148,11 @@
     <summary>archestra-ai/archestra released Archestra Platform v1.5.8.</summary>
   </entry>
   <entry>
-    <title>mozilla-ai/otari v0.83.0</title>
-    <link href="https://github.com/mozilla-ai/otari/releases/tag/v0.83.0" />
-    <id>https://github.com/mozilla-ai/otari/releases/tag/v0.83.0</id>
-    <updated>2026-12-22T19:01:35Z</updated>
-    <summary>mozilla-ai/otari released v0.83.0.</summary>
-  </entry>
-  <entry>
     <title>IBM/mcp-context-forge v1.1.4</title>
     <link href="https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.4" />
     <id>https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.4</id>
     <updated>2026-12-22T17:17:37Z</updated>
     <summary>IBM/mcp-context-forge released v1.1.4 - A2A Task Creator Scoping, Virtual Server Visibility, Session Revocation Cache Invalidation, and Security Hardening.</summary>
-  </entry>
-  <entry>
-    <title>mnfst/manifest manifest@6.34.2</title>
-    <link href="https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.34.2" />
-    <id>https://github.com/mnfst/llm-gateway/releases/tag/manifest%406.34.2</id>
-    <updated>2026-12-22T15:05:20Z</updated>
-    <summary>mnfst/manifest released manifest v6.34.2.</summary>
-  </entry>
-  <entry>
-    <title>router-for-me/CLIProxyAPI v8.1.36</title>
-    <link href="https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.36" />
-    <id>https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.36</id>
-    <updated>2026-12-22T14:45:00Z</updated>
-    <summary>router-for-me/CLIProxyAPI released v8.1.36.</summary>
   </entry>
   <entry>
     <title>HotRiceNoodles/CrossLink v0.3.0</title>
@@ -99,25 +162,11 @@
     <summary>HotRiceNoodles/CrossLink released v0.3.0.</summary>
   </entry>
   <entry>
-    <title>logicplanes/kaeso v0.10.6</title>
-    <link href="https://github.com/logicplanes/kaeso/releases/tag/v0.10.6" />
-    <id>https://github.com/logicplanes/kaeso/releases/tag/v0.10.6</id>
-    <updated>2026-12-22T12:52:27Z</updated>
-    <summary>logicplanes/kaeso released Kaeso 0.10.6.</summary>
-  </entry>
-  <entry>
     <title>crp4222/PrivAiTe v0.8.6</title>
     <link href="https://github.com/crp4222/PrivAiTe/releases/tag/v0.8.6" />
     <id>https://github.com/crp4222/PrivAiTe/releases/tag/v0.8.6</id>
     <updated>2026-12-22T10:49:08Z</updated>
     <summary>crp4222/PrivAiTe released v0.8.6.</summary>
-  </entry>
-  <entry>
-    <title>shihabshahrier/freelm v0.7.4</title>
-    <link href="https://github.com/shihabshahrier/freelm/releases/tag/v0.7.4" />
-    <id>https://github.com/shihabshahrier/freelm/releases/tag/v0.7.4</id>
-    <updated>2026-12-22T03:25:23Z</updated>
-    <summary>shihabshahrier/freelm released v0.7.4: Groq and Cerebras limits, Gemini built-in list.</summary>
   </entry>
   <entry>
     <title>Wei-Shaw/sub2api v0.2.32</title>
@@ -167,54 +216,5 @@
     <id>https://github.com/vayungodara/cliproxy-rs/releases/tag/v0.4.8</id>
     <updated>2026-12-20T04:34:08Z</updated>
     <summary>vayungodara/cliproxy-rs released v0.4.8.</summary>
-  </entry>
-  <entry>
-    <title>Torvanis/janus v2026.12.2</title>
-    <link href="https://github.com/Torvanis/janus/releases/tag/v2026.12.2" />
-    <id>https://github.com/Torvanis/janus/releases/tag/v2026.12.2</id>
-    <updated>2026-12-19T23:37:04Z</updated>
-    <summary>Torvanis/janus released Janus 2026.12.2.</summary>
-  </entry>
-  <entry>
-    <title>BlockRunAI/ClawRouter v0.12.356</title>
-    <link href="https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.356" />
-    <id>https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.356</id>
-    <updated>2026-12-19T04:29:37Z</updated>
-    <summary>BlockRunAI/ClawRouter released v0.12.356 — Polymarket orders return as soon as they are placed; noble 2.5, viem 2.58.13.</summary>
-  </entry>
-  <entry>
-    <title>agentic-community/mcp-gateway-registry 1.41.0</title>
-    <link href="https://github.com/agentic-community/mcp-gateway-registry/releases/tag/1.41.0" />
-    <id>https://github.com/agentic-community/mcp-gateway-registry/releases/tag/1.41.0</id>
-    <updated>2026-12-19T04:06:18Z</updated>
-    <summary>agentic-community/mcp-gateway-registry released 1.41.0 - Skill Content Refresh Behind a Scan, MCP-Aware Tracing, and Generic Proxy Hardening.</summary>
-  </entry>
-  <entry>
-    <title>mudler/LocalAI v5.3.0</title>
-    <link href="https://github.com/mudler/LocalAI/releases/tag/v5.3.0" />
-    <id>https://github.com/mudler/LocalAI/releases/tag/v5.3.0</id>
-    <updated>2026-12-18T23:37:30Z</updated>
-    <summary>mudler/LocalAI released v5.3.0.</summary>
-  </entry>
-  <entry>
-    <title>obot-platform/obot v0.30.0</title>
-    <link href="https://github.com/obot-platform/obot/releases/tag/v0.30.0" />
-    <id>https://github.com/obot-platform/obot/releases/tag/v0.30.0</id>
-    <updated>2026-12-18T19:13:02Z</updated>
-    <summary>obot-platform/obot released v0.30.0.</summary>
-  </entry>
-  <entry>
-    <title>maximhq/bifrost ent-v2.9.2-base</title>
-    <link href="https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.2-base" />
-    <id>https://github.com/maximhq/bifrost/releases/tag/ent-v2.9.2-base</id>
-    <updated>2026-12-18T15:18:57Z</updated>
-    <summary>maximhq/bifrost released Enterprise v2.9.2 base.</summary>
-  </entry>
-  <entry>
-    <title>ai-dynamo/dynamo v1.8.0</title>
-    <link href="https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0" />
-    <id>https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0</id>
-    <updated>2026-12-18T06:50:11Z</updated>
-    <summary>ai-dynamo/dynamo released Dynamo v1.8.0.</summary>
   </entry>
 </feed>
