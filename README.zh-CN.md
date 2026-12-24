@@ -433,6 +433,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [llm-fallback-proxy](https://github.com/zhaoxinxin463169493-sketch/llm-fallback-proxy) <!--s:zhaoxinxin463169493-sketch/llm-fallback-proxy-->⭐ 0<!--/s--> — 零依赖 Node.js 代理（MIT），遇到 429、500、502、503、504（可配置）、超时或网络错误时，把请求改发到第二家 OpenAI 兼容供应商，并可为回退请求重映射模型名。
 - [QuCelerate AI Gateway](https://github.com/qucelerate/ai-gateway) <!--s:qucelerate/ai-gateway-->⭐ 2<!--/s--> — MIT 自托管 Rust 网关：以一个 OpenAI 风格的 API（含工具调用与流式的对话、Embeddings、批处理）连接 OpenAI、Anthropic、AWS Bedrock、Azure 与 Gemini 或你自己的模型服务器，支持组织、团队、服务账号与 API Key 级预算（发送前按最大预期成本预留，完成后按实际成本结算）、限流、带别名的定价模型目录、加密的请求追踪、支持 OIDC 登录的管理控制台、Helm chart，以及实验性的 Rust / Python / Go / Java / C/C++ 客户端。没有托管服务，也没有商业版本。项目方提交；仓库于 2026-11-23 公开。（来源核对于 2026-12-23；[文档](https://gateway.qucelerate.com)）。
 名。流式响应开始后若失败不会重放，也不含缓存、鉴权层或仪表盘。仅在设置 `FALLBACK_KEY` 时才会回退，默认回退端点是项目维护者自己维护的中转服务（可通过 `FALLBACK_BASE` 改用其他供应商）。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-11-30）。
+- [Zooway](https://github.com/zooway-dev/zooway) <!--s:zooway-dev/zooway-->⭐ 9<!--/s--> — 自托管 Kotlin / Vue 3 AI 网关（Apache-2.0，PostgreSQL 15），支持单机 all-in-one 与企业级 K8s 微服务部署；免费自带完整企业接入与运营（双语门户/后台、SSO/LDAP、配额、白牌），支持多协议/故障切换拆账与多模态计费，公开 2 核自测（PG 实时计费 3,300 / 纯转发 13,250 TPS）（[手册与演示](https://zooway-dev.github.io/zooway/zh/)）。
 
 
 ## 🏢 企业合规
@@ -649,6 +650,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 - [ABTO](https://abto.app/en/) — 托管的 OpenAI 兼容网关（OpenAI、Anthropic、Gemini、DeepSeek、Kimi），按设备 ID 把终端用户固定分配到不同的模型/Prompt 选项，并按功能将每次调用成本与下游产品事件（注册、付费、留存）对照展示；厂商 API Key 随请求透传，不写入调用日志。 以上为项目方文档所述，本清单未独立评测。（来源核对于 2026-10-22）。
 - [BytesBrains Cruise](https://bytesbrains.com/cruise) — 托管的 OpenAI 兼容网关：项目达到支出上限后拒绝调用（返回 `429` 并注明项目），并通过 `x-cruise-*` 响应头返回每次请求的 lane、模型和预算状态。 以上为项目方文档所述，本清单未独立评测。（来源核对于 2026-10-22）。
 - [TapVow](https://github.com/theluckystrike/tapvow) <!--s:theluckystrike/tapvow-->⭐ 0<!--/s--> — 本地 Node.js 网关（MIT），支持 OpenAI Chat Completions 与 Anthropic Messages，提供逐 Agent 虚拟密钥、签名预算、预估费用准入及签名支出账本。早期项目；静态价格与厂商报告用量可能偏离最终账单，不支持 OpenAI Responses/Codex。来源核对于 2026-11-02，未做独立运行验证。
+- [Zooway](https://zooway-dev.github.io/zooway/demo/control/) <!--s:zooway-dev/zooway-->⭐ 9<!--/s--> — 自托管网关（Apache-2.0，PostgreSQL 15），兼顾业务核账与基础设施可观测：支持双视角 `X-Request-Id` 对账、断连与换源上下游拆账、多模态计费与毛利分析，并内置节点/JVM 堆外、中间件与 PG 分区监控、自动清理及告警，无需额外维护外部监控栈。
 
 
 ### 🚢 Kubernetes 原生与推理基础设施
