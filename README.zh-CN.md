@@ -564,6 +564,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [MAQPNA](https://maqpna.com) — 自托管的 Agent 治理运行时，运行于 Kubernetes（Helm），开发时也可在本机无集群运行。其网关把 MCP 工具调用、A2A 调用、模型调用与出站连接收敛到同一条链路；模型调用使用 OpenAI 风格或 Anthropic Messages 端点，提供商适配器包括 Bedrock、Vertex 和 Azure OpenAI。文档所述控制包括：按工具与参数匹配、默认拒绝的策略，DLP 脱敏，人工与双人审批，预算，紧急开关，哈希链审计账本，Agent 会话运行在 gVisor、microVM 或机密虚拟机沙箱中。源码位于私有仓库，预编译二进制公开；免费 Community 版限一个集群、一个网关副本，付费版按需报价。厂商的发布仓库仍称其为 1.0 之前的开发者预览版（首个发布于 2026-10-02）。**厂商提交，未经评估**；策略执行与沙箱隔离为文档所述，本清单未测试。（来源核对于 2026-11-30；[文档](https://docs.maqpna.com)）。
 - [ControlClaw](https://github.com/madarco/controlclaw) <!--s:madarco/controlclaw-->⭐ 5<!--/s--> — 面向 OpenClaw 智能体的出口防火墙与控制面板（AGPL-3.0）：把智能体的请求和 MCP 调用经由代理转发，应用站点规则和由 AI 模型判定的自然语言消息规则，把真实密码和 API 密钥保留在防火墙上并在转发时换入，使智能体只持有替身占位值，并让高风险操作等待人工审批。新防火墙默认放行并记录所有站点，需手动设为拦截；防护范围取决于模式（Docker 隔离最强，代理模式可被关闭或绕过）。较新（仓库创建于 2026 年 10 月），作者提交；未经独立测试。（来源核对于 2026-11-30）。
 - [Clever](https://github.com/funky-eyes/clever) <!--s:funky-eyes/clever-->⭐ 1<!--/s--> — 可自托管的 Java AI 网关（许可为 Apache-2.0 AND Anti-996 1.0 草案），聚合上游多个 MCP 服务，让团队通过虚拟 MCP 服务将选定的 OpenAPI 操作、一元 gRPC 方法和 A2A 智能体发布为工具（下游仅支持 MCP 2026-07-28）。维护者提交；能力取自 2026-12-12 的[开发分支](https://github.com/funky-eyes/clever/blob/8915ef531f50c8958039d56c2d909edccee95b35/README.md#capabilities)，未经独立评估。
+- [HivemindOS SuperAgent API](https://hivemindos.app/superagent-api/) — 托管工具网关：通过一个 MCP 连接（Streamable HTTP，OAuth 或 API key）或 REST API，让 Agent 使用记忆、网页数据、媒体、模型与托管等操作，按次从预付余额计费，密钥可设置权限范围与限额；公开端点可在执行前查看价格。闭源。**厂商提交，未经评估**。（[MCP 指南](https://hivemindos.app/superagent-api/docs/mcp)）
 
 
 ## 🔧 更多按能力分（横切关注点）
