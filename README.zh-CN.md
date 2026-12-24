@@ -671,6 +671,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 - [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 102<!--/s--> — 采用 MIT 许可的桌面网关，将供应商密钥存储在本地加密保险库中（AES-256-GCM + PBKDF2-HMAC-SHA256），为 Claude Code、Codex 和兼容 OpenAI 的客户端提供路由，并按优先级进行故障转移。**Own-account 路由保留供应商 ToS/账号封禁警告**。
 - [OSW（原 One Switch）](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> — 本地桌面网关，将已有密钥的 OpenAI / Anthropic 兼容渠道统一接入，支持优先级故障转移、请求日志和重写规则。**源码可见，采用 PolyForm Noncommercial 1.0.0，非 OSI 开源**；商业使用需另行授权。（来源核对于 2026-10-22）。
+- [keyless-agent](https://github.com/yashgupta-11/keyless-agent) <!--s:yashgupta-11/keyless-agent-->⭐ 0<!--/s--> — 面向编程智能体的本地 HTTPS 代理（Apache-2.0，TypeScript，npm）：智能体在沙箱中只拿到占位密钥，代理仅对每个密钥限定的主机从加密保险库中填入真实密钥，并从响应中清除；另有清理工具删除已泄露到智能体文件中的密钥。macOS 已测试，Linux 为实验性，不支持 Windows。**运营方自行提交。**
 
 ## 快速对比
 
