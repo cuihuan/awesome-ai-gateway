@@ -329,6 +329,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Vitrie](https://vitrie.com.tr) — 托管的 OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），并提供每日免费抽取与若干免费模型供起步使用。**新且未经核实**（运营方提交）；此处信息来自落地页文案，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；落地页）。
 - [Kitool](https://kitool.ai) — 托管的按量付费 AI API 网关（基础月费 $0，运营主体 Kitool, Inc.，美国特拉华州 Dover），通过单个 API Key 接入 OpenAI、Anthropic、Google Gemini、xAI Grok、DeepSeek、Qwen、GLM 与 Kimi，支持多渠道优先级路由。站内公开免鉴权模型与价格 JSON（[`/api/v1/models`](https://kitool.ai/api/v1/models)）与实时价格广场（[`/model-plaza`](https://kitool.ai/model-plaza)），并提供 MIT 协议开源 MCP 服务器（[`Kitool-Inc/kitool-mcp-server`](https://github.com/Kitool-Inc/kitool-mcp-server)）。**新且未经核实**（运营方提交）；上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-24；[模型广场](https://kitool.ai/model-plaza)，[价格 JSON](https://kitool.ai/api/v1/models)）。
 - [MixAI](https://imixai.xyz/) — 提供 OpenAI 兼容接口（基址 `https://imixai.xyz/v1`）的托管网关，可在[模型目录](https://imixai.xyz/pricing)查看各模型支持的接口格式和不同分组的价格。**新且未经核实**（运营方提交）。上游身份、模型保真度与计费均未经独立测试。（[目录数据](https://imixai.xyz/api/pricing)核对于 2026-12-24）。
+- [FreeTheAI](https://freetheai.org) — 托管的模型市场：由独立卖家上架模型，通过同一个兼容 OpenAI、Anthropic 与 Gemini 的 API 提供服务，从以加密货币充值的预付余额中按 token 计费。每个模型页面都会列出提供该模型的卖家，价格以 [JSON](https://freetheai.org/api/public/prices) 公开。**新且未经核实**（运营方提交）；运营方称每个模型在开放购买前都会经过审核，但模型保真度与计费均未经独立测试。（来源核对于 2026-12-25；[卖家条款](https://freetheai.org/seller-terms)）。
 
 
 </details>
@@ -907,6 +908,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Vitrie | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；落地页核对于 2026-12-22。OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），提供每日免费抽取与若干免费模型。信息仅来自落地页文案；上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 | Kitool | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；模型广场与价格 JSON 核对于 2026-12-24。托管按量付费网关（月费 $0），通过单 API Key 接入 OpenAI、Anthropic、Gemini、xAI Grok、DeepSeek、Qwen、GLM 与 Kimi，支持渠道优先级路由；提供免鉴权 JSON 目录 `/api/v1/models` 与实时价格广场 `/model-plaza`；另附 MIT 许可开源 MCP 服务器。上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 | MixAI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交。[目录](https://imixai.xyz/pricing)列出分组价格和各模型支持的接口格式（核对于 2026-12-24）。上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
+| FreeTheAI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交，由独立卖家组成的模型市场。[价格 JSON](https://freetheai.org/api/public/prices) 列出各模型的最低价格（核对于 2026-12-25）。使用前请核实所选卖家和计费。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
 
