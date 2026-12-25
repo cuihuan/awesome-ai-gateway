@@ -567,6 +567,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [ControlClaw](https://github.com/madarco/controlclaw) <!--s:madarco/controlclaw-->⭐ 5<!--/s--> — 面向 OpenClaw 智能体的出口防火墙与控制面板（AGPL-3.0）：把智能体的请求和 MCP 调用经由代理转发，应用站点规则和由 AI 模型判定的自然语言消息规则，把真实密码和 API 密钥保留在防火墙上并在转发时换入，使智能体只持有替身占位值，并让高风险操作等待人工审批。新防火墙默认放行并记录所有站点，需手动设为拦截；防护范围取决于模式（Docker 隔离最强，代理模式可被关闭或绕过）。较新（仓库创建于 2026 年 10 月），作者提交；未经独立测试。（来源核对于 2026-11-30）。
 - [Clever](https://github.com/funky-eyes/clever) <!--s:funky-eyes/clever-->⭐ 1<!--/s--> — 可自托管的 Java AI 网关（许可为 Apache-2.0 AND Anti-996 1.0 草案），聚合上游多个 MCP 服务，让团队通过虚拟 MCP 服务将选定的 OpenAPI 操作、一元 gRPC 方法和 A2A 智能体发布为工具（下游仅支持 MCP 2026-07-28）。维护者提交；能力取自 2026-12-12 的[开发分支](https://github.com/funky-eyes/clever/blob/8915ef531f50c8958039d56c2d909edccee95b35/README.md#capabilities)，未经独立评估。
 - [HivemindOS SuperAgent API](https://hivemindos.app/superagent-api/) — 托管工具网关：通过一个 MCP 连接（Streamable HTTP，OAuth 或 API key）或 REST API，让 Agent 使用记忆、网页数据、媒体、模型与托管等操作，按次从预付余额计费，密钥可设置权限范围与限额；公开端点可在执行前查看价格。闭源。**厂商提交，未经评估**。（[MCP 指南](https://hivemindos.app/superagent-api/docs/mcp)，核对于 2026-12-25）。
+- [API.market MCP Gateway](https://api.market/mcp) — 基于 API 市场的托管 MCP 网关：一个 Streamable HTTP 端点（`https://api.market/api/mcp/gateway`，OAuth 或 API key），Agent 可按需发现并调用第三方与自营 API。多数 API 有免费档，付费使用按 API 套餐或按量付费钱包结算。托管服务闭源。**运营方提交，本清单未独立评测**。（[文档](https://api.market/mcp)，核对于 2026-12-25）。
 
 
 ## 🔧 更多按能力分（横切关注点）
