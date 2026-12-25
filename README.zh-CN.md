@@ -331,6 +331,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [MixAI](https://imixai.xyz/) — 提供 OpenAI 兼容接口（基址 `https://imixai.xyz/v1`）的托管网关，可在[模型目录](https://imixai.xyz/pricing)查看各模型支持的接口格式和不同分组的价格。**新且未经核实**（运营方提交）。上游身份、模型保真度与计费均未经独立测试。（[目录数据](https://imixai.xyz/api/pricing)核对于 2026-12-24）。
 
 
+- [PiCode AI](https://picode.ai/) — 面向开发者的托管多模型 API 网关，统一接入 Claude、GPT、Gemini、DeepSeek、Grok 与 Kimi，并提供 Claude Code、Codex 接入指南及 API Key/用量管理。**新服务，尚未验证**（运营方提交）— 模型保真度、上游厂商身份、计费、隐私与可用性尚未经过独立测试。（资料核对于 2026-12-25；[文档](https://picode.ai/docs)）。
 </details>
 
 > 💡 任何网关都能再省一笔：开**语义缓存**（Kong、Bifrost、Zuplo），设**消费上限**（Cloudflare、Zuplo、Pydantic/Logfire），简单请求路由到便宜模型（见[智能路由](#-智能路由与模型选择)）。

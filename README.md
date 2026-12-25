@@ -357,6 +357,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [MixAI](https://imixai.xyz/) - Hosted gateway with an OpenAI-compatible base URL (`https://imixai.xyz/v1`) and a [model catalog](https://imixai.xyz/pricing) that lists endpoint formats and prices by routing group. **New & unverified** (operator-submitted). Upstream identity, model fidelity and billing have not been independently tested. ([Catalog data](https://imixai.xyz/api/pricing) reviewed 2026-12-24).
 
 
+- [PiCode AI](https://picode.ai/) - Hosted multi-model API gateway providing unified access to Claude, GPT, Gemini, DeepSeek, Grok and Kimi, with setup guides for Claude Code and Codex plus API-key and usage management. **New & unverified** (operator-submitted); model fidelity, upstream provider identity, billing, privacy and uptime are not independently tested. (Source reviewed 2026-12-25; [documentation](https://picode.ai/docs)).
 </details>
 
 > 💡 Squeeze more from any gateway: enable **semantic caching** (Bifrost, Zuplo; Kong's `ai-semantic-cache` is Enterprise), set **spend limits** (Cloudflare, Zuplo, Pydantic/Logfire), and route easy prompts to cheap models (see Smart routing).
