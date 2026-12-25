@@ -464,6 +464,7 @@ ream that fails after it has started is not replayed, and there is no caching, a
 
 
 - [Wireseal](https://github.com/arshiaxbt/wireseal) <!--s:arshiaxbt/wireseal-->⭐ 3<!--/s--> - TypeScript/Cloudflare Workers gateway (AGPL-3.0 server; Apache-2.0 SDKs & CLI) exposing OpenAI Chat/Responses, Anthropic Messages (`/v1/messages`), and Streamable HTTP MCP (`/mcp`) over 6 1-Click zero-card OAuth free-tier providers and up to 100 BYOK slots with 0% markup, per-response Ed25519 receipts compacted into an RFC 6962 C2SP Merkle transparency log, fail-closed `:zdr`, and RAM-only `:redact` secret scrubbing. Early-stage (released 2026-12, single maintainer; self-hostable on Cloudflare Workers Free + Neon Postgres Free). (Source reviewed 2026-12-25).
+- [9RouterX](https://github.com/yanstd888/9routerx) <!--s:yanstd888/9routerx-->⭐ 419<!--/s--> - MIT self-hosted Go gateway in one binary that routes requests across providers, with automatic failover and per-key budgets.
 
 ## 🏢 Enterprise & compliance
 

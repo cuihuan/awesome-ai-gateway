@@ -439,6 +439,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 
 
 - [Wireseal](https://github.com/arshiaxbt/wireseal) <!--s:arshiaxbt/wireseal-->⭐ 3<!--/s--> — TypeScript / Cloudflare Workers 开源网关（服务端 AGPL-3.0，SDK 与 CLI 为 Apache-2.0），提供 OpenAI Chat/Responses、Anthropic Messages（`/v1/messages`）与远程 MCP（`/mcp`）接口，统一接入 6 个免信用卡 1-Click OAuth 免费层提供方及最多 100 个 BYOK 插槽，零加价；每次响应附带 Ed25519 密码学收据并压缩至 RFC 6962 C2SP Merkle 透明日志，支持严格 `:zdr` 与内存级 `:redact` 脱敏。早期项目（2026-12 开源、单人维护，可部署于 Cloudflare Workers 免费版 + Neon Postgres 免费版）。（来源核对于 2026-12-25）。
+- [9RouterX](https://github.com/yanstd888/9routerx) <!--s:yanstd888/9routerx-->⭐ 419<!--/s--> - MIT 许可的自托管 Go 网关，单个二进制文件，在多个服务商之间路由请求，支持自动故障转移和按 key 设置预算。
 
 ## 🏢 企业合规
 
