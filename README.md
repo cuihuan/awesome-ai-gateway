@@ -462,6 +462,8 @@ _Pain point: "My keys, my infra, no per-token middleman fee."_
 ream that fails after it has started is not replayed, and there is no caching, auth layer or dashboard. The fallback runs only when `FALLBACK_KEY` is set, and its default endpoint is a reseller maintained by the project's own maintainer (set `FALLBACK_BASE` to use another provider). Maintainer-submitted; source-documented, not runtime-tested here. (Source reviewed 2026-11-30).
 
 
+- [Wireseal](https://github.com/arshiaxbt/wireseal) <!--s:arshiaxbt/wireseal-->⭐ 1<!--/s--> - TypeScript/Cloudflare Workers gateway (AGPL-3.0 server; Apache-2.0 SDKs & CLI) exposing OpenAI Chat/Responses, Anthropic Messages (`/v1/messages`), and Streamable HTTP MCP (`/mcp`) over 6 1-Click zero-card OAuth free-tier providers and up to 100 BYOK slots with 0% markup, per-response Ed25519 receipts compacted into an RFC 6962 C2SP Merkle transparency log, fail-closed `:zdr`, and RAM-only `:redact` secret scrubbing. Early-stage (released 2026-12, single maintainer; self-hostable on Cloudflare Workers Free + Neon Postgres Free). (Source reviewed 2026-12-25).
+
 ## 🏢 Enterprise & compliance
 
 _Pain point: "Audit logs, PII redaction, RBAC, on-prem, and the EU AI Act."_

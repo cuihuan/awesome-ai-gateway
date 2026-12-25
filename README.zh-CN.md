@@ -437,6 +437,8 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 名。流式响应开始后若失败不会重放，也不含缓存、鉴权层或仪表盘。仅在设置 `FALLBACK_KEY` 时才会回退，默认回退端点是项目维护者自己维护的中转服务（可通过 `FALLBACK_BASE` 改用其他供应商）。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-11-30）。
 
 
+- [Wireseal](https://github.com/arshiaxbt/wireseal) <!--s:arshiaxbt/wireseal-->⭐ 1<!--/s--> — TypeScript / Cloudflare Workers 开源网关（服务端 AGPL-3.0，SDK 与 CLI 为 Apache-2.0），提供 OpenAI Chat/Responses、Anthropic Messages（`/v1/messages`）与远程 MCP（`/mcp`）接口，统一接入 6 个免信用卡 1-Click OAuth 免费层提供方及最多 100 个 BYOK 插槽，零加价；每次响应附带 Ed25519 密码学收据并压缩至 RFC 6962 C2SP Merkle 透明日志，支持严格 `:zdr` 与内存级 `:redact` 脱敏。早期项目（2026-12 开源、单人维护，可部署于 Cloudflare Workers 免费版 + Neon Postgres 免费版）。（来源核对于 2026-12-25）。
+
 ## 🏢 企业合规
 
 *痛点："审计日志、PII 脱敏、RBAC、私有化部署，外加欧盟 AI 法案。"*
