@@ -357,6 +357,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [MixAI](https://imixai.xyz/) - Hosted gateway with an OpenAI-compatible base URL (`https://imixai.xyz/v1`) and a [model catalog](https://imixai.xyz/pricing) that lists endpoint formats and prices by routing group. **New & unverified** (operator-submitted). Upstream identity, model fidelity and billing have not been independently tested. ([Catalog data](https://imixai.xyz/api/pricing) reviewed 2026-12-24).
 
 
+- [QCode](https://qcode.cc) - Independent API service exposing Anthropic Messages and OpenAI-compatible endpoints for AI coding tools (Claude Code, Codex CLI, Cursor, Cline), with personal 30-day plans from $9 and 7-day pay-as-you-go packs from $4. **New & unverified** (operator-submitted); model fidelity, uptime and billing have not been independently tested. ([Docs](https://docs.qcode.cc), [Pricing](https://qcode.cc/en/models), submitted 2026-12-18).
 </details>
 
 > 💡 Squeeze more from any gateway: enable **semantic caching** (Bifrost, Zuplo; Kong's `ai-semantic-cache` is Enterprise), set **spend limits** (Cloudflare, Zuplo, Pydantic/Logfire), and route easy prompts to cheap models (see Smart routing).
