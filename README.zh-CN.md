@@ -593,6 +593,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Not Diamond](https://www.notdiamond.ai) — SOTA 模型路由智能，OpenRouter Auto 的幕后引擎。
 - [Martian](https://withmartian.com) — 模型路由商业先驱，与埃森哲合作。
 - [Inworld Router](https://inworld.ai/router) — 一个 API 打通 200+ 模型，按查询复杂度实时路由，**0 加价**（直通定价）；另提供开源模型的一方实时推理。研究预览中。
+- [SentioGate](https://sentiogate.app) — 托管的 OpenAI 兼容 LLM 路由器，使用你自己的厂商 Key（BYOK），0 加价；支持自动选择模型、某个模型失败时自动回退到另一个模型，以及长对话裁剪与缓存。
 - [RouteLLM](https://github.com/lm-sys/RouteLLM) <!--s:lm-sys/RouteLLM-->⭐ 5.8k<!--/s--> — LMSYS 开源路由框架（研究级；2024 年后停更，但仍是经典论文+代码）。
 - [OpenRouter Auto](https://openrouter.ai) — 一个模型 ID（`openrouter/auto`）按 prompt 自动路由。
 - [Unify](https://unify.ai) — 早期神经网络 LLM 路由（公司已转向 Agent 方向）。
