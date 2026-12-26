@@ -246,7 +246,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 4<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（81 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（84 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -329,6 +329,9 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Vitrie](https://vitrie.com.tr) — 托管的 OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），并提供每日免费抽取与若干免费模型供起步使用。**新且未经核实**（运营方提交）；此处信息来自落地页文案，上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-22；落地页）。
 - [Kitool](https://kitool.ai) — 托管的按量付费 AI API 网关（基础月费 $0，运营主体 Kitool, Inc.，美国特拉华州 Dover），通过单个 API Key 接入 OpenAI、Anthropic、Google Gemini、xAI Grok、DeepSeek、Qwen、GLM 与 Kimi，支持多渠道优先级路由。站内公开免鉴权模型与价格 JSON（[`/api/v1/models`](https://kitool.ai/api/v1/models)）与实时价格广场（[`/model-plaza`](https://kitool.ai/model-plaza)），并提供 MIT 协议开源 MCP 服务器（[`Kitool-Inc/kitool-mcp-server`](https://github.com/Kitool-Inc/kitool-mcp-server)）。**新且未经核实**（运营方提交）；上游身份、模型保真度与计费均未经独立测试。（来源核对于 2026-12-24；[模型广场](https://kitool.ai/model-plaza)，[价格 JSON](https://kitool.ai/api/v1/models)）。
 - [MixAI](https://imixai.xyz/) — 提供 OpenAI 兼容接口（基址 `https://imixai.xyz/v1`）的托管网关，可在[模型目录](https://imixai.xyz/pricing)查看各模型支持的接口格式和不同分组的价格。**新且未经核实**（运营方提交）。上游身份、模型保真度与计费均未经独立测试。（[目录数据](https://imixai.xyz/api/pricing)核对于 2026-12-24）。
+- [Veselo](https://veselo.ai) — 由 VSL Corp LLC 运营的托管网关，提供 OpenAI 兼容端点（`/v1`）、Anthropic Messages（`/v1/messages`）及远程 Streamable HTTP MCP 服务（`/mcp`，支持 OAuth 2.1）；以卢布预付余额（支持 SBP、俄罗斯银行卡及对公发票）覆盖 210+ 个文本、视频、图像、语音、音乐与向量模型，并提供公开的 `/v1/models` 目录、CLI（`npx veselo-ai`）及 TypeScript、Go、PHP SDK。**新且未经核实**（运营方提交）；模型保真度、路由与计费未经独立测试。（来源核对于 2026-12-26；[仓库](https://github.com/KOLAYDER69/veselo-ai)，[模型目录](https://veselo.ai/models)）。
+- [FreeTheAI](https://freetheai.org) — 由独立卖家上架模型的托管市场，通过统一的 OpenAI、Anthropic 与 Gemini 兼容 API 提供服务，从预付美元余额按 token 计费；每个模型上架前须经 FreeTheAI 审核，定价通过 [`/api/public/prices`](https://freetheai.org/api/public/prices) 公开，每个模型页面列出可用卖家。**新且未经核实**（运营方提交）；卖家审核与计费未经独立测试。（来源核对于 2026-12-26；[卖家条款](https://freetheai.org/seller-terms)）。
+- [PiCode AI](https://picode.ai) — 托管网关（api.picode.ai），以人民币预付余额（按渠道折扣计费）接入 Anthropic Claude、OpenAI GPT 与 Google Gemini 模型，提供 Claude Code 与 Codex 接入指南；部分渠道通过运营方持有的厂商账号路由，存在厂商 ToS / 封号风险。**新且未经核实**（运营方提交）；模型保真度、上游供应商身份与计费未经独立测试。（来源核对于 2026-12-26；[价格](https://picode.ai/pricing)，[文档](https://picode.ai/docs)）。
 
 
 </details>
@@ -910,6 +913,9 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Vitrie | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；落地页核对于 2026-12-22。OpenAI 与 Anthropic 兼容中转，从预付美元余额按 token 计费（$1 约合 1500 万基础 token；倍率大于 1 的模型消耗更快），提供每日免费抽取与若干免费模型。信息仅来自落地页文案；上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 | Kitool | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；模型广场与价格 JSON 核对于 2026-12-24。托管按量付费网关（月费 $0），通过单 API Key 接入 OpenAI、Anthropic、Gemini、xAI Grok、DeepSeek、Qwen、GLM 与 Kimi，支持渠道优先级路由；提供免鉴权 JSON 目录 `/api/v1/models` 与实时价格广场 `/model-plaza`；另附 MIT 许可开源 MCP 服务器。上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
 | MixAI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交。[目录](https://imixai.xyz/pricing)列出分组价格和各模型支持的接口格式（核对于 2026-12-24）。上游身份、模型保真度与计费未经独立测试；用前先跑 canary。 |
+| Veselo | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交（VSL Corp LLC）；仓库与模型目录核对于 2026-12-26。覆盖 210+ 模型（文本/视频/图像/语音/音乐/向量），提供 OpenAI `/v1`、Anthropic `/v1/messages` 与远程 MCP（`/mcp`，OAuth 2.1）；卢布预付（SBP/俄罗斯银行卡/对公）；含 CLI 与多语言 SDK。模型保真度、路由与计费未经独立测试；用前先跑 canary。 |
+| FreeTheAI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交的卖家市场；卖家条款与[价格 JSON](https://freetheai.org/api/public/prices) 核对于 2026-12-26。卖家上架须经 FreeTheAI 审核后方可被买家调用；路由、命名与计费由 FreeTheAI 控制。卖家与计费未经独立测试；用前先跑 canary。 |
+| PiCode AI | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；价格页与文档核对于 2026-12-26。中文托管网关（api.picode.ai），以人民币预付+渠道折扣接入 Claude、GPT 与 Gemini；部分渠道文档自述经运营方持有的厂商账号路由（厂商 ToS/封号风险）。模型保真度、上游身份与计费未经独立测试；用前先跑 canary。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
 
