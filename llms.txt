@@ -34,7 +34,7 @@ Use it to pick an AI gateway by need (cost-first, self-hosted, enterprise & comp
 - [Testing and auditing a gateway](https://github.com/cuihuan/awesome-ai-gateway/blob/main/docs/gateway-testing.md): the six things a gateway can change that your code cannot see (latency, availability, protocol fidelity, which model answers, the bill, who sees the prompt) and a differential test for each, the measurement pitfalls, what 2026's audits found, and a 30-minute self-audit with canary_check.py and llm-gateway-bench.
 
 ## Guides
-- [How to reduce LLM API costs](https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html): the ranked cost levers — model choice (up to ~55× per task in the 2026-11-30 tables), caching, routing and 0%-markup gateways.
+- [How to reduce LLM API costs](https://cuihuan.github.io/awesome-ai-gateway/reduce-llm-api-costs.html): the ranked cost levers — model choice (up to ~55× per task in the 2026-12-26 tables), caching, routing and 0%-markup gateways.
 
 ## Tools (interactive)
 - [Gateway picker](https://cuihuan.github.io/awesome-ai-gateway/gateway-picker.html): answer one question, get a vetted gateway recommendation by need (cost, self-hosting, enterprise, China, MCP/agents).
