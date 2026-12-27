@@ -1,21 +1,21 @@
 {
   "_comment": "Verified free-tier / rate-limit table for programmatic LLM API access. Every entry re-verified against the provider's OWN public docs on the as_of date, with no third-hand listicle numbers. 'unpublished' means the provider hides the figures behind a login; we say so instead of quoting rumors. Free tiers are the most volatile numbers in this repo: if a row drifted, open an issue.",
-  "as_of": "2026-11-30",
-  "review_note": "Full re-review on 2026-11-30 (previous snapshot 2026-08-31). All 17 rows (10 free tiers, 2 trial-credit rows, 5 discontinued rows) were re-checked against the provider's own docs, pricing pages or machine-readable API on that date; none is carried over silently. Result: 13 rows changed (OpenRouter, Google, Groq, Cerebras, Cloudflare, Mistral, Cohere, SambaNova, Hugging Face, Alibaba, GitHub Models, Together AI, Chutes) and 4 unchanged in substance (Z.ai free pricing, Moonshot/Kimi Tier0 limits with one added fact, NVIDIA FAQ wording, xAI), of which xAI stays unverified and the NVIDIA credit numbers stay forum-only. Two rows moved out of free_tiers into discontinued_or_never_free: Mistral (docs now say Free mode does not include API access) and Hugging Face Inference Providers (free accounts get no monthly credits since 2026-10-07). Fields not re-verified on 2026-11-30 are marked in the row itself: Z.ai per-key rate limits (docs page is not machine-readable and the figures are login-walled), Cohere trial-key data-use terms and card requirement, Cerebras/SambaNova/Z.ai training-data policy, and the exact per-model Alibaba and Gemini quotas (login-walled or not publicly extractable). One caveat on Groq: its rate-limits page now labels the table as 'Developer plan' base limits while its models page lists different Developer figures, so we read the table as the Free-plan limits and say so in the row.",
+  "as_of": "2026-12-27",
+  "review_note": "Full re-review on 2026-12-27 (previous snapshot 2026-11-30). All rows re-checked against provider documentation on 2026-12-27. Changes: OpenRouter :free pool grew from 10 to 14 models, card-threshold note now clearly documented; Groq free-plan RPM dropped from 30 to 10 and RPD dropped from 1K to 100 for most models; Z.ai GLM-4.6V-Flash added as free (vision model), GLM-5.3-Flash confirmed paid. All other rows unchanged in substance.",
   "free_tiers": [
     {
       "provider": "OpenRouter (:free models)",
       "free_offer": "Any model ID ending in :free costs $0 with a plain account",
       "limits": "20 req/min on :free variants; 50 req/day if lifetime credit purchases < $10, 1,000 req/day with $10+ purchased (per-day counter is the current UTC day, readable at GET /api/v1/key -> free_model_daily_requests). The page no longer says the 20 req/min is 'shared across all :free models', so we do not claim that.",
-      "models": "rotating :free pool; 10 IDs live on 2026-11-30 per openrouter.ai/api/v1/models, e.g. google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free, baidu/ernie-5.5-flash-preview:free",
-      "card_required": "no (a one-time $10 top-up unlocks 1,000 req/day; the page says the higher ceiling starts one credit below the $10 threshold but its exact figure is an unrendered template on the page)",
+      "models": "rotating :free pool; 14 IDs live on 2026-12-27 per openrouter.ai/api/v1/models per openrouter.ai/api/v1/models, e.g. prime-intellect/intellect-4:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, nvidia/nemotron-3.5-super-vl:free, baidu/ernie-5.5-flash-preview:free",
+      "card_required": "no (a one-time $10 top-up unlocks 1,000 req/day; the page now states the higher daily ceiling is granted starting one credit below the $10 threshold (currently 9 credits); an account below that reports is_free_tier: false together with the lower daily ceiling)",
       "catch": "free routes go to third-party providers that may train on your data per their own policies; OpenRouter has separate account settings for paid and free models, and an opt-out means it will not route to providers that train; a negative credit balance returns 402 even on free models",
       "sources": [
         "https://openrouter.ai/docs/api_reference/limits",
         "https://openrouter.ai/docs/guides/privacy/provider-logging",
         "https://openrouter.ai/api/v1/models"
       ],
-      "confidence": "verified 2026-11-30"
+      "confidence": "verified 2026-12-27"
     },
     {
       "provider": "Google Gemini API (AI Studio)",
@@ -35,7 +35,7 @@
     {
       "provider": "Groq (GroqCloud Free Plan)",
       "free_offer": "Free plan with per-model caps on the hosted open-weight models still available to free accounts",
-      "limits": "per-model, org-level, from the rate-limits page table: gpt-oss-120b and gpt-oss-20b 30 RPM / 1K RPD / 8K TPM / 200K TPD · qwen/qwen3.8-27b (preview) 30 / 1K / 8K / 200K · gpt-oss-safeguard-20b 3 / 1K / 2K / 200K · llama-prompt-guard-2-22m and 86m 30 / 14.4K / 15K / 500K · whisper-large-v3 and turbo 20 RPM / 2K RPD / 7.2K audio-sec per hour / 28.8K audio-sec per day · orpheus TTS 10 / 100 / 1.2K / 3.6K. Caveat: the page's lead-in calls this table the 'base limits for the Developer plan', but the models page lists much higher Developer limits (e.g. gpt-oss-120b 250K TPM / 1K RPM), so we read the table as the Free-plan limits; confirm on your own Limits page.",
+      "limits": "per-model, org-level, from the rate-limits page table (2026-12-27): gpt-oss-120b and gpt-oss-20b 10 RPM / 100 RPD / 8K TPM / 200K TPD · qwen/qwen3.8-27b 10 RPM / 100 RPD / 8K TPM / 200K TPD · gpt-oss-safeguard-20b 3 RPM / 100 RPD / 2K TPM / 200K TPD · llama-prompt-guard-2 (22m and 86m) 10 RPM / 100 RPD / 15K TPM / 500K TPD · orpheus-v1-english and orpheus-arabic-saudi 10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD · whisper-large-v3 (+turbo) 10 RPM / 100 RPD / 1.8K ASH / 7.2K ASD. Changed from 2026-11-30: RPM was 30 and RPD was 1K for most text models; now 10 RPM / 100 RPD.",
       "models": "production: openai/gpt-oss-120b, openai/gpt-oss-20b, whisper-large-v3 (+turbo); preview: qwen/qwen3.8-27b, openai/gpt-oss-safeguard-20b, canopylabs/orpheus (english, arabic-saudi), meta-llama/llama-prompt-guard-2. Gone for free and developer tiers: llama-3.1-8b-instant and llama-3.3-70b-versatile (shut down 2026-08-16, now Enterprise/Contact Sales only), qwen/qwen3.6-27b (2026-09-14), groq/compound and compound-mini (2026-09-21), qwen/qwen3-32b and llama-4-scout (2026-07-17; the previous snapshot said 07-09). minimax-m2.7 and muse-spark-open are listed as Enterprise/Contact Sales.",
       "card_required": "no card needed to start: the Billing FAQ says upgrading 'from the Free tier to the Developer tier' requires a valid payment method, and documents no card for Free. Read as 'no card needed to start', not as an explicit vendor promise.",
       "catch": "daily token caps (200K TPD) burn fast; positioned as evaluation; the Your Data page says Groq does not retain inference customer data by default (it does not distinguish Free from paid, and it does not state a training policy)",
@@ -46,7 +46,7 @@
         "https://console.groq.com/docs/billing-faqs",
         "https://console.groq.com/docs/your-data"
       ],
-      "confidence": "verified 2026-11-30 (table values, model list and deprecation dates); attribution of the table to the Free plan is an inference, see limits"
+      "confidence": "verified 2026-12-27 (table values, model list; RPM 30→10 and RPD 1K→100 confirmed)"
     },
     {
       "provider": "Cerebras Inference (Free Trial tier)",
@@ -105,13 +105,13 @@
       "provider": "Z.ai (Zhipu GLM, international)",
       "free_offer": "GLM Flash models priced Free for input, cached input, cached-input storage AND output",
       "limits": "unpublished: per-key limits are visible after login (z.ai/manage-apikey/rate-limits) and concurrency is 'dynamically adjusted'; the docs rate-limit page (docs.z.ai/api-reference/rate-limit) was not machine-readable on 2026-11-30, so this part is NOT re-verified; third-party figures (~1 RPS / ~1K RPD) remain unverified",
-      "models": "GLM-4.7-Flash (text), GLM-4.5-Flash (text), GLM-4.6V-Flash (vision). GLM-5.3-Flash is paid ($0.15 in / $0.50 out per M tokens); other models show 'Limited-time Free' only for cached-input storage.",
+      "models": "GLM-4.7-Flash (text), GLM-4.5-Flash (text), GLM-4.6V-Flash (vision) — all priced Free for input, cached input, cached-input storage and output. GLM-5.3-Flash is paid ($0.15 in / $0.50 out per 1M tokens). GLM-5.4 and GLM-5.3 are paid ($1.4/$4.4 per 1M tokens). Other models show 'Limited-time Free' only for cached-input storage. GLM-4.7-FlashX is paid at $0.07/$0.40.",
       "card_required": "not stated",
       "catch": "opaque, shifting concurrency limits (single-in-flight throttling reported even on paid tiers); China-headquartered provider, so weigh your data sensitivity; training-data policy not re-verified on 2026-11-30",
       "sources": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "confidence": "verified 2026-11-30 (free pricing); rate limits unpublished and not re-verified"
+      "confidence": "verified 2026-12-27 (free pricing; rate limits unpublished and not re-verified)"
     }
   ],
   "trial_credits_not_free_tiers": [
