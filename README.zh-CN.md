@@ -772,25 +772,25 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 ### 🔒 谁看得到你的 prompt？—— 数据留存矩阵
 
-_第一大信任问题，而全网没有一份中立的跨厂商答案。这里有一份，全部来自一手来源（[机器可读](data/data_retention.json)，<!--rvd-->2026-11-30<!--/rvd--> 核验）。自托管网关不列——数据面你自己掌控。_
+_第一大信任问题，而全网没有一份中立的跨厂商答案。这里有一份，全部来自一手来源（[机器可读](data/data_retention.json)，<!--rvd-->2026-12-27<!--/rvd--> 核验）。自托管网关不列——数据面你自己掌控。_
 
 | 托管网关                                                                                         | 默认记录正文        | ZDR / 无日志                                                  | 训练你的 prompt                               | 默认留存                                    |
 | -------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------- | ----------------------------------------- | --------------------------------------- |
-| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) | ❌ 否 | ⚠️ 拆开看：自身层 ✅ 免费默认；**上游** ZDR 需主动开启：单次请求免费，团队级 $0.10/千次请求，均需付费账户 | ❌ 否（自身）；上游需开过滤（BYOK 请求不强制） | 自身层 0 天；Claude Fable 模型 30 天（无 ZDR 厂商） |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) | ❌ 否 | ⚠️ 拆开看：自身层 ✅ 免费默认；**上游** ZDR 与 Audited ZDR（Standard/Strict）需主动开启：单次免费，团队级 $0.10/千次请求（付费/Token Pass） | ❌ 否（自身）；上游需开过滤（BYOK 请求不强制） | 自身层 0 天；Claude Fable 模型 30 天（无 ZDR 厂商） |
 | [Eden AI](https://www.edenai.co/privacy) | ❌ 否 | ✅ **默认**（自身层） | ❌ 否（自身） | 默认不落盘；异步结果 7 天 |
-| [Requesty](https://www.requesty.ai/security) | ✅ **是**（自助套餐默认开） | ⚠️ 组织级 ZDR 需书面申请；按 Key 关日志可自助 | ❌ 付费套餐不训练；⚠️ 免费套餐：「Training Permitted Models」（自身）；上游需开 | 开日志则 30 天（法兰克福，备份另 +35 天）· 关闭则 0 天 |
-| [OpenRouter](https://openrouter.ai/privacy) | ❌ 否 | ✅ 可选开（`zdr:true`，全局/按模型组/单请求）；⚠️ 自助账户默认允许「Safety Retention」端点，除非选 ZDR-only | ❌ 否（自身）；⚠️ **取决于上游**（免费/付费为两套隐私设置，务必逐一确认） | 0 天，除非你开日志；被 CSAM 筛查标记的内容可能被留存 |
-| [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | ✅ **是** | ⚠️ 可选开，**仅限 Unified Billing 流量**；不控制网关日志 | ❌ 否（Trust Hub，附「未经客户同意」限定语） | 新网关（2026-09-24 起创建）免费版 3 天/付费版 7 天 · 旧网关直到手动删除 |
-| [Portkey（云）](https://portkey.ai/docs/introduction/what-is-portkey) | ✅ **是** | ⚠️ 单请求 `x-portkey-debug:false`；组织级仅指标模式属企业版 | ❔ 未说明 | Dev 3 天 · Pro 30 天 |
+| [Requesty](https://www.requesty.ai/security) | ⚠️ **文档冲突**（2026-08-14 条款：默认开；2026-12-18 安全页/文档：默认关） | ⚠️ 条款要求书面申请；2026-12-18 文档提供合规页两个单向自助 ZDR 开关 | ❌ 付费套餐不训练；⚠️ 免费套餐：「Training Permitted Models」（自身）；上游需开 | 开日志则 30 天（法兰克福，备份另 +35 天）· 关闭则 0 天 |
+| [OpenRouter](https://openrouter.ai/privacy) | ❌ 否 | ✅ 可选开（`zdr:true`，全局/按模型组/单请求）；⚠️ 自助账户默认允许「Safety Retention」端点，除非选 ZDR-only | ❌ 否（自身）；⚠️ **取决于上游**（免费/付费为两套隐私设置，务必逐一确认） | 0 天，除非开日志；Files API 保留至删除；被 CSAM 筛查标记的内容可能被留存 |
+| [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | ✅ **是** | ⚠️ 可选开，**仅限 Unified Billing 流量**；不控制网关日志 | ❌ 否（Trust Hub：不用客户数据训练公开大模型/生成式 AI） | 免费与付费均为 7 天（2026-12-01 可观测计费切换起，覆盖 2026-09-24 后新网关）· 旧网关直到手动删除 |
+| [Portkey（云）](https://portkey.ai/docs/introduction/what-is-portkey) | ✅ **是** | ⚠️ 单请求 `x-portkey-debug:false`；组织级仅指标模式属企业版 | ❔ 未说明（已核验隐私政策/条款/DPA 全文均未提及） | Dev 3 天 · Pro 30 天 |
 | [Helicone（云）](https://docs.helicone.ai/features/advanced-usage/omit-logs)                    | ✅ **是**（日志代理） | ⚠️ 仅 omit 头，无品牌 ZDR                                        | ❔ 未说明（2023-24 法律文件未涉及）                    | 免费 7 天 · Pro 1 月 · Team 3 月 · 企业版**永久** |
-| [Martian](https://www.withmartian.com/terms-of-service)                                      | ❔ 未说明         | ❌ **未说明**                                                  | 🔴 **是——按 ToS**（授权用你的 Input Data 训练其模型）   | 未说明                                     |
+| [Martian](https://withmartian.com/terms-of-service)                                          | ❔ 未说明         | ❌ **未说明**                                                  | 🔴 **是——按 ToS**（授权用你的 Input Data 训练其模型）   | 未说明                                     |
 
 | 原厂云                                                                                                              | 默认记录正文                                                      | ZDR                                               | 训练你的 prompt                    | 默认留存                                                             |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------- |
-| [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) | ⚠️ **取决于模型**——默认 `inherit`，并非零留存 | ⚠️ 可配置（`data_retention_mode: none`）——强制留存的模型需申请审批（Claude Fable：`aws_review`，30 天） | ❌ 否（厂商拿不到内容） | 仅在你设置且获准 `none` 时为 0 天；`aws_review` 模型 30 天 |
-| [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy) | ⚙️ 仅人工复核标记内容 | ⚠️ 需审批（Limited Access 申请）；⚠️ 2026-11-01 起发布的模型将不再提供 | ❌ 否 | 有条件（⚠️ 旧的"30 天"表述已于 2025-10 移除） |
-| [Google Vertex AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) | ⚙️ 可配置——⚠️ 分界在**合同**：GCP 服务条款客户在范围内，Master Agreement 客户默认豁免 | ⚠️ 需申请/企业版——⚠️ 对 Frontier 与「Advanced AI」模型**被覆盖**（30 天日志） | ❌ 否 | 滥用日志 90 天 · 缓存 24 小时 · Frontier/Advanced AI 模型 30 天 · 其余才 0 天 |
-| [OpenAI（直连 API）](https://developers.openai.com/api/docs/guides/your-data) | ✅ **是**（30 天滥用监控） | ⚠️ 需审批（走销售）：ZDR 或 Modified Abuse Monitoring | ❌ 否（API，自 2023 起） | 30 天——✅ 纽约时报案**向前保全令已于 2025-09-26 终止**；残留保全与 Safety Retention 仍在 |
+| [AWS Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) | ⚠️ **取决于模型**——默认 `inherit`，并非零留存 | ⚠️ 可配置（`data_retention_mode: none`）；`aws_review` 模型（Claude Fable/Opus 5.6/CVP）需审批；支持 OpenAI ZDR/PSP 预览（GPT-6 Cyber 除外） | ❌ 否（厂商拿不到内容） | 仅在你设置且获准 `none` 时为 0 天；`aws_review` 与 GPT-6 Cyber 模型 30 天 |
+| [Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy) | ⚙️ 仅人工复核标记内容 | ⚠️ 需审批（Limited Access 申请）；⚠️ **2027-01-15** 起发布的新模型将不再支持（2026-12-15 文档更新） | ❌ 否 | 有条件（⚠️ 旧的"30 天"表述已于 2025-10 移除） |
+| [Google Vertex AI](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention) | ⚙️ 可配置——⚠️ 分界在**合同**：GCP 服务条款客户在范围内，Master Agreement 客户默认豁免 | ⚠️ 需申请/企业版——⚠️ 对 Frontier 与「Advanced AI」模型**被覆盖**（30 天日志） | ❌ 否 | 滥用日志 90 天 · 缓存 24 小时 · Frontier/Advanced AI 模型 30 天 · 其余才 0 天 |
+| [OpenAI（直连 API）](https://developers.openai.com/api/docs/guides/your-data) | ✅ **是**（30 天滥用监控） | ⚠️ 需审批（走销售）：ZDR、Private Retention w/ PSP（支持 HIPAA/BAA）或 Safety Retention | ❌ 否（API，自 2023 起） | 30 天——✅ 纽约时报案**向前保全令已于 2025-09-26 终止**；残留保全与 Safety Retention 仍在 |
 
 > **所有人都漏掉的两点：** (1) **在任何路由上，你的真实暴露面取决于你路由到的_上游_，而非路由自身的政策**——"默认 ZDR"的路由，只要不开 ZDR-only / 禁训练过滤，照样会打到会留存（或训练）的上游。(2) **"30 天后删除"未必有约束力**——OpenAI 的向前保全令已于 2025-09-26 终止（残留保全仍在），Azure 悄悄撤掉了 30 天承诺，Vertex 的 Advanced AI 附录可直接覆盖 ZDR。真要紧时，把 ZDR 写进_合同_，并读你具体上游端点的政策，而不是看门面营销。逐行证据 + 来源链接见 [`data/data_retention.json`](data/data_retention.json)。
 

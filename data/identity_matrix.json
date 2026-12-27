@@ -1,7 +1,7 @@
 {
   "_comment": "Identity & governance matrix per gateway vendor: SSO / SCIM / RBAC / audit logs, and which pricing tier gates each ('the SSO tax'). Control-plane features only: data-plane auth plugins (APISIX openid-connect, Higress key-auth, etc.) protect proxied APIs, not the gateway's own console, and are deliberately excluded. All claims from primary vendor sources (docs, pricing pages, OSS config files and source trees), accessed on the as_of date. 'not documented' = the vendor's docs are silent, NOT a confirmed 'no'. Tier gating moves without announcement; verify against live docs before signing.",
-  "as_of": "2026-11-30",
-  "review_note": "Full re-review on 2026-11-30 (previous snapshot 2026-08-31 was a partial review). All 10 vendor rows (40 axis cells: SSO, SCIM, RBAC, audit logs) were re-read against current vendor docs, pricing pages and, where the question was OSS availability, the source tree or default config (LiteLLM scim_v2.py and ui_sso.py, Kong kong.conf.default, APISIX config.yaml.example, Portkey 2.0.0 branch tree, Higress console model) rather than the repository licence. 31 cells and 9 rows changed (the Kaeso row, added by PR #223 after this review's baseline, is carried over unchanged; its cited docs pages were re-read on 2026-11-30). Substantive corrections: LiteLLM SCIM deprovisioning now blocks a user's keys instead of deleting them; Portkey is now Prisma AIRS AI Gateway under Palo Alto Networks, its pricing page redirects away, its plans now read Dev/Pro ($49)/Enterprise, and its audit-log page no longer carries an Enterprise banner or the 'indefinite retention' line (the docs plan matrix still lists audit logs as Enterprise only); Kong's Konnect pricing is now Plus from $25/month with a 30-day trial and the page lists SCIM for Enterprise although the docs document SCIM only for Insomnia; API7 audit retention default is 60 days (was 180) and its SSO adds CAS; APISIX OSS has two static Admin API key roles (admin, viewer), not a single key; the Alibaba ActionTrail source cited for APIG was the classic API Gateway list and was replaced; OpenRouter plans are now Free/Standard/Business/Enterprise, SCIM is self-serve for Enterprise orgs and 'Admin Controls' starts at Standard; Vercel role names changed; Cloudflare role counts and Audit Logs v2 were updated. Portkey's tiers for SSO, SCIM, RBAC and audit logs come from the plan matrix on its docs page product-feature-comparison (last modified 2026-10-01) because portkey.ai/pricing now answers HTTP 308 to a Palo Alto Networks page; that matrix shows RBAC on Pro ($49/month) while the access-control page banner says Enterprise, and the conflict is recorded rather than resolved. Kong's pricing page contradicts itself on Konnect RBAC for Plus, also recorded. Not re-verified on 2026-11-30 and labelled as such in the rows: the tier of Cloudflare domain-scoped roles (the cited launch blog now renders as a tag index). No cell is carried forward silently.",
+  "as_of": "2026-12-27",
+  "review_note": "Full live re-verification on 2026-12-27 across all 10 vendor rows (40 axis cells: SSO, SCIM, RBAC, audit logs) against current vendor docs, pricing pages, changelogs, and OSS source trees/configs (LiteLLM scim_v2.py and ui_sso.py, Portkey-AI/gateway, Kong kong.conf.default, APISIX config.yaml.example, Higress higress-console). All 75 cited URLs from the 2026-11-30 baseline resolved to HTTP 200; 4 redirected URLs (Portkey SCIM, API7 roles-and-permission-policies, Alibaba RAM sso-overview, OpenRouter organization-management) were updated to their canonical targets, and 6 new primary doc URLs were added (81 unique URLs total). Substantive updates: Kaeso (0.11.8) added SAML 2.0 SSO alongside OIDC, SCIM 2.0 group provisioning, and up to 50 custom roles plus Groups; OpenRouter published a dedicated Roles and Permissions model (adding Enterprise-gated Org Viewer, Workspace Admin, Workspace Viewer, and Restricted Viewer while keeping Org Admin/Org Member/Workspace Member on all plans) and now documents a scoped SCIM/membership/key-creation audit log under the Enterprise SCIM Mappings tab (still no general org-wide audit-log API, retention policy, or SIEM export); Cloudflare AI Gateway shipped per-gateway API token scoping (2026-12-18: Specified AI Gateways with Run/Read/Write permissions) and identity-based AI Gateway Policies (2026-12-04), while Audit Logs v2 added Organization-level audit logs; Alibaba Cloud ActionTrail's own billing was verified as free of charge via its live billing-1 doc (destination SLS/OSS/MaxCompute charges remain separate); Portkey's user-roles-and-permissions doc now lists three workspace roles (Admin/Manager/Member) and portkey.ai/pricing now returns HTTP 404 (was HTTP 308); Vercel added the AI Gateway Budget Manager extended permission and optional projectId scoping on AI Gateway API keys; LiteLLM documented that /audit endpoint reads require proxy_admin or proxy_admin_viewer since v1.114.0; API7 explicitly states its SCIM endpoint does not expose a Group resource or assign roles. Unresolved vendor conflicts/gaps carried forward explicitly: Portkey RBAC tier conflict (Pro in docs matrix vs Enterprise banner on access-control page), Kong Konnect Plus RBAC pricing-table contradiction and unbacked Enterprise SCIM bullet, and Cloudflare domain-scoped roles tier (launch blog still renders as a tag index).",
   "legend": {
     "sso": "single sign-on to the gateway's admin/control plane (protocols + IdPs); NOT auth for proxied API traffic",
     "scim": "automated user/group provisioning + deprovisioning from an IdP directory",
@@ -17,7 +17,7 @@
       "pricing_tiers": "Open Source (free, self-hosted) / Enterprise (custom pricing, 30-day trial, license key; self-hosted or air-gapped)",
       "sso": {
         "value": "Admin UI SSO: Google, Microsoft Entra ID, Okta, generic OIDC, and SAML 2.0",
-        "tier": "Free for up to 5 users, then Enterprise. Docs (re-read 2026-11-30): 'From v1.76.0, SSO is free for up to 5 users. Beyond that, an enterprise license is required.' Source tree agrees: ui_sso.py creates non-premium SSO users inside a free_sso_user_creation guard (the carve-out is enforced in code, not just promised in docs)",
+        "tier": "Free for up to 5 users, then Enterprise. Docs (re-read 2026-12-27): 'From v1.76.0, SSO is free for up to 5 users. Beyond that, an enterprise license is required.' Source tree agrees: ui_sso.py creates non-premium SSO users inside a free_sso_user_creation guard (the carve-out is enforced in code, not just promised in docs)",
         "source": [
           "https://docs.litellm.ai/docs/proxy/admin_ui_sso",
           "https://docs.litellm.ai/docs/enterprise"
@@ -40,7 +40,7 @@
         ]
       },
       "audit_logs": {
-        "value": "Create/Update/Delete/Regenerate on Keys, Teams, Users, Models and Guardrails; viewable in the UI; export to external storage such as S3 (JSON per event) via the s3_v2 callback; the Enterprise page advertises audit-log retention policies. Without an Enterprise license the proxy writes no audit logs at all, whatever store_audit_logs says",
+        "value": "Create/Update/Delete/Regenerate on Keys, Teams, Users, Models and Guardrails; viewable in the UI and via /audit endpoints (reading /audit requires proxy_admin or proxy_admin_viewer since v1.114.0); export to external storage such as S3 (JSON per event) via the s3_v2 callback (separate compliance bucket supported via s3_audit_callback_params); the Enterprise page advertises audit-log retention policies. Without an Enterprise license the proxy writes no audit logs at all, whatever store_audit_logs says",
         "tier": "Enterprise. Docs: 'This feature requires a LiteLLM Enterprise license.'",
         "source": [
           "https://docs.litellm.ai/docs/proxy/audit_logs",
@@ -52,10 +52,10 @@
     {
       "vendor": "Portkey",
       "type": "OSS gateway (data plane only) + hosted control plane. Portkey is now branded 'Portkey (Prisma AIRS AI Gateway)' after the Palo Alto Networks acquisition; docs still live at portkey.ai/docs and the MIT repo Portkey-AI/gateway is not archived",
-      "pricing_tiers": "Open Source (self-host gateway, free, MIT) / Dev (Free Forever, 10K requests/month) / Pro ($49/month, 100K requests/month) / Enterprise (custom). Read 2026-11-30 from the live docs page product-feature-comparison (last modified 2026-10-01); the earlier 'Developer' and 'Production' plan names now read 'Dev' and 'Pro'. portkey.ai/pricing itself now answers HTTP 308 to a Palo Alto Networks page and could not be read, so the docs matrix is the only current primary source for plan names and prices",
+      "pricing_tiers": "Open Source (self-host gateway, free, MIT) / Dev (Free Forever, 10K requests/month) / Pro ($49/month, 100K requests/month) / Enterprise (custom). Read 2026-12-27 from the live docs page product-feature-comparison (last modified 2026-10-01); the earlier 'Developer' and 'Production' plan names now read 'Dev' and 'Pro'. portkey.ai/pricing now returns HTTP 404 (was HTTP 308 redirect on 2026-11-30; portkey.ai/ is now a Prisma AIRS AI Gateway landing page updated 2026-12-23), so the docs matrix remains the only current primary source for plan names and prices",
       "sso": {
         "value": "OIDC and SAML 2.0 on the hosted/enterprise control plane; documented IdPs: Okta, Azure AD, generic OIDC/SAML; JIT-provisions first-time SSO users on verified domains. Not in the OSS gateway",
-        "tier": "Enterprise only. Docs plan matrix (product-feature-comparison): 'SSO with Okta Auth' is No on Open Source, Dev and Pro and Yes on Enterprise; the SSO page is subtitled 'SSO support for enterprises' and the Enterprise Offering index lists 'SSO Integrations'. The 'SSO only under Enterprise' pricing-page line of earlier snapshots could not be re-read (pricing page redirects), but the docs matrix says the same",
+        "tier": "Enterprise only. Docs plan matrix (product-feature-comparison): 'SSO with Okta Auth' is No on Open Source, Dev and Pro and Yes on Enterprise; the SSO page is subtitled 'SSO support for enterprises' and the Enterprise Offering index lists 'SSO Integrations'. The 'SSO only under Enterprise' pricing-page line of earlier snapshots could not be re-read (portkey.ai/pricing now returns 404), but the docs matrix says the same",
         "source": [
           "https://portkey.ai/docs/product/product-feature-comparison",
           "https://portkey.ai/docs/product/enterprise-offering/org-management/sso",
@@ -67,13 +67,13 @@
         "tier": "Enterprise only. Docs plan matrix (product-feature-comparison): 'SCIM Provisioning' is No on Open Source, Dev and Pro and Yes on Enterprise. The SCIM pages themselves carry no plan banner",
         "source": [
           "https://portkey.ai/docs/product/product-feature-comparison",
-          "https://portkey.ai/docs/product/enterprise-offering/org-management/scim",
+          "https://portkey.ai/docs/product/enterprise-offering/org-management/scim/scim",
           "https://portkey.ai/docs/product/enterprise-offering/org-management/scim/okta"
         ]
       },
       "rbac": {
-        "value": "Org roles (Owner/Admin/Member) + workspace roles (Manager/Member) + per-API-key granular permissions across ~9 feature areas; workspace-scoped service-account and user API keys. Not in the OSS gateway",
-        "tier": "Vendor docs conflict, re-confirmed 2026-11-30. The plan matrix (product-feature-comparison, last modified 2026-10-01) lists 'Role Based Access Control' as Yes on Pro ($49/month) and '(Advanced)' on Enterprise, No on Open Source and Dev; the access-control-management page banner says 'This is a Portkey Enterprise plan feature.' Neither page explains the split, so no single tier is asserted: basic RBAC may start at Pro, but the docs do not say which roles that covers. The earlier pricing-page statement could not be re-read (portkey.ai/pricing redirects), but the docs matrix reproduces it",
+        "value": "Org roles (Owner/Admin/Member) + workspace roles (Admin/Manager/Member on user-roles-and-permissions; workspaces page still lists Manager/Member) + per-API-key granular permissions across 9 feature areas; workspace-scoped service-account and user API keys. Not in the OSS gateway",
+        "tier": "Vendor docs conflict, re-confirmed 2026-12-27. The plan matrix (product-feature-comparison, last modified 2026-10-01) lists 'Role Based Access Control' as Yes on Pro ($49/month) and '(Advanced)' on Enterprise, No on Open Source and Dev; the access-control-management page banner says 'This is a Portkey Enterprise plan feature.' Neither page explains the split, so no single tier is asserted: basic RBAC may start at Pro, but the docs do not say which roles that covers. The earlier pricing-page statement could not be re-read (portkey.ai/pricing now returns 404), but the docs matrix reproduces it",
         "source": [
           "https://portkey.ai/docs/product/product-feature-comparison",
           "https://portkey.ai/docs/product/enterprise-offering/access-control-management",
@@ -91,12 +91,12 @@
           "https://portkey.ai/docs/api-reference/admin-api/control-plane/audit-logs/list-audit-logs"
         ]
       },
-      "notes": "The OSS repo is the data-plane gateway only; its README lists no SSO/SCIM/RBAC/audit for OSS ('The enterprise version offers advanced capabilities for org management, governance, security'). The pre-release 2.0.0 branch (README: 'Portkey's core enterprise gateway is merging into open-source') was checked on 2026-11-30: its source tree has data-plane authN/authZ middleware and MCP OAuth but no SSO, SCIM, RBAC or audit-log control plane, and still fetches key details from a separate control-plane service. The docs plan matrix confirms the OSS gateway has none of SSO, SCIM, RBAC or audit logs. All identity/governance therefore requires the hosted or enterprise control plane. Because Portkey is now sold under the Prisma AIRS AI Gateway name, plan names, prices and tier gates here may change; verify against live docs before signing."
+      "notes": "The OSS repo is the data-plane gateway only; its README lists no SSO/SCIM/RBAC/audit for OSS ('The enterprise version offers advanced capabilities for org management, governance, security'). The pre-release 2.0.0 branch (README: 'Portkey's core enterprise gateway is merging into open-source') was checked on 2026-12-27 (unchanged since 2026-03-14): its source tree has data-plane authN/authZ middleware and MCP OAuth but no SSO, SCIM, RBAC or audit-log control plane, and still fetches key details from a separate control-plane service. The docs plan matrix confirms the OSS gateway has none of SSO, SCIM, RBAC or audit logs. All identity/governance therefore requires the hosted or enterprise control plane. Because Portkey is now sold under the Prisma AIRS AI Gateway name, plan names, prices and tier gates here may change; verify against live docs before signing."
     },
     {
       "vendor": "Kong",
       "type": "OSS gateway + Konnect SaaS / Kong Gateway Enterprise",
-      "pricing_tiers": "Konnect: Plus (from $25/month plus usage, billed monthly; 30-day free trial, no credit card) / Enterprise (custom, billed annually). The pricing page has separate AI, API and Event Management tables; the entry tier is a 30-day trial, not a perpetual free plan (re-read 2026-11-30)",
+      "pricing_tiers": "Konnect: Plus (from $25/month plus usage, billed monthly; 30-day free trial, no credit card) / Enterprise (custom, billed annually). The pricing page has separate AI, API and Event Management tables; the entry tier is a 30-day trial, not a perpetual free plan (re-read 2026-12-27)",
       "sso": {
         "value": "Konnect SSO via OIDC and SAML ('supports any OIDC or SAML-compliant provider'; Okta, Azure AD, Oracle IDCS, Keycloak verified). No admin/control-plane SSO documented for OSS Kong Gateway",
         "tier": "Enterprise only. Pricing FAQ verbatim: 'Advanced features like SSO and Audit Logs are only available with Enterprise'; the AI and API Management compare tables show SSO as 'Enterprise only' in the Plus column",
@@ -106,7 +106,7 @@
         ]
       },
       "scim": {
-        "value": "not documented for Konnect or Kong Gateway: developer.konghq.com has SCIM pages only for the separate Insomnia product (insomnia/scim and two Insomnia how-tos in the sitemap, 2026-11-30); Konnect instead maps IdP group claims to teams via OIDC/SAML (not SCIM)",
+        "value": "not documented for Konnect or Kong Gateway: developer.konghq.com has SCIM pages only for the separate Insomnia product (insomnia/scim and two Insomnia how-tos in the sitemap, 2026-12-27); Konnect instead maps IdP group claims to teams via OIDC/SAML (not SCIM)",
         "tier": "not documented — no Konnect/Gateway SCIM docs exist. Open conflict: the Konnect pricing page's API Management Enterprise bullet now reads 'Enterprise controls for SSO, RBAC, SCIM, & audit logging', so SCIM is a pricing-page claim for Enterprise that the docs do not back; treat as unverified. Insomnia SCIM is Insomnia-Enterprise",
         "source": [
           "https://developer.konghq.com/insomnia/scim/",
@@ -115,7 +115,7 @@
         ]
       },
       "rbac": {
-        "value": "Konnect: predefined and custom teams with roles scoped org-wide, per resource type, per instance and by geographic region. Self-managed Enterprise: RBAC entity with workspace-, endpoint- and entity-level permissions. Absent from OSS: zero rbac or audit_log keys in the 2,293-line OSS kong.conf.default (master, 2026-11-30); the enable-RBAC how-to states 'This tutorial requires Kong Gateway Enterprise.'",
+        "value": "Konnect: predefined and custom teams with roles scoped org-wide, per resource type, per instance and by geographic region. Self-managed Enterprise: RBAC entity with workspace-, endpoint- and entity-level permissions. Absent from OSS: zero rbac or audit_log keys in the 2,299-line OSS kong.conf.default (master, 2026-12-27); the enable-RBAC how-to states 'This tutorial requires Kong Gateway Enterprise.'",
         "tier": "Konnect: unclear. The pricing page contradicts itself: its 'User management, access control, and governance' compare tables mark RBAC with a check for both Plus and Enterprise, while the 'Automation & Ops' sections of the same AI and API Management tables mark RBAC 'Enterprise only' in the Plus column; the API Management Enterprise bullet lists 'Enterprise controls for SSO, RBAC, SCIM, & audit logging'. Self-managed: Kong Gateway Enterprise only",
         "source": [
           "https://developer.konghq.com/konnect-platform/teams-and-roles/",
@@ -151,7 +151,7 @@
         ]
       },
       "scim": {
-        "value": "OSS: not documented. API7: 'SCIM provisions and de-provisions user accounts' via a SCIM endpoint URL + token enabled in Organization > Settings; IdP guides for Okta and Microsoft Entra ID; access stays controlled by API7 RBAC. Introduced in API7 Enterprise 3.2.11 (vendor blog, 2024-05-17)",
+        "value": "OSS: not documented. API7: 'SCIM provisions and de-provisions user accounts' via a SCIM endpoint URL + token enabled in Organization > Settings; IdP guides for Okta and Microsoft Entra ID; the SCIM endpoint does not expose a Group resource or assign API7 roles (access stays controlled by API7 RBAC and SSO role mapping). Introduced in API7 Enterprise 3.2.11 (vendor blog, 2024-05-17)",
         "tier": "API7 Enterprise only",
         "source": [
           "https://docs.api7.ai/api7-gateway/security-and-compliance/authenticate/scim",
@@ -165,11 +165,11 @@
           "https://apisix.apache.org/docs/apisix/admin-api/",
           "https://raw.githubusercontent.com/apache/apisix/master/conf/config.yaml.example",
           "https://docs.api7.ai/api7-gateway/enterprise-features/organization-and-rbac",
-          "https://docs.api7.ai/enterprise/key-concepts/roles-and-permission-policies/"
+          "https://docs.api7.ai/enterprise/key-concepts/roles-and-permission-policies"
         ]
       },
       "audit_logs": {
-        "value": "OSS: not documented (no audit-log page in the apisix.apache.org sitemap, 2026-11-30). API7 3.10.x: records covered administrative operations made through the Dashboard, Admin API and ADC (operation time, operator, event type, resource, source IP, source of the operation, gateway group); the Dashboard and Admin API offer no operation to edit entries; 'retained for 60 days by default' with a configurable retention period (earlier snapshots said 180 days); export in JSON or CSV",
+        "value": "OSS: not documented (no audit-log page in the apisix.apache.org sitemap, 2026-12-27). API7 3.10.x: records covered administrative operations made through the Dashboard, Admin API and ADC (operation time, operator, event type, resource, source IP, source of the operation, gateway group); the Dashboard and Admin API offer no operation to edit entries; 'retained for 60 days by default' with a configurable retention period (earlier snapshots said 180 days); export in JSON or CSV",
         "tier": "API7 Enterprise only ('Audit Logging' under 'Enterprise Features')",
         "source": [
           "https://apisix.apache.org/sitemap.xml",
@@ -199,7 +199,7 @@
         ]
       },
       "rbac": {
-        "value": "not documented — single admin user model; no multi-user, org/team, or per-key console roles in docs. Console source (higress-group/higress-console, pushed 2026-11-29): the User model holds name, password, displayName and avatarUrl with no role field, and UserController exposes only /user/info and /user/changePassword",
+        "value": "not documented — single admin user model; no multi-user, org/team, or per-key console roles in docs. Console source (higress-group/higress-console, pushed 2026-12-25): the User model holds name, password, displayName and avatarUrl with no role field, and UserController exposes only /user/info and /user/changePassword",
         "tier": "n/a (OSS free)",
         "source": [
           "https://higress.cn/en/docs/latest/user/quickstart/",
@@ -221,21 +221,22 @@
       "type": "self-hosted (OSS, MIT; no paid edition stated)",
       "pricing_tiers": "Open source only (MIT, self-hosted); the project states there is no paid edition or support contract",
       "sso": {
-        "value": "Console sign-in through each organization's identity provider over OpenID Connect; any organization's admin connects its IdP",
+        "value": "Console sign-in through each organization's identity provider over OpenID Connect or SAML 2.0 (Okta, Microsoft Entra ID, and Google Workspace documented); any organization's admin connects its IdP on verified email domains, and an install setting can designate one organization's SSO provider to sign in managed instance admins",
         "tier": "Free, all organizations (project-stated); docs: 'Single sign-on is per organization, not for the install'",
         "source": [
-          "https://docs.kaeso.app/self-hosting/sign-in"
+          "https://docs.kaeso.app/self-hosting/sign-in",
+          "https://docs.kaeso.app/self-hosting/sign-in-saml"
         ]
       },
       "scim": {
-        "value": "SCIM 2.0 (RFC 7644/7643) for organizations with single sign-on; deprovisioning removes the member from the organization and its projects and archives their API keys",
+        "value": "SCIM 2.0 (RFC 7644/7643) user and group provisioning for organizations with single sign-on (Okta and Microsoft Entra ID documented); deprovisioning removes the member from the organization and its projects, archives their API keys, and ends SSO sessions/agents; group pushes/removals sync group-derived roles and archive project keys when membership ends",
         "tier": "Free (project-stated); docs: 'When someone leaves the company and the provider deactivates them, Kaeso removes them from the organization and its projects and archives their API keys there'",
         "source": [
           "https://docs.kaeso.app/api/scim"
         ]
       },
       "rbac": {
-        "value": "Organization roles (Owner, Admin, Billing, Developer, Auditor, Member) and project roles (Admin, Developer, Viewer), plus single rights added or removed per member; the Auditor role never sees prompts or outputs",
+        "value": "Six built-in organization roles (Owner, Admin, Billing, Developer, Auditor, Member) and three built-in project roles (Admin, Developer, Viewer), plus up to 50 custom roles per organization (org or project scope), Groups layering roles on top, and single rights added or removed per member; the Auditor role never sees prompts or outputs",
         "tier": "Free (project-stated); docs: 'A role is a set of rights, and you can also add or remove single rights for a member.'",
         "source": [
           "https://docs.kaeso.app/console/members-and-roles",
@@ -243,14 +244,14 @@
         ]
       },
       "audit_logs": {
-        "value": "Organization, project and instance audit logs of every change, with who made it and when; export as JSON Lines in the console or through the Platform API",
+        "value": "Organization, project and instance audit logs of every change (actor, timestamp, action, target, IP, user agent, request ID, rights changes, before/after values, and agent attribution); export as JSON Lines in the console or through the Platform API",
         "tier": "Free (project-stated); docs: 'The organization's Audit log, in Organization settings, records every change in the organization.'",
         "source": [
           "https://docs.kaeso.app/console/organizations-and-projects#read-the-audit-log",
           "https://docs.kaeso.app/console/instance-administration#read-the-audit-log"
         ]
       },
-      "notes": "Submitted 2026-11-22 from the project's own docs by its maintainer (disclosed in the PR); cited docs pages re-read by the list maintainer on 2026-11-30. Audit-log retention was not found in the cited pages (request-log retention is configurable). Vendor-documented, not tested by this list."
+      "notes": "Submitted 2026-11-22 from the project's own docs by its maintainer (disclosed in the PR); cited docs pages re-read on 2026-12-27 against Kaeso 0.11.8 (released 2026-12-26). kaeso.app/pricing confirms MIT / $0 with no paid edition (though concepts/rights marks billing.manage as 'Kaeso Cloud only' with no effect on self-hosted installs). Audit-log retention was not found in the cited pages (request-log retention is configurable). Vendor-documented, not tested by this list."
     },
     {
       "vendor": "Higress hosted (Alibaba Cloud APIG)",
@@ -258,9 +259,9 @@
       "pricing_tiers": "Sold by dedicated-instance capacity (pay-as-you-go hourly or subscription); identity/governance inherited from the Alibaba Cloud account plane (RAM / CloudSSO / ActionTrail), not gateway SKUs",
       "sso": {
         "value": "Alibaba Cloud RAM federated SSO at the cloud-account plane: SAML 2.0 for console login (role-based SSO recommended; user-based SSO is SAML-only and 'not recommended for new implementations') and OIDC federation (AssumeRoleWithOIDC) for programmatic STS access; APIG security docs direct customers to RAM users/roles with SSO",
-        "tier": "No cost or edition restriction documented on the RAM SSO pages; the RAM overview states 'RAM is free' under Billing and activation (no SSO tax)",
+        "tier": "No cost or edition restriction documented on the RAM SSO pages; the RAM overview states 'RAM is free of charge' under Billing and activation (no SSO tax)",
         "source": [
-          "https://www.alibabacloud.com/help/en/ram/user-guide/sso-overview",
+          "https://www.alibabacloud.com/help/en/ram/sso-overview",
           "https://www.alibabacloud.com/help/en/ram/product-overview/what-is-ram",
           "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/security-and-compliance/identity-management"
         ]
@@ -276,7 +277,7 @@
       },
       "rbac": {
         "value": "RAM users, groups, roles with system + custom JSON policies (Effect/Action/Resource/Condition); RAM service code 'apig' with resource-level authorization by ARN (acs:apig:*:*:gateway/<id>) or the apig:GatewayId condition key",
-        "tier": "No tier gating documented; the RAM overview states 'RAM is free'",
+        "tier": "No tier gating documented; the RAM overview states 'RAM is free of charge'",
         "source": [
           "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/security-and-compliance/cloud-native-api-gateway-custom-permission-policy-reference",
           "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/developer-reference/api-apig-2024-03-27-ram"
@@ -284,19 +285,20 @@
       },
       "audit_logs": {
         "value": "ActionTrail records management events (OpenAPI and console, incl. console sign-in) for 90 days by default with no configuration, queryable and downloadable online; Cloud-native API Gateway (service code APIG) has its own documented audit-event list; a trail can deliver events to Simple Log Service, OSS or MaxCompute",
-        "tier": "90-day default retention of management events; delivery and longer storage are billed at the destination service's rates ('charged based on the billing standards of the destination service'); not gated by APIG SKU. Whether ActionTrail itself carries a fee was not verified (its billing-overview page returned 404)",
+        "tier": "ActionTrail itself is free of charge ('ActionTrail is currently free of charge', billing doc updated 2026-11-06) with 90-day default retention of management events; trail delivery and longer storage are billed separately at the destination service's rates (Simple Log Service, OSS or MaxCompute); not gated by APIG SKU",
         "source": [
           "https://www.alibabacloud.com/help/en/actiontrail/product-overview/what-is-actiontrail",
+          "https://www.alibabacloud.com/help/en/actiontrail/product-overview/billing-1",
           "https://help.aliyun.com/zh/actiontrail/product-overview/audit-events-of-the-apig",
           "https://help.aliyun.com/zh/actiontrail/product-overview/services-that-work-with-actiontrail"
         ]
       },
-      "notes": "All four capabilities come from the Alibaba Cloud account plane (RAM / CloudSSO / ActionTrail) rather than gateway feature tiers. Source correction: earlier snapshots cited the ActionTrail audit-event list for the classic API Gateway (service code CloudAPI); the correct page for Cloud-native API Gateway (APIG) is audit-events-of-the-apig. 'Free' is asserted only where a doc said so (RAM, CloudSSO); ActionTrail's own fee was not verified. The APIG instance billing page (pay-as-you-go or subscription) was read for pricing_tiers."
+      "notes": "All four capabilities come from the Alibaba Cloud account plane (RAM / CloudSSO / ActionTrail) rather than gateway feature tiers. Source correction (2026-11-30): earlier snapshots cited the ActionTrail audit-event list for the classic API Gateway (service code CloudAPI); the correct page for Cloud-native API Gateway (APIG) is audit-events-of-the-apig. Verified on 2026-12-27: RAM, CloudSSO, and ActionTrail itself are all documented as free of charge (ActionTrail trail delivery to SLS/OSS/MaxCompute is billed separately by the destination service). The APIG instance billing page (pay-as-you-go or subscription) was read for pricing_tiers."
     },
     {
       "vendor": "OpenRouter",
       "type": "hosted",
-      "pricing_tiers": "Free / Standard (5.5% fee on credit purchases) / Business (8%) / Enterprise (custom, fee discounts); inference is billed at provider list price on every plan (pricing page, 2026-11-30)",
+      "pricing_tiers": "Free / Standard (5.5% fee on credit purchases) / Business (8%) / Enterprise (custom, fee discounts); inference is billed at provider list price on every plan (pricing page, 2026-12-27)",
       "sso": {
         "value": "SAML SSO via Okta, Microsoft Entra ID, Google Workspace, or any custom SAML provider; self-serve setup (DNS domain verification + IdP connection) by org admins",
         "tier": "Enterprise. Docs: 'SSO is available for organizations on Enterprise plans'; the pricing table shows 'SSO/SAML' as No on Free, Standard and Business and Yes on Enterprise; pricing FAQ: 'SSO (SAML) and SCIM are available on Enterprise plans; contact sales to enable them.'",
@@ -306,7 +308,7 @@
         ]
       },
       "scim": {
-        "value": "SCIM 2.0 provisioning (Okta, Microsoft Entra ID or any custom SCIM 2.0 client) with 'SCIM Group Mappings': IdP groups map to workspace roles and organization roles; once SSO is active, org admins enable provisioning themselves from the SCIM Mappings tab. IdP-deactivated users lose org membership and their org-scoped API keys are deactivated (not auto-re-enabled on reactivation)",
+        "value": "SCIM 2.0 provisioning (Okta, Microsoft Entra ID or any custom SCIM 2.0 client) with 'SCIM Group Mappings': IdP groups map to workspace roles (Admin/Member) and organization roles (Admin/Member; viewer roles are not yet assignable via SCIM); once SSO is active, org admins enable provisioning themselves from the SCIM Mappings tab and can also manage mappings via /api/v1/scim/* with a Management API key. IdP-deactivated users lose org membership and their org-scoped API keys are deactivated (not auto-re-enabled on reactivation)",
         "tier": "Enterprise. Docs: 'SCIM group mappings are available for organizations on Enterprise plans and require an active SSO connection'; pricing FAQ: 'SSO (SAML) and SCIM are available on Enterprise plans'",
         "source": [
           "https://openrouter.ai/docs/guides/features/scim-mappings",
@@ -315,18 +317,21 @@
         ]
       },
       "rbac": {
-        "value": "Two org-level roles: Admin (full access) and Member; workspaces (limit 5 on Free and Standard, 1,000 on Business, custom on Enterprise) with workspace admins who manage members and settings in their workspace; members manage only their own keys, org admins can view all org keys; no custom roles documented",
-        "tier": "Not Enterprise-only. Pricing table: 'Admin Controls' is No on Free and Yes on Standard, Business and Enterprise. Docs: assigning workspace roles 'additionally requires a Pro or Enterprise plan' (the docs still use the retired 'Pro' name; read as a paid plan) Caveat: the 'Admin Controls' row links to openrouter.ai/enterprise ('Enterprise features') and the pricing page does not define it as RBAC, so mapping it to org roles is an inference; the docs sentence on workspace roles is the firmer signal.",
+        "value": "Three org-level roles: Organization Admin (full access), Organization Viewer (read-only across org and all workspaces, incl. billing and audit log), and Organization Member; four workspace-level roles: Workspace Admin, Workspace Member, Workspace Viewer, and Restricted Viewer; workspaces (limit 5 on Free and Standard, 1,000 on Business, custom on Enterprise); plus scoped/fine-grained Management API keys (org/workspace/personal scope with Read/Write, Read Only, or Custom per-resource grants); no custom human roles documented",
+        "tier": "Mixed (basic roles on all plans; Workspace Admin and viewer roles Enterprise-only). Docs (roles-and-permissions, 2026-12-27) verbatim: 'Organization Admin, Organization Member, and Workspace Member are available on all plans. Assigning Workspace Admin requires an Enterprise plan. Assigning viewer roles (Organization Viewer, Workspace Viewer, and Restricted Viewer) requires an Enterprise plan.' Pricing table still lists 'Admin Controls' as No on Free and Yes on Standard, Business and Enterprise without defining which controls it covers",
         "source": [
-          "https://openrouter.ai/docs/organization-management",
+          "https://openrouter.ai/docs/guides/overview/auth/roles-and-permissions",
+          "https://openrouter.ai/docs/cookbook/administration/organization-management",
           "https://openrouter.ai/docs/guides/features/workspaces",
           "https://openrouter.ai/pricing"
         ]
       },
       "audit_logs": {
-        "value": "not documented — no admin-action audit log (member/role/key-change events) or SIEM path documented; the docs index (llms.txt, 2026-11-30) lists none. What exists: usage/activity export as CSV or PDF (filter by period, group by model/key/creator; only org admins can export), Security settings and an API Key Audit cookbook that flag keys with no spend limit, no expiry or no recent use (key hygiene, not a change log), and Enterprise-page 'Unified reporting' ('View and export all API requests across all users')",
-        "tier": "n/a — no audit log to gate. The pricing table shows 'Activity logs & export' as Yes on every plan including Free; 'Unified reporting' is marketed on the Enterprise page",
+        "value": "Scoped admin audit log documented on the SCIM Mappings tab ('View audit log'): records SCIM provisioning enablement and API key rotations, SCIM mapping creations/role changes/deletions, workspace member additions/removals/changes (including IdP-triggered), and organization API keys and management keys created (with creator and owner); Organization Admin and Organization Viewer can view the audit log. However, no general org-wide audit-log API endpoint, retention period, or SIEM export path is documented in the docs index (llms.txt / _llms/docs.txt / _llms/api-reference.txt, 2026-12-27). Separately: usage/activity CSV or PDF export, Security Settings / API Key Audit cookbook (key hygiene), and Enterprise 'Unified reporting' ('View and export all API requests across all users')",
+        "tier": "Enterprise for the documented SCIM/membership/key-creation audit log (lives on the Enterprise-only SCIM Mappings tab; Organization Viewer read access is also Enterprise-only). No general audit-log API, retention policy or SIEM export is documented at any tier. The pricing table shows usage 'Activity logs & export' as Yes on every plan including Free; 'Unified reporting' is marketed on the Enterprise page",
         "source": [
+          "https://openrouter.ai/docs/guides/features/scim-mappings",
+          "https://openrouter.ai/docs/guides/overview/auth/roles-and-permissions",
           "https://openrouter.ai/docs/cookbook/administration/activity-export",
           "https://openrouter.ai/docs/cookbook/administration/api-key-audit",
           "https://openrouter.ai/docs/llms.txt",
@@ -334,7 +339,7 @@
           "https://openrouter.ai/pricing"
         ]
       },
-      "notes": "Classic SSO-tax shape: SSO+SCIM Enterprise-gated; orgs, workspaces and 2-role RBAC ('Admin Controls') are available on paid plans below Enterprise. Biggest enterprise gap vs peers: no documented admin-action audit log. The pricing page moved from Free / pay-as-you-go / Enterprise to Free / Standard / Business / Enterprise; the Business plan adds Workload Identity Federation (service-side token federation, not human SSO)."
+      "notes": "Classic SSO-tax shape: SSO, SCIM, Workspace Admin, and all Viewer roles are Enterprise-gated, while Organization Admin, Organization Member, and Workspace Member are available on all plans. As of 2026-12-27, OpenRouter added a dedicated Roles and Permissions model and a scoped audit log under the Enterprise SCIM Mappings tab (covering SCIM/mapping/membership changes and org API/management key creation), though it still lacks documented general org-wide audit-log APIs, retention policies, or SIEM export. The Business plan adds Workload Identity Federation (service-side token federation, not human SSO)."
     },
     {
       "vendor": "Vercel AI Gateway",
@@ -357,10 +362,12 @@
         ]
       },
       "rbac": {
-        "value": "Team roles: Owner, Member, Developer, Security, Billing, Pro Viewer, Enterprise Viewer, Contributor; project roles (Project Administrator, Developer, Viewer) apply only to Contributors; no per-AI-Gateway-API-key RBAC documented (gateway keys are team-scoped, with budgets per team, project, key or member)",
+        "value": "Team roles: Owner, Member, Developer, Security, Billing, Pro Viewer, Enterprise Viewer, Contributor; project roles (Project Administrator, Developer, Viewer) apply to Contributors (and Developer for Project Admin); extended permissions now include 'AI Gateway Budget Manager' (for Member, Developer, Security; included in Owner) to manage AI Gateway team/project budgets and key spend attribution; AI Gateway API keys are team-scoped with optional projectId scoping via REST API and auto-deactivate when the creating member leaves, with budgets per team, project, key or member (no per-API-key fine-grained permission RBAC documented)",
         "tier": "Pro = team-level roles, Enterprise = team + project level (pricing table: 'Team level' vs 'Team & project level'); docs: Security and Contributor roles and project-level roles are Enterprise only; Hobby has none",
         "source": [
           "https://vercel.com/docs/rbac/access-roles",
+          "https://vercel.com/docs/rbac/access-roles/extended-permissions",
+          "https://vercel.com/docs/ai-gateway/authentication-and-byok/api-keys",
           "https://vercel.com/pricing"
         ]
       },
@@ -372,7 +379,7 @@
           "https://vercel.com/pricing"
         ]
       },
-      "notes": "AI Gateway has no gateway-specific identity/governance; all four come from the underlying Vercel team plan. The SSO tax is explicit and priced ($300/mo on Pro); SCIM and audit logs cannot be bought on Pro at any price. Third-party claims of a $150/mo Pro SCIM add-on are contradicted by Vercel's own docs and pricing table. Docs were re-read on 2026-11-30 (saml 2026-08-28, directory-sync 2026-07-28, audit-log 2026-08-26 last_updated)."
+      "notes": "All four core identity/governance pillars come from the underlying Vercel team plan; AI Gateway adds the 'AI Gateway Budget Manager' extended permission and optional projectId scoping on AI Gateway API keys. The SSO tax is explicit and priced ($300/mo on Pro); SCIM and audit logs cannot be bought on Pro at any price. Third-party claims of a $150/mo Pro SCIM add-on are contradicted by Vercel's own docs and pricing table. Docs were re-read on 2026-12-27 (saml 2026-11-17, directory-sync 2026-11-08, access-roles 2026-12-09, audit-log 2026-12-14 lastUpdated)."
     },
     {
       "vendor": "Cloudflare AI Gateway",
@@ -393,22 +400,23 @@
         ]
       },
       "rbac": {
-        "value": "Account-scoped roles (97 listed), domain-scoped roles (14), resource-scoped roles (9, Beta, none for AI Gateway: they cover Access apps/policies/IdPs, Gateway lists/policies, Tunnel and Mesh); no AI-Gateway-specific role and no per-gateway/per-key RBAC documented",
-        "tier": "not re-verified on 2026-11-30 for domain-scoped roles: current docs state no tier restriction, and the launch blog (domain-scoped-roles-early-access) cited earlier for 'Enterprise accounts' now renders as a tag index page, so that tier wording could not be re-read. Resource-scoped roles are labelled Beta. Flagged, not inferred",
+        "value": "Organization-scoped roles (5, plus 15 account-scoped assignable at Organization scope), account-scoped roles (97 listed), domain-scoped roles (14), resource-scoped roles (9, Beta, none for AI Gateway: they cover Access apps/policies/IdPs, Gateway lists/policies, Tunnel and Mesh); no AI-Gateway-specific dashboard member role documented. For API keys, per-gateway token scoping shipped 2026-12-18 under the 'Specified AI Gateways' scope with three non-overlapping account API token permissions: Individual AI Gateway Run, Individual AI Gateway Read, and Individual AI Gateway Write",
+        "tier": "not re-verified on 2026-12-27 for domain-scoped roles: current docs state no tier restriction, and the launch blog (domain-scoped-roles-early-access) cited earlier for 'Enterprise accounts' still renders as a tag index page, so that tier wording could not be re-read. Resource-scoped roles are labelled Beta. Per-gateway AI Gateway API token scoping states no plan restriction. Flagged, not inferred",
         "source": [
           "https://developers.cloudflare.com/fundamentals/manage-members/roles/",
-          "https://developers.cloudflare.com/fundamentals/manage-members/scope/"
+          "https://developers.cloudflare.com/fundamentals/manage-members/scope/",
+          "https://developers.cloudflare.com/ai-gateway/configuration/authentication/"
         ]
       },
       "audit_logs": {
-        "value": "Audit Logs v1 page: 'Audit Logs are available on all plan types'. Audit Logs v2 (GA 2026): account-based, covers ~95% of products, 18-month retention, dashboard queries limited to the latest 90 days, API GET /accounts/{id}/logs/audit (v1: GET /accounts/{id}/audit_logs, CSV download), and Logpush",
+        "value": "Audit Logs v1 page: 'Audit Logs are available on all plan types'. Audit Logs v2 (GA 2026, updated 2026-12-18): account-based plus Organization-level audit logs (user-initiated org actions), covers ~95% of products, 18-month retention, dashboard queries limited to the latest 90 days, API GET /accounts/{id}/logs/audit and GET /organizations/{id}/logs/audit (v1: GET /accounts/{id}/audit_logs, CSV download), and Logpush",
         "tier": "All plans for the v1 view/CSV/API ('available on all plan types'; the v2 page states no plan limit); Logpush retention beyond 18 months called out for Enterprise ('Enterprise customers can use Logpush to store audit logs beyond 18 months')",
         "source": [
           "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/",
           "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/"
         ]
       },
-      "notes": "Identity was wholly inherited from the Cloudflare account plane until 2026-08-05, when AI Gateway shipped identity-aware controls of its own: the verified Cloudflare Access user ID is written into request metadata as `cf.user_id`, enabling per-user spend limits, per-user log filtering and per-user gateway access policies (docs: put the gateway behind Access on a custom domain). Authentication still comes from Access (a separate product), but the per-request attribution and the controls built on it are AI-Gateway-specific. 'User Insights' (cost tracking + p95-baselined anomaly detection) shipped the same day, available to all AI Gateway customers at no additional cost. AI Gateway itself is 'available to use on all plans'. The one vendor in this matrix shipping dashboard SSO free on every plan. AI Gateway request-log storage (Workers Logs or Legacy Logs) is distinct from account audit logs. Changelog entries through 2026-11-06 were read; none changes SSO, SCIM or RBAC tiers."
+      "notes": "Identity was wholly inherited from the Cloudflare account plane until 2026-08-05, when AI Gateway shipped identity-aware controls of its own (`cf.user_id` from Cloudflare Access + 'User Insights' cost tracking and anomaly detection). In December 2026 AI Gateway added two further governance features: AI Gateway Policies (2026-12-04: identity-based allow/block/spend-cap policies using Cloudflare Access user email or IdP groups, or custom metadata, replacing deprecated spend limits) and per-gateway API token scoping (2026-12-18: Specified AI Gateways scope with Individual AI Gateway Run/Read/Write permissions). AI Gateway itself is 'available to use on all plans'. The one vendor in this matrix shipping dashboard SSO free on every plan. AI Gateway request-log storage (Workers Logs or Legacy Logs) is distinct from account audit logs. Changelog entries through 2026-12-18 were read; none changes SSO, SCIM or dashboard-role tiers."
     }
   ]
 }
