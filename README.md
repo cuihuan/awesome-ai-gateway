@@ -716,6 +716,7 @@ _Pain point: "Routing to self-hosted models (vLLM/Ollama) inside the cluster, GP
 
 - [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 102<!--/s--> - MIT-licensed desktop gateway that stores provider keys in a local encrypted vault (AES-256-GCM + PBKDF2-HMAC-SHA256) and routes Claude Code, Codex, and OpenAI-compatible clients with ordered provider failover. **Own-account subscription routing retains provider-ToS/account-ban caveat**.
 - [OSW (One Switch)](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> - Local desktop gateway for the OpenAI-/Anthropic-compatible channels you already have keys for, with priority failover, request logs and rewrite rules. **Source-available under PolyForm Noncommercial 1.0.0, not OSI open source**; commercial use needs a separate license. (Source reviewed 2026-10-22).
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 149<!--/s--> - Local desktop and open-core server LLM gateway in Go (GPL-3.0 client, AGPL-3.0 server) unifying multiple provider channels behind one endpoint with routing, session stickiness, cost tracking, observability, and local keychain storage for API keys. Maintainer-submitted; source-documented, not independently runtime-tested. (Source reviewed 2026-12-27).
 
 ## Quick comparison
 

@@ -688,6 +688,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 
 - [KeyKing](https://github.com/Malaybhai11/keyking) <!--s:Malaybhai11/keyking-->⭐ 102<!--/s--> — 采用 MIT 许可的桌面网关，将供应商密钥存储在本地加密保险库中（AES-256-GCM + PBKDF2-HMAC-SHA256），为 Claude Code、Codex 和兼容 OpenAI 的客户端提供路由，并按优先级进行故障转移。**Own-account 路由保留供应商 ToS/账号封禁警告**。
 - [OSW（原 One Switch）](https://github.com/yinxulai/osw) <!--s:yinxulai/osw-->⭐ 201<!--/s--> — 本地桌面网关，将已有密钥的 OpenAI / Anthropic 兼容渠道统一接入，支持优先级故障转移、请求日志和重写规则。**源码可见，采用 PolyForm Noncommercial 1.0.0，非 OSI 开源**；商业使用需另行授权。（来源核对于 2026-10-22）。
+- [SeasAGI](https://github.com/SeasX/SeasAGI) <!--s:SeasX/SeasAGI-->⭐ 149<!--/s--> — Go 编写的本地桌面客户端 + 开放核心服务端 LLM 网关（客户端 GPL-3.0，服务端 AGPL-3.0），统一管理多个服务商渠道，提供路由、会话粘性、成本统计与全链路可观测，API 密钥存放在本地钥匙串。维护者提交；能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 
 ## 快速对比
 
