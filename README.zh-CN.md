@@ -447,6 +447,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [9RouterX](https://github.com/yanstd888/9routerx) <!--s:yanstd888/9routerx-->⭐ 426<!--/s--> — MIT 许可的自托管 Go 网关，单个二进制文件，提供 OpenAI Chat Completions、Responses 与 Anthropic Messages 接口，支持自动故障转移、按 Key 设置预算、Token 压缩节省模式（可逆 Prompt 压缩）、内嵌 Svelte 仪表盘、SQLite 存储及可选 MCP 服务器。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-12-26；[仓库](https://github.com/yanstd888/9routerx)）。
 - [KalGateway](https://github.com/Kalmantic/KalGateway) <!--s:Kalmantic/KalGateway-->⭐ 26<!--/s--> — 自托管 Rust 网关（MIT），内嵌 Turso 数据库，将 LLM、MCP 与 A2A 流量统一在单一端点之后，提供路由、回退、限流、预算、用量跟踪与访问策略。早期项目（创建于 2026-12-15）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 - [SubSwitch](https://github.com/Floating4-ai/subswitch) <!--s:Floating4-ai/subswitch-->⭐ 2<!--/s--> — 零依赖 Node.js >=20 OpenAI 兼容故障转移代理（MIT），支持全局冷却、可选 Ollama 回退与内置 Web 仪表盘（无数据库与遥测）。仅限使用你有权聚合的密钥，多账号免费层聚合存在违反服务商条款及封号风险。早期项目（创建于 2026-12-19）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
+- [NEXUS AI](https://github.com/antofallea/nexus-ai) <!--s:antofallea/nexus-ai-->⭐ 0<!--/s--> — 自托管 Python/FastAPI 网关（MIT，可选 Rust 路由器），按成本、延迟、质量与本地化约束选择模型与上下文预算，提供 `/v1/plan` 预检说明、可选本地 PyTorch 推理、证据记忆及 stdio MCP/gRPC 适配器。早期项目（创建于 2026-12-19）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 
 ## 🏢 企业合规
 
