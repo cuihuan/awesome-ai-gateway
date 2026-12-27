@@ -446,6 +446,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Zooway](https://github.com/zooway-dev/zooway) <!--s:zooway-dev/zooway-->⭐ 11<!--/s--> — 自托管 Kotlin 网关（Apache-2.0，PostgreSQL 15），以单一 API 提供 OpenAI、Anthropic 与 Gemini 协议；记录每次上游尝试的成本、每笔客户请求只计费一次，并可通过 `X-Request-Id` 对账。默认安装会将 Prompt 与组装后的回答保留 30 天（可关闭正文采集），Docker 镜像仅支持 linux/amd64。运营方提交；容量数字为运营方自测（本地模拟器）。（来源核对于 2026-12-26；[手册](https://zooway-dev.github.io/zooway/)）。
 - [9RouterX](https://github.com/yanstd888/9routerx) <!--s:yanstd888/9routerx-->⭐ 426<!--/s--> — MIT 许可的自托管 Go 网关，单个二进制文件，提供 OpenAI Chat Completions、Responses 与 Anthropic Messages 接口，支持自动故障转移、按 Key 设置预算、Token 压缩节省模式（可逆 Prompt 压缩）、内嵌 Svelte 仪表盘、SQLite 存储及可选 MCP 服务器。维护者提交；能力依据源码文档，本清单未做运行测试。（来源核对于 2026-12-26；[仓库](https://github.com/yanstd888/9routerx)）。
 - [KalGateway](https://github.com/Kalmantic/KalGateway) <!--s:Kalmantic/KalGateway-->⭐ 26<!--/s--> — 自托管 Rust 网关（MIT），内嵌 Turso 数据库，将 LLM、MCP 与 A2A 流量统一在单一端点之后，提供路由、回退、限流、预算、用量跟踪与访问策略。早期项目（创建于 2026-12-15）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
+- [SubSwitch](https://github.com/Floating4-ai/subswitch) <!--s:Floating4-ai/subswitch-->⭐ 2<!--/s--> — 零依赖 Node.js >=20 OpenAI 兼容故障转移代理（MIT），支持全局冷却、可选 Ollama 回退与内置 Web 仪表盘（无数据库与遥测）。仅限使用你有权聚合的密钥，多账号免费层聚合存在违反服务商条款及封号风险。早期项目（创建于 2026-12-19）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 
 ## 🏢 企业合规
 
