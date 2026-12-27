@@ -620,6 +620,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Atlara](https://atlara.ai) — 托管的 OpenAI 兼容网关，提供逐请求的 `model: "auto"` 路由、`routing_strategy` 参数与有序的 `models` 兜底列表（API 基址见 `cloud.atlara.ai/docs`）。**厂商提交，未经评估**；路由行为、节省幅度与模型保真度均为运营方主张，本次未做测试。（来源核对于 2026-12-22；[文档](https://cloud.atlara.ai/docs)，[模型](https://atlara.ai/models)）。
 
 - [Cosvexa](https://cosvexa.ai/docs/api-reference) — 托管的 OpenAI 兼容 API（`https://cosvexa.ai/api/v1`），覆盖 GPT、Claude、Gemini、开源模型及其自有的 Cosvexa-1。`model: "cosvexa-auto"` 会为每个请求挑选模型（包括支持所需工具或 `response_format` 的模型），响应头 `x-cosvexa-model`、`x-cosvexa-routed-by`（`user` 或 `auto`）与 `x-cosvexa-data-policy` 分别给出作答模型、选择方式及其数据保留类别。从额度余额扣费（1 credit = $0.01）；免费密钥每天可提问 50 次 Cosvexa-1，验证邮箱后另有每天 10 次的指定轻量模型额度。**厂商提交，未经评估**；路由质量为运营方主张，本次未做测试。（来源核对于 2026-12-23；[API 参考](https://cosvexa.ai/docs/api-reference)，[定价](https://cosvexa.ai/pricing)）。
+- [SentioGate](https://sentiogate.app) — 托管的 OpenAI 兼容 BYOK 路由器：请求使用调用方自己的厂商密钥、无 token 加价；`model: "auto"` 按请求自动选择模型并在失败时切换备用模型，附带长对话裁剪与响应缓存。**厂商提交，未经评估**；路由质量与兜底行为为运营方主张，本清单未做测试。（来源核对于 2026-12-27；[文档](https://sentiogate.app/docs)）。
 
 
 ### 💾 缓存过网关——钱的问题
