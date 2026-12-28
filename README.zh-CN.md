@@ -247,7 +247,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 4<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（95 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（96 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -344,6 +344,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Straitly](https://straitly.ai) — 托管 OpenAI 兼容网关：一个密钥、一个 base URL（`https://api.straitly.ai/v1`）接入 Anthropic、OpenAI、Google、xAI、DeepSeek 等实验室的 118 个模型，支持 OpenAI Chat Completions、Responses 与 Anthropic Messages，按 token 从预付额度扣费（最低 $5 起充，无订阅，0 充值手续费；失败请求不计费）；运营方宣称价格最多比各实验室官方价低 20%。**新且未经核实**（运营方提交）；低于官方标价更值得先跑独立验证（见中转避雷观察名单），模型保真度与计费未经独立测试。（来源核对于 2026-12-28；[文档](https://straitly.ai/agents.md)，[定价](https://straitly.ai/pricing)）。
 - [nRouter](https://nrouter.ai) — 托管 OpenAI 兼容网关（`https://api.nrouter.ai/v1`），采用预付额度按服务商标价计费且 0% 平台费（$5 起充，创建首个密钥前需通过 $0 Stripe 银行卡验证），另提供 $20/月可选 BYOK 附加包（含 5 亿 token/月），并具备按密钥预算、故障回退链、护栏与 7 天请求日志。**新且未经核实**（运营方提交）；零加价且零平台费的按量转售无可见毛利空间（见中转避雷观察名单），模型保真度、护栏与计费未经独立测试。（来源核对于 2026-12-28；[定价](https://nrouter.ai/pricing)，[文档](https://nrouter.ai/docs)）。
 - [Heli](https://getheli.ru) — 俄语托管 OpenAI 兼容网关（`https://getheli.ru/v1`），公开目录列出 478 个文本与多媒体模型（[`/models`](https://getheli.ru/models)），面向俄罗斯用户无需 VPN 访问；预付余额以卢布计费，支持俄罗斯银行卡、SBP 或企业/个体户账单充值。**新且未经核实**（运营方提交）；上游来源、模型保真度与计费未经独立测试。（来源核对于 2026-12-28）。
+- [Hopscotch](https://hopscotchlabs.ai) — 托管的 OpenAI 兼容路由（API 基址 `https://api.hopscotchlabs.ai/v1`），一个密钥调用多家提供方的对话模型（2026-12-18 带密钥查询 `/v1/models` 返回 32 家提供方的 840 个模型 ID）。模型 ID 必须写成 `provider/model`（例如 `z-ai/glm-5.3`），不带提供方的 ID 返回 HTTP 400；每个响应带有 `x-hopscotch-served-by` 头，标明实际运行的模型。文档介绍 Chat Completions、Completions、Responses 与 Anthropic Messages 路由，其中 Responses 与 Messages 仅部分模型可用；另提供向量（embeddings）端点 `/v1/embeddings`（2026-12-21 带密钥查询 `/v1/models` 列出 30 个向量模型，例如 `cohere/embed-english-v3.0`）。**新且未经核实**（运营方提交；提交者与 Hopscotch Labs 合作）；模型保真度、故障转移和单次费用未经独立测试。（来源核对于 2026-12-18；[文档](https://docs.hopscotchlabs.ai/integrations/overview)）。
 
 
 </details>
@@ -951,6 +952,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Straitly | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；`straitly.ai/agents.md`、`/pricing` 与实时 `/v1/models`（118 模型）核对于 2026-12-28。宣称价格最高较官方低 20% 且 0 充值手续费（$5 起充）。低于官方标价，投产前请先独立跑 canary 验证。 |
 | nRouter | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；定价（2026-12-18 更新）与文档核对于 2026-12-28（`api.nrouter.ai/v1/models` 在线，401）。宣称 0% Token 加价且 0% 充值手续费（按量层无可见毛利；另售 $20/月 BYOK 附加包）。模型保真度与计费未核实。 |
 | Heli | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；首页、`/models`（478 个卢布计价模型）与实时 `/v1/models`（401）核对于 2026-12-28。面向俄罗斯市场的卢布预付中转，上游来源、模型保真度与计费未核实。 |
+| Hopscotch | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-12-18。带密钥的 `/v1/models` 列出 32 家提供方的 840 个 `provider/model` 模型 ID，无 Key 时返回 401；响应在 `x-hopscotch-served-by` 头中标明实际运行的模型。上游账户、模型身份、计费及隐私行为未经独立验证。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
 
