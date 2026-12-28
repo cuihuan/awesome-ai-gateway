@@ -151,6 +151,7 @@
     "yym68686/uni-api",
     "zangxin75/token-efficiency",
     "zooway-dev/zooway",
-    "varium-ai/bosapi"
+    "varium-ai/bosapi",
+    "zwldarren/llm-proxy"
   ]
 }
