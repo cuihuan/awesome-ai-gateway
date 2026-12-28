@@ -5,7 +5,7 @@
 [![Snapshot freshness](https://img.shields.io/github/actions/workflow/status/cuihuan/awesome-ai-gateway/daily-update.yml?label=snapshot%20freshness)](.github/workflows/daily-update.yml) [![CI](https://img.shields.io/github/actions/workflow/status/cuihuan/awesome-ai-gateway/ci.yml?label=tests)](https://github.com/cuihuan/awesome-ai-gateway/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md) [![License: CC0](https://img.shields.io/badge/license-CC0-lightgrey.svg)](LICENSE)
 
-> **约 10 秒选对，弄懂为什么，每个数字都能自己复核。** 一棵覆盖 305+ 网关的决策树、一本讲清它们如何工作与如何失效的手册，加上可复现的成本评测与每条主张背后带日期的证据——包括我们排除了什么、为什么排除。CC0，无厂商赞助，无返利链接。
+> **约 10 秒选对，弄懂为什么，每个数字都能自己复核。** 一棵覆盖 325+ 网关的决策树、一本讲清它们如何工作与如何失效的手册，加上可复现的成本评测与每条主张背后带日期的证据——包括我们排除了什么、为什么排除。CC0，无厂商赞助，无返利链接。
 
 _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**——一个旗舰模型就吃掉 78%，只因为我把所有请求都默认打给了最贵的那个。于是我把整个网关生态摸了一遍。→ [完整故事](#为什么做这个) · [完整对比](compare/coding-agent-routers-2026.zh-CN.md)_
 
@@ -21,7 +21,7 @@ _这清单是被账单逼出来的：**我一天在 AI 写代码上烧了 $788**
 </p>
 
 <p align="center">
-  <a href="#诉求速查表"><img src="assets/hero-demo.gif" alt="本清单的四步用法：按诉求选（路由、成本、可观测、合规、供应链、缓存、K8s、MCP/Agent、保真），按数据敏感度匹配信任层级，查证据化的五维评分，并留意 25 倍的模型成本差（同一份 10 万 token 报告 $0.12 vs $3.01）。" width="840"></a>
+  <a href="#诉求速查表"><img src="assets/hero-demo.gif" alt="本清单的四步用法：按诉求选（路由、成本、可观测、合规、供应链、缓存、K8s、MCP/Agent、保真），按数据敏感度匹配信任层级，查证据化的五维评分，并留意 42–55 倍的模型成本差（同一份 10 万 token 报告 $0.12 vs $5.02）。" width="840"></a>
 </p>
 
 ## 目录
@@ -239,14 +239,14 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Helicone AI Gateway（云版）](https://www.helicone.ai) — **0 加价**直通计费，可观测能力打包赠送。
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.3k<!--/s--> — Go 写的高性能多渠道密钥轮询代理，把每把 Key 的额度榨干。
 - [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 69.4k<!--/s--> — OpenAI 兼容代理（MIT），把 28 家厂商的免费额度叠加在一个 `/v1` 端点之后——智能路由、自动故障转移、按 Key 额度追踪、密钥加密存储。⚠️ 把各家免费额度池化到一个端点可能触碰厂商 ToS / 封号风险——仓库自己就标注"仅供个人实验"——运营方另售付费实时模型目录订阅（$19/年；路由器本体始终 MIT、自托管、用自己的 Key）。
-- [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 42<!--/s--> — MIT 开源路由器，可作为 Python / TypeScript 库嵌入进程内，也可用 `freelm serve` 作为本地 OpenAI 兼容端点运行：用你自己的 Key 汇聚 Gemini、Groq、OpenRouter、Cloudflare Workers AI 等官方免费额度，按模型追踪配额，并在某家厂商变慢时并行请求下一家、先返回者胜出。 ⚠️ 聚合厂商免费额度存在服务条款与额度耗尽风险。（来源核对于 2026-10-22）。
+- [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 42<!--/s--> — MIT 开源路由器，可作为 Python / TypeScript 库嵌入进程内，也可用 `freelm serve` 作为本地端点运行，同时支持 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 三种协议：用你自己的 Key 汇聚 Gemini、Groq、OpenRouter、Cloudflare Workers AI、NVIDIA NIM 等官方免费额度，按模型追踪配额，并在某家厂商变慢时并行请求下一家、先返回者胜出。`freelm claude` 与 `freelm codex` 可直接用它启动 Claude Code 或 Codex CLI。 ⚠️ 聚合厂商免费额度存在服务条款与额度耗尽风险。（来源核对于 2026-12-28）。
 - [AIMLAPI](https://aimlapi.com) — 一个 OpenAI/Anthropic 兼容端点打通 400+ 模型（对话/图像/视频/音频/向量）；预付费，OpenRouter 式聚合器。
 - [Novita AI](https://novita.ai) — 统一 API 接入 200+ 开源模型（DeepSeek/Qwen/Llama…），自带负载均衡、弹性扩缩与故障转移；另有 GPU 云。
 - [Glama Gateway](https://glama.ai/ai/gateway) — OpenAI 兼容网关，接入 100+ 模型，统一账单、缓存与日志（开源内核 [glama-ai/lightport](https://github.com/glama-ai/lightport)）。
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 4<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（88 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（95 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -303,7 +303,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [TheRouter.ai](https://therouter.ai/) — 托管 OpenAI 兼容网关，文档说明了路由与回退能力，提供按量付费的模型定价和可选的自带密钥（BYOK）路由；运营主体为 Wrise, LLC（美国特拉华州）。**新且未经核实**（运营方提交）；模型保真度、计费及 BYOK 平台费用均未经独立测试。（来源核对于 2026-11-30；[文档](https://therouter.ai/docs/)）。
 - [cheapaimodel](https://cheapaimodel.ai) — 托管 OpenAI 兼容 API（`https://api.cheapaimodel.ai/v1`），提供 DeepSeek、GLM、Kimi 与 Grok 模型，从预付美元余额按 token 计费、无订阅；运营主体为新加坡 LINKOVA PTE. LTD.。**新且未经核实**（运营方提交）；其“Verified”模型徽标为运营方主张，Grok 4.7 的定价远低于运营方自述的官方标价（见观察名单），模型保真度和计费未经独立测试。（来源核对于 2026-11-30；[文档](https://cheapaimodel.ai/docs)）。
 - [AnyAPI.ai](https://anyapi.ai) — 托管 OpenAI 兼容网关，接入多家供应商的模型。其文档称还在 `https://api.anyapi.ai` 提供 Anthropic Messages API，并给出无需本地代理的 Claude Code 配置方式。用量以运营方自有的 ₳nytoken 单位计量（按量付费或月付方案），而非按美元计 token；运营主体为 AnyAPI Inc.（美国）。**新且未经核实**（运营方提交）；₳nytoken 与美元的换算、模型保真度、计费、隐私与可用性主张均未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.anyapi.ai/get-started/faq)）。
-- [MartLLM](https://martllm.com) — 托管 OpenAI 与 Anthropic 兼容网关（原名 UberLLM），地址 `https://api.martllm.com/v1`。文档介绍面向文本模型的 Chat Completions、Responses 和 Messages 路由，同时提供媒体生成模型。采用卖家市场模式：每个请求转给第三方卖家的报价，经卖家在上游厂商处的自有账号提供服务，按该报价从预付余额扣费，MartLLM 对请求本身不另收费。**新且未经核实**（运营方提交）；容量来自卖家，模型保真度、上游身份及计费未经独立测试。（来源核对于 2026-11-30；[文档](https://martllm.com/how-it-works)）。
+- [MartLLM](https://martllm.com) — 托管 OpenAI 与 Anthropic 兼容网关（原名 UberLLM），地址 `https://api.martllm.com/v1`。文档介绍面向文本模型的 Chat Completions、Responses 和 Messages 路由，同时提供媒体生成模型，并提供 Streamable HTTP MCP 服务器（`https://api.martllm.com/mcp`），其 `quote` 工具可在执行前返回 `cost_usd` 与 `max_cost_usd`，调用消费工具时传入 `max_cost` 可拒绝可能超出预算的请求。采用卖家市场模式：每个请求转给第三方卖家的报价，经卖家在上游厂商处的自有账号提供服务，按该报价从预付余额扣费，MartLLM 对请求本身不另收费。**新且未经核实**（运营方提交）；容量来自卖家，模型保真度、上游身份及计费未经独立测试。（来源核对于 2026-12-28；[机制说明](https://martllm.com/how-it-works)，[MCP 文档](https://martllm.com/docs/mcp)）。
 - [Atlas Cloud](https://www.atlascloud.ai) — 托管的按量付费聚合网关（`https://api.atlascloud.ai/v1`），一个密钥、一份预付余额即可调用 LLM、图像、视频、音频和 3D 模型。文档介绍 LLM 的 OpenAI Chat Completions、Responses 与 Anthropic Messages 路由，以及媒体模型的异步任务接口，并有公开目录列出每个模型的价格及对应官网价格。**新且未经核实**（运营方提交；提交者任职于 Atlas Cloud）；模型保真度、故障转移和单次费用未经独立测试。（来源核对于 2026-11-30；[文档](https://www.atlascloud.ai/docs)）。
 - [GEN202](https://gen202.com) — 俄语托管网关，一个密钥覆盖图像、视频、音频和文本模型。文档介绍面向文本模型的 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 路由（位于 `https://api.gen202.com/v1`）、媒体模型的异步任务接口和 MCP 服务器（`https://api.gen202.com/mcp`）。以卢布预付积分，使用俄罗斯银行卡支付；运营方为在俄罗斯注册的个体经营者，其服务条款称服务是对第三方模型提供方请求的技术代理。**新且未经核实**（运营方提交）；模型保真度和单次费用未经独立测试。（来源核对于 2026-11-30；[文档](https://gen202.com/docs/)）。
 - [Outer Labs](https://outerlabs.ai) — 托管网关，仅提供 Anthropic 与 OpenAI 模型，在 `https://api.outerlabs.ai/v1` 提供 OpenAI Chat Completions 与原生 Anthropic Messages 接口，预付费计费；公开价目表并列展示各模型的厂商官方价与自身统一折扣价。其技术说明页列出所采用的请求改写（部分对每个请求生效，其余需向运营方申请开启，并在 `x-outerlabs-techniques` 响应头中标明）。**新且未经核实**（运营方提交）；低于官方定价、模型保真度及其所述的节省技术未经独立测试。（来源核对于 2026-11-30；[文档](https://outerlabs.ai/docs)）。
@@ -336,6 +336,13 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Wopally](https://api.wopally.cn) — 托管的中文 AI API 网关，以人民币预付余额接入 OpenAI GPT、Anthropic Claude、Google Gemini、Grok 与 DeepSeek；提供 OpenAI Chat Completions、Responses、图像端点及带 Prompt Caching 的 Anthropic Messages，并通过 `/api/v1/model-plaza` 发布机器可读的模型与价格目录（15 个路由分组共 112 条模型记录，部分分组价格远低于厂商官价）。**新且未经核实**（运营方提交，2026-12-27）；模型保真度与计费未经独立测试。（来源核对于 2026-12-27；[模型目录](https://api.wopally.cn/model-plaza)）。
 - [DropRouter](https://droprouter.com) — 托管的 OpenAI 与 Anthropic 兼容网关，提供机器可读实时目录（`/v1/models`，750+ 个模型）；按每次请求将流量路由到所请求模型最低价的合规批发供应商，无额外路由费（利润已含在价格中）。部分模型价格远低于厂商官价。**新且未经核实**（运营方提交，2026-12-27）；模型保真度与计费未经独立测试。（[文档](https://droprouter.com/docs)，核对于 2026-12-27）。
 - [Nodecode](https://nodecode.ai/docs/cyber) — 托管多协议 API（基址 `https://api.nodecode.ai/v1`，单个 Key 同时支持 OpenAI Chat Completions、Responses 与 Anthropic Messages），由荷兰 Foresight Labs 运营，提供自有模型端点（`nodecode-cyber-v1`、`nodecode-decide-v1`、`nodecode-image-v1`）、无需密钥的公开 [`/v1/models`](https://api.nodecode.ai/v1/models) 目录及预付美元余额（最低 $5，支持银行卡、门罗币或 Pix）。其零数据留存文档说明采用纯内存提示词处理及按账户加盐、空闲 30 分钟过期的 KV 缓存。**新且未经核实**（运营方提交）；模型保真度、计费与 ZDR 声明均未经独立测试。（来源核对于 2026-12-28；[ZDR 文档](https://nodecode.ai/zero-data-retention)，[定价](https://nodecode.ai/pricing)）。
+- [GetAPI（getapi.trade）](https://getapi.trade) — 托管多模型网关，通过单一密钥和美元预付余额提供 23 个 GPT、Claude、DeepSeek 与 Grok 模型，文档说明支持 OpenAI Chat Completions/Responses（`https://direct.getapi.trade:8443/v1`）与原生 Anthropic Messages（`https://direct.getapi.trade:8443/anthropic`），提供按密钥美元预算上限、免鉴权实时价格（[`/data/pricing.json`](https://getapi.trade/data/pricing.json)）与状态（[`/data/service-status.json`](https://getapi.trade/data/service-status.json)）；运营方声明不存储提示词内容。**新且未经核实**（运营方提交）；公开价格较厂商官方价低 50%–88%（见中转避雷观察名单），上游路由、模型保真度、隐私声明与计费未经独立测试。（来源核对于 2026-12-28；[文档](https://getapi.trade/docs)，[llms.txt](https://getapi.trade/llms.txt)）。
+- [Outrun](https://outrun.to) — 托管预付费 OpenAI 兼容中转（`https://api.outrun.to/v1`）：一个密钥、一个美元余额覆盖 117+ 文本、图像、视频与语音模型，无月费订阅，最低 $5 起充（支持银行卡或加密货币）。**新且未经核实**（运营方提交）；公开价格较厂商官方价低 16%–97%（见中转避雷观察名单），上游来源、模型保真度与计费未经独立测试。（来源核对于 2026-12-28；[定价](https://outrun.to/pricing)，[文档](https://outrun.to/docs/)）。
+- [Nbility](https://nbility.ai) — 托管预付费多模型中转，一个 API Key 提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 与 Gemini 兼容端点（`https://api.nbility.ai`，返回 `new_api_error`，基于 new-api），公开实时分组倍率定价、逐 Key 额度上限与模型白名单、请求级用量日志、机器可读价格源（[`/pricing.md`](https://nbility.ai/pricing.md)），并在 [`/free-api`](https://nbility.ai/free-api) 列出 15 个 `0x` 免费分组开源权重模型。**新且未经核实**（运营方提交；独立第三方中转）；公开分组倍率远低于官方标价（OpenAI 低至 0.08×、Claude 低至 0.65×；见中转避雷观察名单），模型保真度、计费与上游身份未经独立测试。（来源核对于 2026-12-28；[文档](https://nbility.ai/docs/api)，[价格](https://nbility.ai/pricing)）。
+- [01gate](https://01gate.com) — 托管多模型中转，在一个预付费按量余额下提供 OpenAI Chat Completions（`/v1/chat/completions`）、OpenAI Responses（`/v1/responses`）与 Anthropic Messages（`/v1/messages`）接口（基址 `https://api.01gate.com/v1`，Anthropic SDK 与 Claude Code 使用 `https://api.01gate.com`），实时 [`/v1/models`](https://api.01gate.com/v1/models) 目录含 22 个模型（OpenAI、Anthropic、Google、xAI、DeepSeek、智谱 GLM、阿里 Qwen、StepFun），支持稳定币充值并附 MIT 协议 CLI 配置模板（[01gate-cli-configs](https://github.com/01gate-dev/01gate-cli-configs)）。**新且未经核实**（运营方提交）；其 [`llms.txt`](https://01gate.com/llms.txt) 宣称按官方标价 30%（7 折减免 / 3 折）计费（见中转避雷观察名单），上游来源、模型保真度及计费未经独立测试。（来源核对于 2026-12-28；[定价](https://01gate.com/guides/llm-api-pricing/)，[计算器](https://01gate.com/guides/calculator/)）。
+- [Straitly](https://straitly.ai) — 托管 OpenAI 兼容网关：一个密钥、一个 base URL（`https://api.straitly.ai/v1`）接入 Anthropic、OpenAI、Google、xAI、DeepSeek 等实验室的 118 个模型，支持 OpenAI Chat Completions、Responses 与 Anthropic Messages，按 token 从预付额度扣费（最低 $5 起充，无订阅，0 充值手续费；失败请求不计费）；运营方宣称价格最多比各实验室官方价低 20%。**新且未经核实**（运营方提交）；低于官方标价更值得先跑独立验证（见中转避雷观察名单），模型保真度与计费未经独立测试。（来源核对于 2026-12-28；[文档](https://straitly.ai/agents.md)，[定价](https://straitly.ai/pricing)）。
+- [nRouter](https://nrouter.ai) — 托管 OpenAI 兼容网关（`https://api.nrouter.ai/v1`），采用预付额度按服务商标价计费且 0% 平台费（$5 起充，创建首个密钥前需通过 $0 Stripe 银行卡验证），另提供 $20/月可选 BYOK 附加包（含 5 亿 token/月），并具备按密钥预算、故障回退链、护栏与 7 天请求日志。**新且未经核实**（运营方提交）；零加价且零平台费的按量转售无可见毛利空间（见中转避雷观察名单），模型保真度、护栏与计费未经独立测试。（来源核对于 2026-12-28；[定价](https://nrouter.ai/pricing)，[文档](https://nrouter.ai/docs)）。
+- [Heli](https://getheli.ru) — 俄语托管 OpenAI 兼容网关（`https://getheli.ru/v1`），公开目录列出 478 个文本与多媒体模型（[`/models`](https://getheli.ru/models)），面向俄罗斯用户无需 VPN 访问；预付余额以卢布计费，支持俄罗斯银行卡、SBP 或企业/个体户账单充值。**新且未经核实**（运营方提交）；上游来源、模型保真度与计费未经独立测试。（来源核对于 2026-12-28）。
 
 
 </details>
@@ -451,6 +458,8 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [KalGateway](https://github.com/Kalmantic/KalGateway) <!--s:Kalmantic/KalGateway-->⭐ 26<!--/s--> — 自托管 Rust 网关（MIT），内嵌 Turso 数据库，将 LLM、MCP 与 A2A 流量统一在单一端点之后，提供路由、回退、限流、预算、用量跟踪与访问策略。早期项目（创建于 2026-12-15）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 - [SubSwitch](https://github.com/Floating4-ai/subswitch) <!--s:Floating4-ai/subswitch-->⭐ 2<!--/s--> — 零依赖 Node.js >=20 OpenAI 兼容故障转移代理（MIT），支持全局冷却、可选 Ollama 回退与内置 Web 仪表盘（无数据库与遥测）。仅限使用你有权聚合的密钥，多账号免费层聚合存在违反服务商条款及封号风险。早期项目（创建于 2026-12-19）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
 - [NEXUS AI](https://github.com/antofallea/nexus-ai) <!--s:antofallea/nexus-ai-->⭐ 0<!--/s--> — 自托管 Python/FastAPI 网关（MIT，可选 Rust 路由器），按成本、延迟、质量与本地化约束选择模型与上下文预算，提供 `/v1/plan` 预检说明、可选本地 PyTorch 推理、证据记忆及 stdio MCP/gRPC 适配器。早期项目（创建于 2026-12-19）；维护者提交，能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-27）。
+- [Voidwall](https://github.com/adaqus/voidwall) <!--s:adaqus/voidwall-->⭐ 10<!--/s--> — Apache-2.0 许可的 Rust 护栏反向代理（亦可作为 HTTP API 或 LiteLLM guardrail 使用）：部署在模型 API 之前，使用规则与本地 ONNX 分类器检查请求和响应，发现提示词注入、个人信息或密钥即拦截，并在检查前解码 base64、十六进制、百分号编码与 HTML 实体。定位为安全代理而非多厂商路由器（不含故障转移、协议转换或预算）；默认 fail-closed，仅在 `openai-chat` 路由扫描流式响应，处于 Alpha（1.0 之前）。作者提交；能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-28）。
+- [Provant](https://github.com/SPLOX-HQ/provant) <!--s:SPLOX-HQ/provant-->⭐ 0<!--/s--> — Apache-2.0 自托管网关：Go 服务端配合 Lean 4 核心完成路由与精确分数计费决策，附 145 条经机器检验的定律（43 条对所有输入成立，69 条在限定条件下成立，33 条为固定示例校验）。提供 OpenAI Chat Completions 与 Responses 接口，切换模型时保留已签名的推理块，逐条记录供应商成本与客户费用，支持按用户限额与预付余额。早期项目（v0.1.0，2026-12 开放）；暂不提供面向客户端的 Anthropic Messages 端点，也没有 Web 界面。运营方提交；能力依据源码文档，未经独立运行测试。（来源核对于 2026-12-28）。
 
 ## 🏢 企业合规
 
@@ -496,6 +505,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Anyray](https://anyray.ai) — 商业 OpenAI 与 Anthropic 兼容网关，压缩并裁剪智能体请求，同时保持提示缓存前缀稳定，并按用户、团队与模型归因费用。以客户自有环境运行：可自托管（Kubernetes、Docker，或 AWS/GCP/Azure 安装器）；文档另述有厂商运行的 Anyray Cloud 模式，但尚未开放注册。据其文档，自托管部署须向厂商上报不含内容的用量计量。[基准测试工具包](https://github.com/anyrayHQ/benchmarks)为 MIT 许可；节省数据为厂商自测。**厂商提交，未经评测**；压缩节省、输出质量与失败放行（fail-open）行为未经独立测试。（来源核对于 2026-11-30；[文档](https://docs.anyray.ai/)）。
 - [AgentKeyRoute](https://agentkeyroute.com) — 位于智能体、应用或浏览器与模型提供商之间的治理网关：按 Key 的策略、PII/PHI 脱敏、按数据敏感度路由、预算、工具动作的审批挂起，以及可校验完整性的审计日志，提供 OpenAI 与 Anthropic 兼容端点。免费方案每月 250,000 次请求、3 个用户和 3 个 API Key；私有部署（云端、专属或本地）在 Custom 方案。**厂商提交，未经评测**。（来源核对于 2026-12-23；[产品页](https://agentkeyroute.com)，[定价](https://agentkeyroute.com/pricing)）。
 - [Opper](https://opper.ai) — 托管 OpenAI 兼容网关，运营方为 Opper Technology AB（瑞典），主生产环境位于 AWS 斯德哥尔摩。逐路由公开供应商、地域和数据政策元数据。除非开启追踪，否则不存储提示词和响应（用量元数据保留五年）；可选的模型访问规则（控制面功能）会拒绝允许名单之外的路由调用，例如仅限欧盟或零留存路由。定价页写明按供应商原价加平台费，信任中心列出 ISO/IEC 27001:2022 认证。**厂商提交（联合创始人），未经评估**；证书、逐路由的数据驻留与零留存声明及计费均未经独立验证，且未设置规则时推理并不限于欧洲经济区。（来源核对于 2026-11-30；[安全概览](https://opper.ai/security-overview)）。
+- [VoidLLM](https://github.com/voidmind-io/voidllm) <!--s:voidmind-io/voidllm-->⭐ 153<!--/s--> — 自托管 Go 网关（开放核心：核心于 2026-12-28 改用 Apache-2.0，付费功能采用 VoidLLM Enterprise License），提供 OpenAI 兼容 API，支持 OpenAI、Anthropic、Azure、Gemini、Vertex AI、Bedrock、Ollama 与 vLLM，具备组织/团队/用户/密钥 RBAC、限流、Token 预算、用量统计、负载均衡与故障转移、Beta PII 假名化以及 MCP 网关。提示词和响应内容不落盘，仅记录请求元数据。SSO、审计日志、OTLP 追踪、成本报表、预算告警、PII 治理报表与基于 Redis 的多副本限流属于付费版功能。**厂商提交，未经评估**；能力依据源码文档，未经独立测试。（来源核对于 2026-12-28）。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
@@ -584,6 +594,8 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Clever](https://github.com/funky-eyes/clever) <!--s:funky-eyes/clever-->⭐ 1<!--/s--> — 可自托管的 Java AI 网关（许可为 Apache-2.0 AND Anti-996 1.0 草案），聚合上游多个 MCP 服务，让团队通过虚拟 MCP 服务将选定的 OpenAPI 操作、一元 gRPC 方法和 A2A 智能体发布为工具（下游仅支持 MCP 2026-07-28）。维护者提交；能力取自 2026-12-12 的[开发分支](https://github.com/funky-eyes/clever/blob/8915ef531f50c8958039d56c2d909edccee95b35/README.md#capabilities)，未经独立评估。
 - [HivemindOS SuperAgent API](https://hivemindos.app/superagent-api/) — 托管工具网关：通过一个 MCP 连接（Streamable HTTP，OAuth 或 API key）或 REST API，让 Agent 使用记忆、网页数据、媒体、模型与托管等操作，按次从预付余额计费，密钥可设置权限范围与限额；公开端点可在执行前查看价格。闭源。**厂商提交，未经评估**。（[MCP 指南](https://hivemindos.app/superagent-api/docs/mcp)，核对于 2026-12-25）。
 - [API.market MCP Gateway](https://api.market/mcp) — 基于 API 市场的托管 MCP 网关：一个 Streamable HTTP 端点（`https://api.market/api/mcp/gateway`，OAuth 或 API key），Agent 可按需发现并调用第三方与自营 API。多数 API 有免费档，付费使用按 API 套餐或按量付费钱包结算。托管服务闭源。**运营方提交，本清单未独立评测**。（[文档](https://api.market/mcp)，核对于 2026-12-25）。
+- [AgentTaint](https://github.com/Marouane2005/AgentTaint) <!--s:Marouane2005/AgentTaint-->⭐ 3<!--/s--> — Apache-2.0 的 Python stdio MCP 代理：追踪每次工具调用中敏感参数（收件人、URL、路径、命令）的来源，由 Cedar 策略返回 ALLOW、CONFIRM 或 BLOCK；CONFIRM 会暂停调用，等待人工审批。仅支持 stdio（暂无 HTTP 传输）；研究版本，基准为合成数据；作者提交，未经独立测试。核心免费，另有面向团队的付费 Pro。（来源核对于 2026-12-28）。
+- [MartLLM](https://martllm.com/docs/mcp) — 托管 Streamable HTTP MCP 网关（`https://api.martllm.com/mcp`，支持 OAuth 或 API Key；只读报价服务位于 `/mcp/public`），代理 MartLLM 多卖家文本与媒体生成市场：`quote` 在不实际生成的前提下返回报价与 `max_cost_usd`，调用消费工具时传入 `max_cost` 会拒绝可能超出上限的请求。闭源托管。**厂商提交，未经评估**；卖家容量、报价与预算拦截均为运营方说明，未经独立测试。（来源核对于 2026-12-28）。
 
 
 ## 🔧 更多按能力分（横切关注点）
@@ -607,7 +619,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Bifrost 自适应负载均衡](https://github.com/maximhq/bifrost) / [Cloudflare 动态路由](https://developers.cloudflare.com/ai-gateway/) — 网关内置的路由能力。
 - [Claude Code Router](https://github.com/musistudio/claude-code-router) <!--s:musistudio/claude-code-router-->⭐ 38.7k<!--/s--> — 让 Claude Code（及其它 Agent CLI）按请求类型路由到任意模型/厂商——DeepSeek、Qwen、本地模型。
 - [opencodex](https://github.com/lidge-jun/opencodex) <!--s:lidge-jun/opencodex-->⭐ 19.2k<!--/s--> — OpenAI Codex 与 Claude Code 的通用厂商代理（MIT）：把 Codex 的 Responses API 翻译到任意厂商（Claude、Gemini、Grok、DeepSeek、本地 Ollama），流式、工具调用、推理 token 与图像全程不丢——之于 Codex 相当于 Claude Code Router 之于 Claude Code。⚠️ 其 ChatGPT 账号池管理与 CLIProxyAPI 属同一厂商 ToS / 封号风险类别。
-- [ClawRouter](https://github.com/BlockRunAI/ClawRouter) <!--s:BlockRunAI/ClawRouter-->⭐ 6.7k<!--/s--> — Agent 原生 LLM 路由（TypeScript），本地亚毫秒级在 41+ 模型间路由，专为自主 Agent 设计：通过 x402/USDC 按次付费，无需注册或 API key。路由客户端开源——但其无账号托管访问（8 个免费模型 + 加密货币按量付费）属**转售访问**：请用 [canary_check.py](scripts/canary_check.py) 验证模型保真度，生产环境优先用自己的 key。
+- [ClawRouter](https://github.com/BlockRunAI/ClawRouter) <!--s:BlockRunAI/ClawRouter-->⭐ 6.7k<!--/s--> — Agent 原生 LLM 路由（TypeScript，MIT），本地亚毫秒级在约 90 个对话模型间路由（实时目录共 124 个模型）；Agent 可通过 x402 用 USDC 按次付费、无需注册，也可使用信用卡充值的 API key。路由客户端开源——但其托管访问（免费层 + 加密货币或银行卡按量付费）属**转售访问**：请用 [canary_check.py](scripts/canary_check.py) 验证模型保真度，生产环境优先用自己的 key。（来源核对于 2026-12-28）。
 - [weave-os/router](https://github.com/weave-os/router) <!--s:weave-os/router-->⭐ 6.5k<!--/s--> — 面向 Agent 系统的 Go 路由：在一个 OpenAI 兼容端点后 <50ms 把每个 prompt 路由到合适的模型，号称仅换端点即可省 40–70% 成本。
 - [UncommonRoute](https://github.com/CommonstackAI/UncommonRoute) <!--s:CommonstackAI/UncommonRoute-->⭐ 705<!--/s--> — MIT 直插式 OpenAI 代理，按 prompt 难度路由；主打硬指标（约省 82% 成本、准确率 79.4%、通过率 93.4%），可接入 Claude Code / Cursor / Codex。
 - [OrcaRouter Lite](https://www.orcarouter.ai) <!--s:Continuum-AI-Corp/OrcaRouter-Lite-->⭐ 4.3k<!--/s--> — Continuum AI 出品的 MIT 自托管单工作区路由（BYOK、OpenAI 兼容），提供托管升级路径；在 [RouterArena](https://github.com/RouteWorks/RouterArena) 榜单名列前茅。
@@ -726,7 +738,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 > 📂 **浏览原始数据**（机器可读，CC0）：[模型与价格 JSON](data/models.json) · [成本表 CSV](data/cost_table.csv) · [网关评分卡 CSV](data/gateways_scorecard.csv)。每个成本数字都由[带单测的脚本](scripts/cost_calc.py)从这些数据重新生成。
 
 <p align="center">
-  <img src="assets/landscape.zh-CN.png" alt="AI 网关全景图：9 大类 305+ 网关——托管聚合（OpenRouter、Vercel、Cloudflare、AIMLAPI、Novita）、自托管开源（LiteLLM、Portkey、Bifrost、Plano）、企业 & API 网关（Kong、APISIX、Envoy、Tyk、Gravitee、KrakenD）、原厂云（Bedrock、Azure、Vertex、Databricks）、国内生态（new-api、one-api、Higress、GPT-Load、VoAPI）、智能路由（Not Diamond、Martian、RouteLLM、Claude Code Router、NVIDIA LLM Router）、可观测（Helicone、MLflow、Respan）、MCP & Agent（agentgateway、Lunar.dev、IBM ContextForge、MetaMCP、Pomerium）、K8s & 推理（KServe、GPUStack、llm-d、AIBrix）。" width="900">
+  <img src="assets/landscape.zh-CN.png" alt="AI 网关全景图：9 大类 325+ 网关——托管聚合（OpenRouter、Vercel、Cloudflare、AIMLAPI、Novita）、自托管开源（LiteLLM、Portkey、Bifrost、Plano）、企业 & API 网关（Kong、APISIX、Envoy、Tyk、Gravitee、KrakenD）、原厂云（Bedrock、Azure、Vertex、Databricks）、国内生态（new-api、one-api、Higress、GPT-Load、VoAPI）、智能路由（Not Diamond、Martian、RouteLLM、Claude Code Router、NVIDIA LLM Router）、可观测（Helicone、MLflow、Respan）、MCP & Agent（agentgateway、Lunar.dev、IBM ContextForge、MetaMCP、Pomerium）、K8s & 推理（KServe、GPUStack、llm-d、AIBrix）。" width="900">
 </p>
 
 > _全景速览 —— 按你的需求浏览下面的分区。_
@@ -931,6 +943,13 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Routara | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；routara.ai API 指南核对于 2026-12-27。托管多供应商中转（api.routara.ai/v1），按预付额度计费；非流式文本请求自动在供应商渠道间切换，并支持指定备用模型。模型保真度与计费未经独立测试；用前先跑 canary。 |
 | Wopally | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；模型目录 JSON 核对于 2026-12-27。中文托管网关（api.wopally.cn），以人民币预付接入 GPT、Claude、Gemini、Grok 与 DeepSeek；15 个路由分组，部分分组（如 Claude-Kiro 倍率 0.1×）价格远低于毛利下限，未说明供货机制。模型保真度与计费未经独立测试；用前先跑 canary。 |
 | DropRouter | 性价比优先 | ⚠️ 未验证——**公开价格已跌破毛利下限** | 运营方提交；文档与 /v1/models 目录核对于 2026-12-27。托管网关，750+ 个模型按请求路由到最低价合规批发供应商；Claude 模型约为 Anthropic 官价的 20–28%（优惠 72–80%），利润通过跨市场比价内含于价格中。模型保真度与计费未经独立测试；用前先跑 canary。 |
+| GetAPI（getapi.trade） | 性价比优先 | ⚠️ 未验证——**公开价格低于毛利下限** | 运营方提交；公开文档与实时 `/data/pricing.json` 核对于 2026-12-28。公开 23 个主流模型价格较官方价低 50%–88%（如 `gpt-6.3-astra` 标价 $1/$5 对比官方 $8/$40，`claude-fable-5-1` 低 65%）；`direct.getapi.trade:8443/v1/models` 在线（401）。低于毛利下限的定价更需要用前独立跑 canary 验证。 |
+| Outrun | 性价比优先 | ⚠️ 未验证——**公开价格低于毛利下限** | 运营方提交；公开定价与文档核对于 2026-12-28（`api.outrun.to/v1/models` 在线，401）。宣传主流旗舰模型价格较官方低 16%–97%（如 GPT-6.1 Sol 低 94%、Grok 4.7 低 79%、Claude Sonnet 5.5 低 75%）。远低于毛利下限，用前务必独立跑 canary 验证。 |
+| Nbility | 性价比优先 | ⚠️ 未验证——**公开价格低于毛利下限** | 运营方提交；实时 `/pricing.md` 与文档核对于 2026-12-28（`api.nbility.ai/v1/models` 在线，401 `new_api_error`，基于 new-api）。公开最低分组倍率远低于厂商标价（OpenAI 0.08×、DeepSeek/Kimi/Qwen 0.2×、Grok 0.4×、Gemini 0.5×、Claude 0.65×）。模型保真度与上游来源未核实。 |
+| 01gate | 性价比优先 | ⚠️ 未验证——**公开价格低于毛利下限** | 运营方提交；`llms.txt`、定价指南与实时 `/v1/models`（22 模型）核对于 2026-12-28。宣称按官方标价 30%（降价 70%）计费，支持 GitHub/Telegram 登录与 USDT/USDC 充值。远低于毛利下限，用前务必独立跑 canary 验证。 |
+| Straitly | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；`straitly.ai/agents.md`、`/pricing` 与实时 `/v1/models`（118 模型）核对于 2026-12-28。宣称价格最高较官方低 20% 且 0 充值手续费（$5 起充）。低于官方标价，投产前请先独立跑 canary 验证。 |
+| nRouter | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；定价（2026-12-18 更新）与文档核对于 2026-12-28（`api.nrouter.ai/v1/models` 在线，401）。宣称 0% Token 加价且 0% 充值手续费（按量层无可见毛利；另售 $20/月 BYOK 附加包）。模型保真度与计费未核实。 |
+| Heli | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；首页、`/models`（478 个卢布计价模型）与实时 `/v1/models`（401）核对于 2026-12-28。面向俄罗斯市场的卢布预付中转，上游来源、模型保真度与计费未核实。 |
 
 *目前没有 ⛔ 确认有问题 的条目——该状态需要可复现的 canary 判定或有据可查的事故，绝不凭传闻。*
 
@@ -1299,7 +1318,7 @@ OpenRouter 是托管（零运维、约 5.5% 手续费、<!--omc-->~480<!--/omc--
 | **供应链安全姿态**（逐开源网关的签名/SBOM/公告 + 事件记录）       | [`data/supply_chain.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/supply_chain.json)                                                                                                          | ≤30 天复审（CI 强制） |
 | **MCP / Agent 网关能力矩阵**（传输、规范版本、工具级授权、凭证代持） | [`data/mcp_gateways.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/mcp_gateways.json)                                                                                                          | ≤30 天复审（CI 强制） |
 | **核实版免费额度 / 限流表**（8 家免费档 + 试用额度与已取消名单）          | [`data/free_tiers.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/free_tiers.json)                                                                                                              | ≤30 天复审（CI 强制） |
-| ~80 个网关的星标 + 最新版本                          | [`data/projects.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/projects.json) · [`data/releases.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/releases.json)   | 每日             |
+| 150+ 个网关的星标 + 最新版本                          | [`data/projects.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/projects.json) · [`data/releases.json`](https://raw.githubusercontent.com/cuihuan/awesome-ai-gateway/main/data/releases.json)   | 每日             |
 | **网关开销实测**（Bifrost/Portkey/LiteLLM）        | [`overhead.json`](https://raw.githubusercontent.com/cuihuan/llm-gateway-bench/main/data/overhead.json)                                                                                                                        | 每月 CI          |
 | **协议保真度结果**（工具调用/流式/usage 转发）              | [`fidelity.json`](https://raw.githubusercontent.com/cuihuan/llm-gateway-bench/main/data/fidelity.json)                                                                                                                        | 每月 CI          |
 | 多源价格三角校验（litellm/openrouter/models.dev）    | [`prices.json`](https://raw.githubusercontent.com/cuihuan/llm-gateway-bench/main/data/prices.json)                                                                                                                            | 每 6 小时         |

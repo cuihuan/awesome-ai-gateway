@@ -109,7 +109,7 @@ A scheduled maintainer now runs the daily, weekly and monthly passes of the [run
 
 ## Outbound
 
-Six vetted submissions, one per list, each disclosing maintainership: [tensorchord/Awesome-LLMOps #1322](https://github.com/tensorchord/Awesome-LLMOps/pull/1322), [one2nc/awesome-inference-engineering #34](https://github.com/one2nc/awesome-inference-engineering/pull/34), [taishi-i/awesome-ChatGPT-repositories #370](https://github.com/taishi-i/awesome-ChatGPT-repositories/pull/370), [talhaanwarch/awesome-llmops-platforms #29](https://github.com/talhaanwarch/awesome-llmops-platforms/pull/29), [InftyAI/Awesome-LLMOps #761](https://github.com/InftyAI/Awesome-LLMOps/issues/761) and [1c7/chinese-independent-developer #2035](https://github.com/1c7/chinese-independent-developer/pull/2035). Details and the lists that were vetted and skipped are in [OPERATIONS.md](OPERATIONS.md) §4.
+Six vetted submissions, one per list, each disclosing maintainership: [tensorchord/Awesome-LLMOps #1322](https://github.com/tensorchord/Awesome-LLMOps/pull/1322), [one2nc/awesome-inference-engineering #34](https://github.com/one2nc/awesome-inference-engineering/pull/34), [taishi-i/awesome-ChatGPT-repositories #370](https://github.com/taishi-i/awesome-ChatGPT-repositories/pull/370), [talhaanwarch/awesome-llmops-platforms #29](https://github.com/talhaanwarch/awesome-llmops-platforms/pull/29), [InftyAI/Awesome-LLMOps #761](https://github.com/InftyAI/Awesome-LLMOps/issues/761) and [1c7/chinese-independent-developer #2035](https://github.com/1c7/chinese-independent-developer/pull/2035). Details and the lists that were vetted and skipped were logged in internal maintainer notes (`OPERATIONS.md` §4, archived outside this public repository).
 
 ## Publication checks
 

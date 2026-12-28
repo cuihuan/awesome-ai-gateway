@@ -1,6 +1,7 @@
 {
   "release_tracked_repos": [
     "1mcp-app/agent",
+    "adaqus/voidwall",
     "agent-cop/cop",
     "agentgateway/agentgateway",
     "agentic-community/mcp-gateway-registry",
@@ -83,6 +84,7 @@
     "looplj/axonhub",
     "lorem111/modelspeeds-data",
     "madarco/controlclaw",
+    "Marouane2005/AgentTaint",
     "MartialBE/one-hub",
     "Mattbusel/tokio-prompt-orchestrator",
     "maxceem/app-ai-gateway",
@@ -122,6 +124,7 @@
     "smart-mcp-proxy/mcpproxy-go",
     "songquanpeng/one-api",
     "spenceclark/Vessel",
+    "SPLOX-HQ/provant",
     "stacklok/toolhive",
     "swobuforge/swobu",
     "tashfeenahmed/freellmapi",
@@ -137,12 +140,14 @@
     "traceloop/hub",
     "tsouth89/toolport",
     "ulab-uiuc/LLMRouter",
+    "varium-ai/bosapi",
     "vayungodara/cliproxy-rs",
     "vllm-project/aibrix",
     "vllm-project/production-stack",
     "vllm-project/semantic-router",
     "vllora/vllora",
     "VoAPI/VoAPI",
+    "voidmind-io/voidllm",
     "weave-os/router",
     "Wei-Shaw/sub2api",
     "yabaninai/yabanin-core",
@@ -151,7 +156,6 @@
     "yym68686/uni-api",
     "zangxin75/token-efficiency",
     "zooway-dev/zooway",
-    "varium-ai/bosapi",
     "zwldarren/llm-proxy"
   ]
 }
