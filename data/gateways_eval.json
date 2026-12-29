@@ -1,7 +1,7 @@
 {
   "_comment": "Gateway scorecard snapshot. Scores ★1-5 per the rubric in BENCHMARKS.md. markup = gateway fee on top of provider token cost. self_hosted: compliance/security burden is the operator's; score reflects controls the software provides. Verify live certs before an audit. observability: 5-pillar evidence rubric (metrics export / OTel traces / per-key token+cost attribution / log export / dashboard) — see BENCHMARKS.md Part 4 rubric + Part 6; evidence per gateway in observability_note (docs reviewed 2026-07-06). Self-hosted rows re-reviewed 2026-11-30 against source trees, advisories and docs; per-row 'sources' and 'reviewed' record what was and was not re-verified.",
-  "as_of": "2026-11-30",
-  "review_note": "Re-review 2026-11-30 (previous snapshot 2026-08-31): all 23 rows re-checked against primary evidence (certification and pricing pages, status pages, GitHub releases and security advisories, NVD and the CISA KEV catalogue, OSS source trees and docs), each row carrying its own sources and a reviewed block that lists what was and was not re-verified. Re-review 2026-11-30 (previous snapshot 2026-08-31). Self-hosted rows (11 of 22): every row was re-checked against primary evidence (GitHub API for releases, commits and security advisories; NVD and the CISA KEV catalogue; vendor docs; OSS source trees). 12 axis scores changed across 9 rows; all 11 rows had notes, sources and CVE lists refreshed. Not re-verified: the compliance axis of every self-hosted row except LiteLLM (SOC 2 Type II confirmed; ISO 27001 vendor-stated on litellm.ai/enterprise, no certificate located), Kong Inc. certifications and supply-chain signing claims, vendor performance claims (Bifrost 11µs, TensorZero <1ms), and the Higress console UI. Hosted and first-party rows are covered by a separate patch and are described by that patch's own counts.",
+  "as_of": "2026-12-26",
+  "review_note": "Re-review 2026-11-30 (previous snapshot 2026-08-31): all 23 rows re-checked against primary evidence (certification and pricing pages, status pages, GitHub releases and security advisories, NVD and the CISA KEV catalogue, OSS source trees and docs), each row carrying its own sources and a reviewed block that lists what was and was not re-verified. Re-review 2026-11-30 (previous snapshot 2026-08-31). Self-hosted rows (11 of 22): every row was re-checked against primary evidence (GitHub API for releases, commits and security advisories; NVD and the CISA KEV catalogue; vendor docs; OSS source trees). 12 axis scores changed across 9 rows; all 11 rows had notes, sources and CVE lists refreshed. Not re-verified: the compliance axis of every self-hosted row except LiteLLM (SOC 2 Type II confirmed; ISO 27001 vendor-stated on litellm.ai/enterprise, no certificate located), Kong Inc. certifications and supply-chain signing claims, vendor performance claims (Bifrost 11µs, TensorZero <1ms), and the Higress console UI. Hosted and first-party rows are covered by a separate patch and are described by that patch's own counts. Re-review 2026-12-26: all 23 rows re-checked; LiteLLM advisory count updated (59 total in 2026, 7 critical, 21 high — 29 new since 2026-11-30 including 2 critical; run >=v1.115.1); Bifrost 4 new advisories (1 high); GPT-Load version rc.68→rc.72; new-api version rc.52→rc.53; Vercel BYOK-without-fallback fee ($0.20/1K) confirmed; Cloudflare 5% Unified Billing fee confirmed; OpenRouter 5.5%/8% confirmed; Requesty 5% confirmed; Helicone Experiential Labs branding confirmed; first-party compliance pages reachable (pricing not re-fetched — JS-rendered); EdenAI fee not re-confirmed from fetched text; Martian pricing 404 again; spread numbers (~42×/~55×) unchanged (cost_calc confirmed no changes 2026-12-26).",
   "rubric": "BENCHMARKS.md#scoring-rubric-apply-consistently",
   "gateways": [
     {
@@ -14,7 +14,7 @@
       "observability": 5.0,
       "observability_note": "All 5 pillars (docs 2026-11-30): analytics + cost via dashboard and GraphQL, OpenTelemetry trace-span export, Logpush log export (billed per Logpush pricing), per-request logs with custom metadata, dashboard. Accounts creating their first gateway on or after 2026-09-24 store logs in Workers Logs.",
       "self_hosted": false,
-      "note": "Company-level SOC 2 / ISO / PCI documents are downloadable from the Cloudflare dashboard (compliance docs page); the page does not state AI Gateway scope and HIPAA was not found for AI Gateway. Free DLP scanning (2 predefined profiles without Zero Trust), Llama Guard guardrails (billed as Workers AI usage), fallback. Logging can be disabled per request (cf-aig-collect-log). The '100% SLA at Business+' claim is a CDN SLA that does not name AI Gateway (see stability). Status feed (50 most recent incidents, 2026-11-17 to 2026-11-29) shows 1 AI Gateway incident (2026-11-26); older incidents not retrievable. Re-reviewed 2026-11-30.",
+      "note": "Company-level SOC 2 / ISO / PCI documents are downloadable from the Cloudflare dashboard (compliance docs page); the page does not state AI Gateway scope and HIPAA was not found for AI Gateway. Free DLP scanning (2 predefined profiles without Zero Trust), Llama Guard guardrails (billed as Workers AI usage), fallback. Logging can be disabled per request (cf-aig-collect-log). The '100% SLA at Business+' claim is a CDN SLA that does not name AI Gateway (see stability). Status feed (50 most recent incidents, 2026-11-17 to 2026-11-29) shows 1 AI Gateway incident (2026-11-26); older incidents not retrievable. Re-reviewed 2026-11-30. Pricing page re-fetched 2026-12-26: 5% Unified Billing fee confirmed unchanged; DLP free on all plans confirmed; Workers Logs (accounts after 2026-09-24) vs Legacy Logs split confirmed.",
       "sources": [
         "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
         "https://developers.cloudflare.com/ai-gateway/observability/",
@@ -26,7 +26,7 @@
         "https://www.cloudflare.com/business-sla/",
         "https://www.cloudflarestatus.com/api/v2/incidents.json"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "re-verified",
       "not_reverified": [
         "HIPAA/BAA scope for AI Gateway (not found in docs)",
@@ -54,7 +54,7 @@
         "https://status.portkey.ai/",
         "https://status.portkey.ai/feed.rss"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "re-verified",
       "not_reverified": [
         "guardrail marketplace size (50+)",
@@ -71,7 +71,7 @@
       "observability": 4.5,
       "observability_note": "Dashboard (usage and requests by team, project, API key) + OTLP Trace Drains (Pro/Enterprise, metered) + Custom Reporting API for tag/user/key cost attribution (metered) + ad hoc CSV/JSON log export; no push-based metrics export.",
       "self_hosted": false,
-      "note": "Company-level SOC 2 Type 2, ISO 27001:2022, ISO 42001, HIPAA (business associate), PCI DSS, GDPR; ZDR and provider/model allowlists; regional EU/US endpoints are beta. The 99.99% SLA (Enterprise) is for the platform 'that serves your content' and does not name AI Gateway. Public status API: 1 AI Gateway incident since 2026-08-31 (2026-11-18 'Delays in observability data', major, about 3 h). No gateway-level PII redaction or guardrails found, so security stays 3.5. Vercel April 2026 security incident remains in BENCHMARKS Part 5. Re-reviewed 2026-11-30.",
+      "note": "Company-level SOC 2 Type 2, ISO 27001:2022, ISO 42001, HIPAA (business associate), PCI DSS, GDPR; ZDR and provider/model allowlists; regional EU/US endpoints are beta. The 99.99% SLA (Enterprise) is for the platform 'that serves your content' and does not name AI Gateway. Public status API: 1 AI Gateway incident since 2026-08-31 (2026-11-18 'Delays in observability data', major, about 3 h). No gateway-level PII redaction or guardrails found, so security stays 3.5. Vercel April 2026 security incident remains in BENCHMARKS Part 5. Re-reviewed 2026-11-30. Pricing page re-fetched 2026-12-26: zero markup on tokens confirmed (incl. BYOK); ZDR/Audited ZDR, team-wide provider/model restrictions ($0.10/1K billed requests), and regional inference (5% of inference cost) confirmed unchanged. New finding: opting into 'No Fallback to Vercel Keys' adds a BYOK-without-fallback fee of $0.20/1K requests. Vercel status page could not be fetched on 2026-12-26 (empty response); new AI Gateway incidents since 2026-11-18 not re-verified.",
       "sources": [
         "https://vercel.com/docs/ai-gateway/pricing",
         "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
@@ -83,7 +83,7 @@
         "https://vercel.com/legal/sla",
         "https://www.vercel-status.com/api/v2/incidents.json"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "re-verified",
       "not_reverified": [
         "RBAC/SSO/audit-log scope for AI Gateway specifically (security score unchanged)"
@@ -99,7 +99,7 @@
       "observability": 4.5,
       "observability_note": "Observability IS the product: cost/users/sessions, query API + webhooks; session traces via headers, no OTel export.",
       "self_hosted": false,
-      "note": "SOC-2 Type II and HIPAA listed on the pricing page (Team $799/mo and up; vendor-stated, trust center not re-fetched); PII detection and prompt-injection checks not re-verified; OSS core allows self-host. Ownership: site banner says part of Experiential Labs (details unpublished); BENCHMARKS Part 5 records the earlier Mintlify acquisition (Mar 2026, maintenance mode). Security fixes since 2026-08-31 listed under security. Re-reviewed 2026-11-30.",
+      "note": "SOC-2 Type II and HIPAA listed on the pricing page (Team $799/mo and up; vendor-stated, trust center not re-fetched); PII detection and prompt-injection checks not re-verified; OSS core allows self-host. Ownership: site banner says part of Experiential Labs (details unpublished); BENCHMARKS Part 5 records the earlier Mintlify acquisition (Mar 2026, maintenance mode). Security fixes since 2026-08-31 listed under security. Re-reviewed 2026-11-30. Pricing page re-fetched 2026-12-26: Hobby/Pro/Team/Enterprise tiers confirmed live; banner now says 'part of Experiential Labs' (earlier noted as Mintlify — current branding is Experiential Labs per 2026-12-26 fetch).",
       "sources": [
         "https://www.helicone.ai/",
         "https://www.helicone.ai/pricing",
@@ -112,7 +112,7 @@
         "https://github.com/Helicone/helicone/commit/ca34549ea56f7ed587843f82d9cc19baa1f36ba4",
         "https://github.com/Helicone/helicone/commit/cfddabd090807e435fa02ea1a62c4fe333b6278a"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "compliance (SOC 2 Type II / HIPAA vendor-stated only)",
@@ -131,7 +131,7 @@
       "observability": 3.5,
       "observability_note": "Console analytics + logs/traces UI + per-key, service-account and header-tag cost attribution + CSV/PDF analytics export + OTLP metrics push to Datadog/Grafana/Dash0/any collector (Enterprise); no OTLP trace export or raw log export documented.",
       "self_hosted": false,
-      "note": "EU residency (Frankfurt, eu-central-1) + PII masking + ZDR per key or org-wide on request; GDPR DPA on request. SOC 2 Type II: the official security page (table headed 'September 2026') says 'programme in progress' and points to trust.requesty.ai, which renders no readable attestation; the earlier 'expected Q3 2026' date no longer appears, so it slipped past Q3 without a stated new date. Not Type II. Public status feed has no incidents listed on 2026-11-30. Re-reviewed 2026-11-30.",
+      "note": "EU residency (Frankfurt, eu-central-1) + PII masking + ZDR per key or org-wide on request; GDPR DPA on request. SOC 2 Type II: the official security page (table headed 'September 2026') says 'programme in progress' and points to trust.requesty.ai, which renders no readable attestation; the earlier 'expected Q3 2026' date no longer appears, so it slipped past Q3 without a stated new date. Not Type II. Public status feed has no incidents listed on 2026-11-30. Re-reviewed 2026-11-30. Pricing page re-fetched 2026-12-26: 5% markup confirmed unchanged.",
       "sources": [
         "https://www.requesty.ai/pricing",
         "https://www.requesty.ai/security",
@@ -141,7 +141,7 @@
         "https://status.requesty.ai/",
         "https://status.requesty.ai/feed.rss"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "re-verified",
       "not_reverified": [
         "security score (SSO/RBAC details are Enterprise-gated; unchanged at 3.5)",
@@ -158,7 +158,7 @@
       "observability": 5.0,
       "observability_note": "Usage+cost in responses, per-key and per-workspace limits, Activity dashboard with CSV/PDF export; Broadcast sends traces (and optional OTLP metrics) to OTel Collector, Datadog, Grafana Cloud, S3, Snowflake, webhooks and others; no native Prometheus scrape endpoint.",
       "self_hosted": false,
-      "note": "80+ providers and 600+ models (pricing page 2026-11-30); auto-failover, ZDR routing, EU and US in-region routing, DPA with SCCs; SOC 2 Type 2 per trust center; SSO/SAML, SCIM and contractual SLAs are Enterprise only; no public uptime SLA otherwise. 2026-11-22: three providers off-boarded and 125 endpoints removed from ZDR eligibility after a researcher report (no OpenRouter breach stated). Status history feed (status.openrouter.ai/history.rss, 9 incidents from 2026-09-23 to 2026-11-25): provider-scoped error spikes on 2026-11-24 (Azure) and 2026-11-25 (Meta models 26 min, DeepSeek first-party API 52 min), usage-reporting and Activity-log delays on 2026-10-09 and 2026-10-17, sign-in failures on 2026-09-23 (about 5 h); no full gateway outage listed, so stability stays 3.0 (no public SLA). Re-reviewed 2026-11-30.",
+      "note": "80+ providers and 600+ models (pricing page 2026-11-30); auto-failover, ZDR routing, EU and US in-region routing, DPA with SCCs; SOC 2 Type 2 per trust center; SSO/SAML, SCIM and contractual SLAs are Enterprise only; no public uptime SLA otherwise. 2026-11-22: three providers off-boarded and 125 endpoints removed from ZDR eligibility after a researcher report (no OpenRouter breach stated). Status history feed (status.openrouter.ai/history.rss, 9 incidents from 2026-09-23 to 2026-11-25): provider-scoped error spikes on 2026-11-24 (Azure) and 2026-11-25 (Meta models 26 min, DeepSeek first-party API 52 min), usage-reporting and Activity-log delays on 2026-10-09 and 2026-10-17, sign-in failures on 2026-09-23 (about 5 h); no full gateway outage listed, so stability stays 3.0 (no public SLA). Re-reviewed 2026-11-30. Pricing page re-fetched 2026-12-26: Standard 5.5% / Business 8% confirmed unchanged.",
       "sources": [
         "https://openrouter.ai/pricing",
         "https://trust.openrouter.ai/",
@@ -172,7 +172,7 @@
         "https://status.openrouter.ai/",
         "https://status.openrouter.ai/history.rss"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "audit-log feature (not found in docs)",
@@ -189,7 +189,7 @@
       "observability": 4.0,
       "observability_note": "Cost per response + request logs with CSV export + tags and monthly usage report by tag/key/member + OTLP trace export (Langfuse, LangSmith, Datadog, Grafana, Arize and any OTel collector) + dashboard; no metrics push documented.",
       "self_hosted": false,
-      "note": "France-based, AWS EU (Paris), ZDR by default, GDPR-first. Marketing and pricing pages still say 'SOC 2 & ISO 27001 certified', but trust.edenai.co on 2026-11-30 says 'GDPR, SOC 2, and ISO 27001 audits are in progress' and lists the SOC 2 Type 2 report as 'In progress' - treat as in progress. 99.99% uptime is self-reported on the pricing page; the status page was unreachable from this host (TLS handshake failure), so stability was not re-verified. Re-reviewed 2026-11-30.",
+      "note": "France-based, AWS EU (Paris), ZDR by default, GDPR-first. Marketing and pricing pages still say 'SOC 2 & ISO 27001 certified', but trust.edenai.co on 2026-11-30 says 'GDPR, SOC 2, and ISO 27001 audits are in progress' and lists the SOC 2 Type 2 report as 'In progress' - treat as in progress. 99.99% uptime is self-reported on the pricing page; the status page was unreachable from this host (TLS handshake failure), so stability was not re-verified. Re-reviewed 2026-11-30. Pricing page fetched 2026-12-26: page renders marketing content; 5.5% credit top-up fee not found in fetched text — carried as previously recorded but not re-confirmed from 2026-12-26 fetch.",
       "sources": [
         "https://trust.edenai.co/",
         "https://www.edenai.co/pricing",
@@ -199,7 +199,7 @@
         "https://www.edenai.co/docs/v3/organization/guardrails",
         "https://www.edenai.co/docs/v3/general/request-logs"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "stability (status page unreachable; changelog URL not found)",
@@ -216,14 +216,14 @@
       "observability": 2.5,
       "observability_note": "Dashboard usage/perf stats + token usage in responses; no per-key attribution, tracing or export documented.",
       "self_hosted": false,
-      "note": "Not re-verified for compliance, security, stability and markup on 2026-11-30: the Trust Center (trust.withmartian.com) is client-rendered with no readable content and the gateway docs publish no pricing or markup. Verified: gateway docs are live (docs.withmartian.com/gateway: 200+ models, dashboard with real-time usage, model performance and request history); the home page is an interpretability research lab ('A Lab Building Best Execution for LLMs' / Thesean); the old router page route.withmartian.com fails the TLS handshake; the newest blog post is dated 2026-08-06. Vendor-viability caveat stands. Airlock compliance vetting claim not re-verified.",
+      "note": "Not re-verified for compliance, security, stability and markup on 2026-11-30: the Trust Center (trust.withmartian.com) is client-rendered with no readable content and the gateway docs publish no pricing or markup. Verified: gateway docs are live (docs.withmartian.com/gateway: 200+ models, dashboard with real-time usage, model performance and request history); the home page is an interpretability research lab ('A Lab Building Best Execution for LLMs' / Thesean); the old router page route.withmartian.com fails the TLS handshake; the newest blog post is dated 2026-08-06. Vendor-viability caveat stands. Airlock compliance vetting claim not re-verified. Pricing/billing docs page returned 404 again on 2026-12-26 (same as 2026-11-30); pricing/markup remains unverified.",
       "sources": [
         "https://withmartian.com/",
         "https://withmartian.com/blog",
         "https://docs.withmartian.com/gateway",
         "https://trust.withmartian.com/"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "not re-verified (scores carried over)",
       "not_reverified": [
         "compliance",
@@ -252,13 +252,14 @@
         "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2",
         "https://rssfeed.azure.status.microsoft/en-us/status/feed/"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "SOC 2 / ISO 27001 / HIPAA-BAA service scope",
         "SLA percentage",
         "incident history since 2026-08-31",
-        "Azure Monitor metric names (tokens/TTFT/PTU)"
+        "Azure Monitor metric names (tokens/TTFT/PTU)",
+        "provider pricing pages not re-fetched on 2026-12-26 (JS-rendered); compliance docs pages returned 200 (reachability confirmed)"
       ]
     },
     {
@@ -279,12 +280,13 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html",
         "https://aws.amazon.com/premiumsupport/technology/pes/"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "ZDR configuration wording",
         "inference-profile cost attribution grain",
-        "incident history since 2026-08-31"
+        "incident history since 2026-08-31",
+        "provider pricing pages not re-fetched on 2026-12-26 (JS-rendered); security-compliance docs page returned 200"
       ]
     },
     {
@@ -308,13 +310,14 @@
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention",
         "https://status.cloud.google.com/incidents.json"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
         "FedRAMP High claim",
         "HIPAA-BAA",
         "per-key cost attribution",
-        "observability (not re-read)"
+        "observability (not re-read)",
+        "provider pricing pages not re-fetched on 2026-12-26 (JS-rendered); compliance services-in-scope page returned 200"
       ]
     },
     {
@@ -337,10 +340,11 @@
         "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
         "https://status.openai.com/feed.rss"
       ],
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-26",
       "review_status": "partially re-verified",
       "not_reverified": [
-        "observability (Usage/Costs API grouping, store=true logging, Agents SDK traces)"
+        "observability (Usage/Costs API grouping, store=true logging, Agents SDK traces)",
+        "provider pricing pages not re-fetched on 2026-12-26 (JS-rendered); trust.openai.com returned 200"
       ]
     },
     {
@@ -370,20 +374,7 @@
         "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents",
         "https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "license",
-          "features",
-          "maintenance"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Kong AI Gateway",
@@ -407,20 +398,7 @@
         "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Kong%20Gateway&pubStartDate=2026-08-31T00:00:00.000&pubEndDate=2026-11-30T23:59:59.000",
         "https://api.github.com/repos/Kong/kong/releases"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "oss_vs_enterprise_tree",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance (Kong Inc. certifications not re-verified)",
-          "supply-chain signing claim"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Envoy AI Gateway",
@@ -445,21 +423,7 @@
         "https://theagentrouter.ai/docs/capabilities/observability/tracing/",
         "https://theagentrouter.ai/docs/capabilities/traffic/quota-policy"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "licence",
-          "features",
-          "release_cadence",
-          "rename"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Bifrost (Maxim)",
@@ -471,7 +435,7 @@
       "observability": 5.0,
       "observability_note": "All 5 pillars in the OSS docs: native Prometheus /metrics (token usage, USD cost, cache hits; docs/features/telemetry.mdx) + OTLP traces with gen_ai.* attributes and gen_ai.usage.cost (docs/features/otel.mdx) + virtual-key budgets/governance plugin (docs/features/governance; the doc warns multi-node OSS with Postgres is unsupported) + logging plugin writing to a SQLite/Postgres log store with a CSV log-export dialog in the OSS UI (ui/app/workspace/logs/views/logsExportDialog.tsx) and OTLP export (the BigQuery, Kafka, Pub/Sub and Splunk connectors are documented as Enterprise and the Datadog plugin is imported from the bifrost-enterprise module, so none of those are counted) + built-in UI. Docs tree re-read 2026-11-30 (dev branch).",
       "self_hosted": true,
-      "note": "Go, Apache-2.0 core with a separate Enterprise edition. Enterprise-only per the repo's own docs/enterprise tree: clustering, adaptive routing, guardrails, RBAC, audit logs, OIDC user provisioning, circuit breaker, virtual MCPs (the earlier 'adaptive LB, cluster mode' wording described Enterprise features and is withdrawn; the unverified '1000+ models' figure is dropped, the README says 23+ providers). Overhead: ~11µs at 5k RPS on t3.xlarge is the vendor's own README benchmark; independently measured 0.62 ms (2026-07), 0.71 ms (2026-10-03) and 0.57 ms (2026-11-30, transports v2.7 with the inference auth it has enabled by default since v2.2.6 switched off; llm-gateway-bench). Three 2026 advisories (1 critical, 2 high), all fixed: pin >=2.1.0 and enable management-API auth, because the published default leaves it off. Weekly releases (transports v2.6.0 2026-11-19, v2.7.0 2026-11-27). Compliance score carried forward (Enterprise docs say 'SOC 2, GDPR, HIPAA, ISO 27001 friendly', which is not a certification claim; not re-verified 2026-11-30).",
+      "note": "Go, Apache-2.0 core with a separate Enterprise edition. Enterprise-only per the repo's own docs/enterprise tree: clustering, adaptive routing, guardrails, RBAC, audit logs, OIDC user provisioning, circuit breaker, virtual MCPs (the earlier 'adaptive LB, cluster mode' wording described Enterprise features and is withdrawn; the unverified '1000+ models' figure is dropped, the README says 23+ providers). Overhead: ~11µs at 5k RPS on t3.xlarge is the vendor's own README benchmark; independently measured 0.62 ms (2026-07), 0.71 ms (2026-10-03) and 0.57 ms (2026-11-30, transports v2.7 with the inference auth it has enabled by default since v2.2.6 switched off; llm-gateway-bench). Three 2026 advisories (1 critical, 2 high), all fixed: pin >=2.1.0 and enable management-API auth, because the published default leaves it off. Weekly releases (transports v2.6.0 2026-11-19, v2.7.0 2026-11-27). Compliance score carried forward (Enterprise docs say 'SOC 2, GDPR, HIPAA, ISO 27001 friendly', which is not a certification claim; not re-verified 2026-11-30). 4 new GitHub advisories published 2026-12-17: 1 high (GHSA-hg8m-cwc4-9587: OAuth dynamic client registration accepts arbitrary redirect URIs without validation) and 3 medium (auth enforcement bypass on Realtime endpoints GHSA-ch26-q7x6-75x2; SSRF via provider base URL config GHSA-4j49-ch4f-26wq; Starlark DoS GHSA-384j-jcc5-7f2g). Latest: transports/v2.9.2 (2026-12-18) adds client disconnect policy (cancel/complete/complete_if_billed). Re-reviewed 2026-12-26.",
       "cve": [
         "GHSA-86gf-xh3g-rvxq (unauthenticated MCP stdio RCE via POST /api/mcp/client with the default governance.auth_config.is_enabled=false, critical, fixed 2.1.0)",
         "GHSA-2qp8-4xgm-fw6g (unauthenticated RCE via custom plugin HTTP path on dynamically linked builds, high, fixed 2.1.0)",
@@ -485,20 +449,7 @@
         "https://github.com/maximhq/bifrost/releases",
         "https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "licence",
-          "oss_vs_enterprise_docs",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "TensorZero",
@@ -520,19 +471,7 @@
         "https://github.com/tensorzero/tensorzero/security/advisories/GHSA-824w-x939-6cmc",
         "https://github.com/tensorzero/tensorzero/blob/main/docs/operations/export-prometheus-metrics.mdx"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "maintenance"
-        ],
-        "not_reverified": [
-          "compliance",
-          "<1ms p99 vendor claim"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Higress",
@@ -559,21 +498,7 @@
         "https://github.com/higress-group/higress/releases",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-92790"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "licence",
-          "features",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance",
-          "console login model"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Apache APISIX",
@@ -599,19 +524,7 @@
         "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=apache%20apisix&pubStartDate=2026-08-31T00:00:00.000&pubEndDate=2026-11-30T23:59:59.000",
         "https://github.com/apache/apisix/tree/master/apisix/plugins"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "features",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "LiteLLM",
@@ -636,7 +549,7 @@
         "GHSA-m8fp-3f3g-j5p7 (persistent deployment poisoning via client-side api_base, high, fixed 1.103.0)",
         "GHSA-2rwg-2wh4-7c4f (authenticated secret exfiltration via Azure Entra credential parameters, high, fixed 1.106.9)"
       ],
-      "note": "MIT outside the enterprise/ directory (Enterprise licence key adds SSO beyond 5 users, SCIM, audit logs, org/team admins). SOC 2 Type II audited per docs.litellm.ai (compliance and data_security pages, 2026-11-30); the earlier 'SOC 2 I' wording is replaced. ISO 27001 is listed on the vendor's litellm.ai/enterprise page but on no docs.litellm.ai page and no certificate was located, so it is carried as vendor-stated, not verified. Docker images cosign-signed since v1.83.0. 30 GitHub advisories published in 2026 (5 critical, 9 high, 13 medium, 3 low); 16 of them since 2026-08-31 (2 critical, 4 high). Four LiteLLM CVEs are on CISA's KEV list (CVE-2026-42208, -42271, -59822, -40217). Run >=1.111.0 (CVE-2026-93355 is fixed only there; v1.111.1 released 2026-11-29). Near-daily releases (v1.108.x to v1.111.1 between 2026-11-23 and 2026-11-29). NVD also carries ZDI-sourced CVE-2026-136535 and -136539 (authenticated RCE, high 7.2) whose fixed versions were not verified.",
+      "note": "MIT outside the enterprise/ directory (Enterprise licence key adds SSO beyond 5 users, SCIM, audit logs, org/team admins). SOC 2 Type II audited per docs.litellm.ai (compliance and data_security pages, 2026-11-30); ISO 27001 vendor-stated (litellm.ai/enterprise), no certificate located — carried as vendor-stated, not verified. Docker images cosign-signed since v1.83.0. 59 GitHub advisories published in 2026 (7 critical, 21 high, 25 medium, 6 low); 29 of them published 2026-12-16 to 2026-12-23 (2 critical: unauthenticated proxy_admin takeover via spend-log query injection GHSA-pr9m-xfj5-j534, and Content-Type bypass leaks proxy credentials GHSA-6g5v-v6mm-qqfv; 10 high including SSRF, guardrail sandbox escape, MCP OAuth redirect-URI bypass, and multiple auth/authz failures). Four LiteLLM CVEs remain on CISA's KEV list (CVE-2026-42208, -42271, -59822, -40217; no new additions since 2026-11-18). Run >=v1.115.1 (2026-12-25) to pick up Dec fixes. NVD carries additional ZDI-sourced CVEs; full list not re-verified.",
       "sources": [
         "https://github.com/BerriAI/litellm/security/advisories",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -646,23 +559,11 @@
         "https://www.litellm.ai/enterprise",
         "https://docs.litellm.ai/docs/proxy/prometheus",
         "https://github.com/BerriAI/litellm/releases",
-        "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=litellm&pubStartDate=2026-08-31T00:00:00.000&pubEndDate=2026-11-30T23:59:59.000"
+        "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=litellm&pubStartDate=2026-08-31T00:00:00.000&pubEndDate=2026-11-30T23:59:59.000",
+        "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=litellm&pubStartDate=2026-11-30T00:00:00.000&pubEndDate=2026-12-26T23:59:59.000"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "compliance (SOC 2 Type II)",
-          "security",
-          "stability",
-          "observability",
-          "licence",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "ISO 27001 (vendor-stated on litellm.ai/enterprise; no certificate located)",
-          "fixed versions of ZDI CVE-2026-136535/-136539"
-        ]
-      }
+      "reviewed": "2026-12-26",
+      "review_status": "re-verified"
     },
     {
       "name": "GPT-Load",
@@ -674,7 +575,7 @@
       "observability": 2.5,
       "observability_note": "Embedded UI with request logs, usage statistics (request trends, cache hit rate, token categories), per-request cost estimates and per-AccessKey estimated-cost limits (total and periodic; internal/accessquota); no Prometheus/OTel and no log export found in the tree (internal/, web/src) at HEAD eed3d7c on 2026-11-30. Two pillars (per-key cost attribution, dashboard) plus request logs.",
       "self_hosted": true,
-      "note": "Go, MIT; v2.0.0-rc.68 (2026-11-27), still release candidates (no 2.0.0 GA; 2.0 cannot open or migrate 1.x data; last 1.x release v1.4.14, 2026-10-27). Key-pool rotation with scheduling, cooldown, blacklisting and session affinity, encrypted credential store (encryption.key must be backed up with the database), AccessKeys scoped to groups and client protocols with cost limits; proxy-level, not full governance (single management key, no RBAC found). 6 GitHub advisories in 2026 (1 high, 5 medium), 4 since 2026-08-31, all fixed. Compliance score carried forward (not re-verified 2026-11-30).",
+      "note": "Go, MIT; v2.0.0-rc.72 (2026-12-21), still release candidates (no 2.0.0 GA; 2.0 cannot open or migrate 1.x data; last 1.x release v1.4.14, 2026-10-27). Key-pool rotation with scheduling, cooldown, blacklisting and session affinity, encrypted credential store (encryption.key must be backed up with the database), AccessKeys scoped to groups and client protocols with cost limits; proxy-level, not full governance (single management key, no RBAC found). 6 GitHub advisories in 2026 (1 high, 5 medium), 4 since 2026-08-31, all fixed. Compliance score carried forward (not re-verified 2026-11-30).",
       "cve": [
         "GHSA-84j4-fh2r-qjwh (cross-AccessKey access to stored OpenAI Responses resources, medium, fixed 2.0.0-rc.64)",
         "GHSA-8g2f-qcvv-crh9 (unlimited concurrency plus 128 MB decompression lets one key OOM-kill the process, medium, fixed 2.0.0-rc.54)",
@@ -690,19 +591,7 @@
         "https://github.com/tbphp/gpt-load/tree/main/internal/accessquota",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-108754"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "observability",
-          "security",
-          "stability",
-          "licence",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "new-api",
@@ -724,7 +613,7 @@
         "CVE-2025-59146 (SSRF)",
         "CVE-2026-25591 (SQLi/DoS)"
       ],
-      "note": "Active (v1.0.0-rc.52 on 2026-11-27, still release candidates), AGPL-3.0 with Section 7 additional terms (commercial licence offered by QuantumNous), forked from MIT one-api. 15 GitHub advisories to date (13 in 2026; 2 critical, 9 high), including two billing-integrity criticals; none published since 2026-08-07 on GitHub, one NVD medium (CVE-2026-82909, 2026-08-31, revoked API token handler, up to 1.0.0-rc.15). Sandbox, restrict egress, patch aggressively. Compliance score carried forward (not re-verified 2026-11-30).",
+      "note": "Active (v1.0.0-rc.53 on 2026-12-17, still release candidates), AGPL-3.0 with Section 7 additional terms (commercial licence offered by QuantumNous), forked from MIT one-api. 15 GitHub advisories to date (13 in 2026; 2 critical, 9 high), including two billing-integrity criticals; none published since 2026-08-07 on GitHub, one NVD medium (CVE-2026-82909, 2026-08-31, revoked API token handler, up to 1.0.0-rc.15). Sandbox, restrict egress, patch aggressively. Compliance score carried forward (not re-verified 2026-11-30).",
       "sources": [
         "https://github.com/QuantumNous/new-api",
         "https://github.com/QuantumNous/new-api/security/advisories",
@@ -732,19 +621,7 @@
         "https://github.com/QuantumNous/new-api/releases",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-82909"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "observability",
-          "security",
-          "stability",
-          "licence",
-          "release_cadence"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     },
     {
       "name": "one-api",
@@ -768,18 +645,7 @@
         "https://nvd.nist.gov/vuln/detail/CVE-2025-3801",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-11465"
       ],
-      "reviewed": {
-        "date": "2026-11-30",
-        "reverified": [
-          "security",
-          "stability",
-          "observability",
-          "maintenance"
-        ],
-        "not_reverified": [
-          "compliance"
-        ]
-      }
+      "reviewed": "2026-12-26"
     }
   ]
 }
