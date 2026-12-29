@@ -247,7 +247,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 4<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（97 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（98 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
 - [nullsink](https://nullsink.is) ([仓库](https://github.com/nullsink/nullsink)) — 无账号的前沿模型 API 计费代理，用门罗币（Monero）或比特币（Bitcoin）付费。无需账号/邮箱/银行卡；生成 bearer token、链上预付，改一个 base URL 即可用官方 SDK 调用。加价约 10%，仅在充值时收取一次；不记录 IP、不记录请求日志；付款与 token 不可关联。单文件可执行、可自托管（TypeScript/Bun，AGPL-3.0），线上服务 [nullsink.is](https://nullsink.is)。⚠️ 源码仓库截至 2026-12-01 已归档（只读），代码不再维护；托管服务本次未复查。 **新且未经核实**（仓库 2026-06 新建、<!--s:nullsink/nullsink-->⭐ 12<!--/s-->）——无账号+加密货币预付+无日志，一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -277,6 +277,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Obscurify.ai](https://obscurify.ai) — 闭源托管服务，Pro 套餐（$45/月）提供 OpenAI 兼容 API，另有游客网页聊天与预付用量。以账号编号代替邮箱身份，运营方文档列出加密货币与盲券支付。**新且未经核实**（自荐），API 保真度与隐私主张尚未独立验证。（[来源](https://obscurify.ai/pricing)，核对于 2026-10-22）。
 - [APIGOTO](https://www.china-aiapi.com) — 托管多模型网关，公开文档介绍 OpenAI Responses、Anthropic Messages、BYOK 密钥托管与用量计费。运营方说明国际端点为 `https://api.china-aiapi.com/v1`，中国大陆端点为 `https://api.apigoto.com/v1`；公开首页仍展示后者。**新且未经核实**（运营方提交），地区路由及协议保真度未经独立测试（[运营方更正](https://github.com/cuihuan/awesome-ai-gateway/pull/147)，核对于 2026-10-28）。
 - [Jev Agent](https://jev-agent.com/api-access) — Jev 决策模型托管中转，以一个密钥和额度余额提供 SystemOne、分类及 Decisions 格式端点。**新且未经核实**（作者提交），独立于 TypeSafe AI，模型保真度未经独立验证。（[来源](https://jev-agent.com/docs)，核对于 2026-10-22）。
+- [JZS Token](https://jzstoken.com) — 托管的 OpenAI 与 Anthropic 兼容 API 网关（Base URL `https://jzstoken.com/api/v1`），提供 OpenAI、Anthropic、Google、DeepSeek、Qwen、Kimi、GLM、MiniMax、xAI 等厂商的模型，按 token 从预付美元余额扣费，最低充值 $1.50，官网称余额不过期；按模型价格以公开 JSON 接口发布。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-29；[文档](https://jzstoken.com/docs)、[定价](https://jzstoken.com/model-pricing)）。
 - [ModelRush](https://modelrush.ai/docs) — 按预付费额度计费的托管多模态 API，提供兼容 OpenAI 的对话接口，以及独立的图像、视频和音频接口；**新服务，尚未验证（自荐）**，不声称已通过独立模型保真度测试。（来源核对于 2026-10-22）。
 - [codai](https://codai.ro) — 托管编程任务网关，客户端使用统一模型名，在允许的 Claude 部署间路由，并通过响应头报告实际模型。经确认成功的任务收取固定成功费；失败请求仍可能产生原始 token 费用。**新且未经核实**（自荐）。（[来源](https://codai.ro)，核对于 2026-10-22）。
 - [DemonRoute](https://demonroute.com) — 预付费 OpenAI 兼容中转，侧重开源权重微调与去对齐模型，公开模型目录，可选匿名账户与加密货币充值。运营方文档称余额归零即停止；隐私页区分本网关日志与上游处理。**新且未经核实**（运营方提交），模型身份、量化与隐私主张仍需独立核实。（[来源](https://demonroute.com/privacy)，核对于 2026-10-22）。
@@ -886,6 +887,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 | Obscurify.ai | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
 | APIGOTO | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
 | Jev Agent | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
+| JZS Token | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；来源核对于 2026-12-29。托管网关，Base URL jzstoken.com/api/v1，价格以 JSON 接口公开。模型保真度与计费未经独立测试。 |
 | ModelRush | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
 | codai | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
 | DemonRoute | 性价比优先 | ⚠️ 未验证——用前自测 | 运营方提交；公开文档核对于 2026-10-22。 |
