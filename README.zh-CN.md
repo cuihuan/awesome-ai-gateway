@@ -512,6 +512,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [Opper](https://opper.ai) — 托管 OpenAI 兼容网关，运营方为 Opper Technology AB（瑞典），主生产环境位于 AWS 斯德哥尔摩。逐路由公开供应商、地域和数据政策元数据。除非开启追踪，否则不存储提示词和响应（用量元数据保留五年）；可选的模型访问规则（控制面功能）会拒绝允许名单之外的路由调用，例如仅限欧盟或零留存路由。定价页写明按供应商原价加平台费，信任中心列出 ISO/IEC 27001:2022 认证。**厂商提交（联合创始人），未经评估**；证书、逐路由的数据驻留与零留存声明及计费均未经独立验证，且未设置规则时推理并不限于欧洲经济区。（来源核对于 2026-11-30；[安全概览](https://opper.ai/security-overview)）。
 - [VoidLLM](https://github.com/voidmind-io/voidllm) <!--s:voidmind-io/voidllm-->⭐ 153<!--/s--> — 自托管 Go 网关（开放核心：核心于 2026-12-28 改用 Apache-2.0，付费功能采用 VoidLLM Enterprise License），提供 OpenAI 兼容 API，支持 OpenAI、Anthropic、Azure、Gemini、Vertex AI、Bedrock、Ollama 与 vLLM，具备组织/团队/用户/密钥 RBAC、限流、Token 预算、用量统计、负载均衡与故障转移、Beta PII 假名化以及 MCP 网关。提示词和响应内容不落盘，仅记录请求元数据。SSO、审计日志、OTLP 追踪、成本报表、预算告警、PII 治理报表与基于 Redis 的多副本限流属于付费版功能。**厂商提交，未经评估**；能力依据源码文档，未经独立测试。（来源核对于 2026-12-28）。
 - [SteadyGateway](https://steadygateway.com) — 托管企业级 AI 网关，通过 OpenAI 兼容接口提供对 GLM、Qwen、MiniMax、DeepSeek 与 Kimi 模型的受控生产访问，支持按客户隔离，公开[模型新鲜度账本](https://steadygateway.com/benchmarks/freshness)与 [30 天模型状态页](https://app.steadygateway.com/status)。**厂商提交，未经评估**；所述能力与可用性承诺均为厂商文档内容，未经独立测试。（来源核对于 2026-12-29；[文档](https://steadygateway.com)）。
+- [Agent Access Manager](https://www.agentaccessmanager.com) — AethosHub 出品的自托管、兼容 OpenAI 的 AI 网关：为应用、团队或智能体签发可吊销的虚拟密钥；支持组织、团队、项目和密钥多级预算与速率限制；提供 PII 与密钥泄露防护；逐条记录请求审计（不存储提示词原文）。商业授权，年费 1,000 美元起，可免费评估 30 天，支持离线隔离部署。**厂商提交（创始人），未经评估**。（来源核对于 2026-12-29；[产品官网](https://www.agentaccessmanager.com)）。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
