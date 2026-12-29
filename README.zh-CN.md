@@ -247,7 +247,9 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 5<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（99 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（100 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+
+- [No Limit AI](https://nolimitaihub.com) — 托管的 OpenAI 兼容网关（`https://api.nolimitaihub.com/v1`），支持 `/v1/chat/completions` 与 `/v1/responses`，提供 31 个前沿及去审查（abliterated）模型，并基于 `prompt_cache_key` 与 `previous_response_id` 实现粘性前缀缓存路由。**新且未经核实**（运营方提交）；上游身份、模型保真度与计费未经独立测试。（[架构指南](https://nolimitaihub.com/guides/pojia-api-uncensored-llm-gateway.html)）。
 
 - [Appmo](https://appmo.com/llm-api) — 托管的 OpenAI 兼容 API，一个密钥访问多个模型；`model: appmo/auto` 会把每个请求路由到达到质量门槛的最便宜模型。预付额度，按 token 计费。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-29；[文档](https://appmo.com/llm-api)）。
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
