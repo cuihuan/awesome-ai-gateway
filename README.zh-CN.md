@@ -513,6 +513,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [VoidLLM](https://github.com/voidmind-io/voidllm) <!--s:voidmind-io/voidllm-->⭐ 154<!--/s--> — 自托管 Go 网关（开放核心：核心于 2026-12-28 改用 Apache-2.0，付费功能采用 VoidLLM Enterprise License），提供 OpenAI 兼容 API，支持 OpenAI、Anthropic、Azure、Gemini、Vertex AI、Bedrock、Ollama 与 vLLM，具备组织/团队/用户/密钥 RBAC、限流、Token 预算、用量统计、负载均衡与故障转移、Beta PII 假名化以及 MCP 网关。提示词和响应内容不落盘，仅记录请求元数据。SSO、审计日志、OTLP 追踪、成本报表、预算告警、PII 治理报表与基于 Redis 的多副本限流属于付费版功能。**厂商提交，未经评估**；能力依据源码文档，未经独立测试。（来源核对于 2026-12-28）。
 - [SteadyGateway](https://steadygateway.com) — 托管企业级 AI 网关，通过 OpenAI 兼容接口提供对 GLM、Qwen、MiniMax、DeepSeek 与 Kimi 模型的受控生产访问，支持按客户隔离，公开[模型新鲜度账本](https://steadygateway.com/benchmarks/freshness)与 [30 天模型状态页](https://app.steadygateway.com/status)。**厂商提交，未经评估**；所述能力与可用性承诺均为厂商文档内容，未经独立测试。（来源核对于 2026-12-29；[文档](https://steadygateway.com)）。
 - [Agent Access Manager](https://www.agentaccessmanager.com) — AethosHub 出品的自托管、兼容 OpenAI 的 AI 网关：为应用、团队或智能体签发可吊销的虚拟密钥；支持组织、团队、项目和密钥多级预算与速率限制；提供 PII 与密钥泄露防护；逐条记录请求审计（不存储提示词原文）。商业授权，年费 1,000 美元起，可免费评估 30 天，支持离线隔离部署。**厂商提交（创始人），未经评估**。（来源核对于 2026-12-29；[产品官网](https://www.agentaccessmanager.com)）。
+- [Verdictan](https://verdictan.com/docs/intro/) — 免费的自托管网关，对 AI 请求执行 YAML 策略、设置预算，并记录每次决策。**厂商提交，未经评估**。（[来源](https://verdictan.com/docs/intro/)，核对于 2026-12-29）。
 
 
 ## 🌐 原厂直连（云厂商/模型厂商）
