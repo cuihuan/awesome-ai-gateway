@@ -1003,6 +1003,7 @@ _第一大信任问题，而全网没有一份中立的跨厂商答案。这里�
 - [openai-compatibility-tester](https://github.com/beranekio/openai-compatibility-tester) <!--s:beranekio/openai-compatibility-tester-->⭐ 3<!--/s--> — MIT 的 Docker 镜像，用官方 OpenAI Go SDK 对端点跑一遍（models、chat completions、Responses 与流式），载荷解析失败即以非零退出；同作者的 [anthropic-compatibility-tester](https://github.com/beranekio/anthropic-compatibility-tester) 对 Anthropic Go SDK 做同样的事。其 README 未说明会校验工具调用参数或 token 数（最近推送 2026-11-27）。
 - [llm-probe](https://github.com/telagod/llm-probe) <!--s:telagod/llm-probe-->⭐ 22<!--/s--> — 面向 Anthropic Messages 兼容中转的 Go CLI 与 Web 控制台，对协议合规（参数、缓存读写、工具调用链、SSE 事件顺序）、真实性与注入抵抗打分，给出带硬性门槛的加权信任分（README 声明 MIT，但仓库没有许可文件）。权重是作者自己的设计、未经独立验证，README 为中文，最后一次提交是 2026-02-14。
 - [lmspeed-audit](https://github.com/LMSpeed/audit) <!--s:LMSpeed/audit-->⭐ 1<!--/s--> — Apache-2.0 的 Node CLI 与 SDK，对 OpenAI Chat Completions、Anthropic Messages 与 OpenAI Responses 跑 26 个探针（SSE 流完整性、工具契约、结构化输出、行为指纹），把执行状态与判定分开报告；可选的模型指纹探针在没有提供校准基线时会弃权。创建于 2026-11-21，尚无独立的使用记录；由 LMSpeed 运营，该公司同时提供托管版。
+- [zhongzhuancha-relay-audit](https://github.com/abcabc354/zhongzhuancha-relay-audit) <!--s:abcabc354/zhongzhuancha-relay-audit-->⭐ 13<!--/s--> — MIT 协议 Python 黑盒审计 CLI，用于检测 OpenAI 兼容与 Anthropic API 中转站的连通性、流式行为、协议一致性与可用率。
 
 ### 模型与计费完整性
 
