@@ -355,7 +355,7 @@ Arena Elo：取自 text/overall 样式控制榜（2026-11-22 发布，读自 lma
 
 ## 第七部分 — 身份与治理：SSO 税对照表
 
-企业选型最耗时的是四个不起眼的问题——**SSO、SCIM、RBAC、审计日志**——而没有任何中立方把各家的付费门槛整理到一页上。这里是答案，全部来自厂商一手文档（[机器可读版含逐格原文引用 + 链接](data/identity_matrix.json)，核实于 **2026-11-30**）。只统计控制面能力：数据面认证插件（APISIX `openid-connect`、Higress `key-auth` 等）保护的是*被代理的流量*，不是网关自己的控制台，不计入。"未见文档记载" = 厂商文档没写，**不等于**确认没有。反复出现的模式就是 **SSO 税**：身份与治理恰恰是开源版和低价档止步、企业合同开始的地方。
+企业选型最耗时的是四个不起眼的问题——**SSO、SCIM、RBAC、审计日志**——而没有任何中立方把各家的付费门槛整理到一页上。这里是答案，全部来自厂商一手文档（[机器可读版含逐格原文引用 + 链接](data/identity_matrix.json)，核实于 **2026-12-27**）。只统计控制面能力：数据面认证插件（APISIX `openid-connect`、Higress `key-auth` 等）保护的是*被代理的流量*，不是网关自己的控制台，不计入。"未见文档记载" = 厂商文档没写，**不等于**确认没有。反复出现的模式就是 **SSO 税**：身份与治理恰恰是开源版和低价档止步、企业合同开始的地方。
 
 **图例：** ✅ 所述档位可用 · 💰 付费/企业档门槛 · ❌ 没有 · ❔ 未见文档记载
 
@@ -368,18 +368,18 @@ Arena Elo：取自 text/overall 样式控制榜（2026-11-22 发布，读自 lma
 | **Kong** | 💰 Konnect 企业版（OIDC + SAML）· ❌ 开源版没有 | ❔ 网关侧未见文档记载（文档只有 Insomnia 的 SCIM；定价页企业版条目列了 SCIM，未核实） | ❔ Konnect Plus 是否含 RBAC 在 Kong 自家定价页上自相矛盾（2 张表写包含、2 张写仅企业版）· 💰 Gateway 企业版 · ❌ 开源 `kong.conf.default` 里零个 `rbac` 配置项 | 💰 企业版（Konnect SIEM webhook，CEF/JSON——⚠️ **仅留存 7 天**即删） |
 | **Apache APISIX / API7** | ❌ 开源版（静态 Admin API key，无用户登录）· 💰 API7 企业版（OIDC/SAML/LDAP/CAS） | ❔ 开源版 · 💰 API7 企业版（Okta、Entra ID） | ❌ 开源版（仅静态 admin/viewer key 角色）· 💰 API7 企业版（自定义角色 + IAM 式策略） | ❔ 开源版 · 💰 API7 企业版（默认 60 天，可配置；JSON/CSV 导出） |
 | **Higress（开源）** | ❌ 单一本地管理员账号（控制台登录管理还在路线图上） | ❔ 未见文档记载 | ❌ 单管理员模型，控制台无角色 | ❔ 未见文档记载 |
-| **Kaeso** | ✅ 免费，每个组织均可（OIDC；各组织管理员自行接入 IdP）· 无付费版（项目自述） | ✅ 免费（SCIM 2.0；停用时将成员移出组织及其项目并归档其 API Key） | ✅ 免费（6 个组织角色 + 项目角色 + 按成员的单项权限；Auditor 角色看不到提示词和输出） | ✅ 免费（组织、项目与实例审计日志；JSON Lines 导出） |
+| **Kaeso** | ✅ 免费，每个组织均可（OIDC + SAML 2.0：Okta、Entra ID、Google Workspace）· 无付费版（项目自述） | ✅ 免费（SCIM 2.0 用户与组；停用时移出成员并归档 API Key） | ✅ 免费（6 个组织角色 + 项目角色 + 最多 50 个自定义角色与组；Auditor 角色看不到提示词和输出） | ✅ 免费（组织、项目与实例审计日志含 Agent 归因；JSON Lines 导出） |
 
 ### 托管服务
 
 | 厂商 | SSO | SCIM | RBAC | 审计日志 |
 |---|---|---|---|---|
-| **OpenRouter** | 💰 企业版（SAML：Okta、Entra ID、Google Workspace、自定义） | 💰 企业版（SSO 开通后可自助启用；组→工作区映射；IdP 停用即失效其组织级 key） | ✅ 仅 2 种角色（Admin/Member）+ 按工作区分配 · 付费档（定价表"Admin Controls"：Free 无、Standard 起有；文档：工作区角色需付费档）· 并非仅企业版，对应关系为推断 | ❔ **未见管理操作审计日志的文档**——只有用量 CSV/PDF 导出 |
-| **Vercel AI Gateway** | 💰 企业版，或 Pro 付费加购 **$300/月**（SAML，20+ IdP） | 💰 仅企业版（Directory Sync——Pro 加钱也买不到） | ✅ Pro 团队级 · 💰 企业版加项目级 | 💰 仅企业版（CSV + SIEM 流式 / Audit Log Drains） |
-| **Cloudflare AI Gateway** | ✅ **所有套餐免费**（仪表盘 SSO，任意 Cloudflare One IdP，含 SAML） | 💰 仅企业版（Okta、Entra ID、Authentik） | ✅ 97 个账号角色 + 14 个域名级与 9 个资源级（Beta）角色（域名级档位未能复核；文档未写档位） | ✅ 所有套餐，留存 18 个月，CSV/API · 💰 Logpush 导出企业版 |
-| **Higress 托管（阿里云 APIG）** | ✅ 免费（RAM SAML 2.0，账号面） | ✅ CloudSSO SCIM 2.0（Okta、Entra ID、Keycloak） | ✅ RAM 角色 + 自定义 JSON 策略，资源级（服务代码 `apig`） | ✅ ActionTrail（默认留存 90 天；可投递 SLS/OSS/MaxCompute，按目的端计费） |
+| **OpenRouter** | 💰 企业版（SAML：Okta、Entra ID、Google Workspace、自定义） | 💰 企业版（SSO 开通后可自助启用；组→工作区映射；IdP 停用即失效其组织级 key） | ✅ 3 个组织角色 + 4 个工作区角色（Org Admin/Member 与 Workspace Member 全档位可用；💰 Workspace Admin 与 Viewer 角色仅企业版） | ⚠️ 💰 仅企业版 SCIM 映射审计日志——**仍无通用组织级管理操作审计 API/SIEM 导出** |
+| **Vercel AI Gateway** | 💰 企业版，或 Pro 付费加购 **$300/月**（SAML，20+ IdP） | 💰 仅企业版（Directory Sync——Pro 加钱也买不到） | ✅ Pro 团队级 + AI Gateway Budget Manager · 💰 企业版加项目级 | 💰 仅企业版（CSV + SIEM 流式 / Audit Log Drains） |
+| **Cloudflare AI Gateway** | ✅ **所有套餐免费**（仪表盘 SSO，任意 Cloudflare One IdP，含 SAML） | 💰 仅企业版（Okta、Entra ID、Authentik） | ✅ 账号/组织角色 + 按网关粒度 API Token（`2026-12-18`）+ AI Gateway Policies | ✅ 所有套餐，留存 18 个月（含 Audit Logs v2 组织级日志），CSV/API · 💰 Logpush 导出企业版 |
+| **Higress 托管（阿里云 APIG）** | ✅ 免费（RAM SAML 2.0，账号面） | ✅ CloudSSO SCIM 2.0（Okta、Entra ID、Keycloak） | ✅ RAM 角色 + 自定义 JSON 策略，资源级（服务代码 `apig`） | ✅ ActionTrail 本身免费（默认留存 90 天；投递 SLS/OSS/MaxCompute 按目的端计费） |
 
-> **怎么读这张 SSO 税表。**（1）**十家里六家把 SSO 关在付费/企业档后面。** 最初九家里，Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；最初九家里 LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费），而 2026-11-30 加入的 Kaeso（1.0 之前、单人维护）称四项能力均免费、无付费版（项目自述）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 干脆没有管理操作审计日志的文档；LiteLLM（无许可证则不写入）和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
+> **怎么读这张 SSO 税表。**（1）**十家里六家把 SSO 关在付费/企业档后面。** 最初九家里，Cloudflare 是唯一在所有套餐免费提供仪表盘 SSO 的网关厂商；Vercel 是唯一给这笔税公开标价的（Pro 档 $300/月）；最初九家里 LiteLLM 是唯一的开源豁免（v1.76.0 起 ≤5 用户免费），而 2026-11-30 加入的 Kaeso（1.0 之前、单人维护）称四项能力均免费、无付费版（项目自述）；Higress 开源版则花钱也没有控制台 SSO。（2）**别把数据面认证当控制面身份。** APISIX 的 `openid-connect`/`saml-auth` 和 Higress 的认证插件保护的是*被代理的 API*——它们背后的开源控制台是单管理员，文档里完全没有 SSO、RBAC 或审计。（3）**审计日志的小字最要命。** Kong Konnect 审计日志**只留 7 天**即删（SIEM webhook 实际上是必配项）；OpenRouter 仅提供企业版 SCIM 映射审计日志（无通用组织级管理操作审计 API/SIEM 导出）；LiteLLM（无许可证则不写入）和 Portkey 把审计日志关在企业版后面。（4）**看清能力长在哪一层。** Portkey 开源仓只是数据面——所有身份能力都要托管/企业控制面；Cloudflare、Vercel、阿里云的身份能力继承自平台账号而非网关产品——全押该平台没问题，否则是多一层依赖。逐格厂商原文引用与来源链接：[`data/identity_matrix.json`](data/identity_matrix.json)。
 
 ---
 
