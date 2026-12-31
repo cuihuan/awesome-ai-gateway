@@ -348,6 +348,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [Straitly](https://straitly.ai) — 托管 OpenAI 兼容网关：一个密钥、一个 base URL（`https://api.straitly.ai/v1`）接入 Anthropic、OpenAI、Google、xAI、DeepSeek 等实验室的 118 个模型，支持 OpenAI Chat Completions、Responses 与 Anthropic Messages，按 token 从预付额度扣费（最低 $5 起充，无订阅，0 充值手续费；失败请求不计费）；运营方宣称价格最多比各实验室官方价低 20%。**新且未经核实**（运营方提交）；低于官方标价更值得先跑独立验证（见中转避雷观察名单），模型保真度与计费未经独立测试。（来源核对于 2026-12-28；[文档](https://straitly.ai/agents.md)，[定价](https://straitly.ai/pricing)）。
 - [nRouter](https://nrouter.ai) — 托管 OpenAI 兼容网关（`https://api.nrouter.ai/v1`），采用预付额度按服务商标价计费且 0% 平台费（$5 起充，创建首个密钥前需通过 $0 Stripe 银行卡验证），另提供 $20/月可选 BYOK 附加包（含 5 亿 token/月），并具备按密钥预算、故障回退链、护栏与 7 天请求日志。**新且未经核实**（运营方提交）；零加价且零平台费的按量转售无可见毛利空间（见中转避雷观察名单），模型保真度、护栏与计费未经独立测试。（来源核对于 2026-12-28；[定价](https://nrouter.ai/pricing)，[文档](https://nrouter.ai/docs)）。
 - [Heli](https://getheli.ru) — 俄语托管 OpenAI 兼容网关（`https://getheli.ru/v1`），公开目录列出 478 个文本与多媒体模型（[`/models`](https://getheli.ru/models)），面向俄罗斯用户无需 VPN 访问；预付余额以卢布计费，支持俄罗斯银行卡、SBP 或企业/个体户账单充值。**新且未经核实**（运营方提交）；上游来源、模型保真度与计费未经独立测试。（来源核对于 2026-12-28）。
+- [NodeHelix](https://nodehelix.io) - 由印度尼西亚公司 Metatech 运营的托管式 OpenAI 兼容网关，按 token 提供 DeepSeek V4.1 Flash、Flash Economy 和 V4 Pro，并按生成秒数提供 Seedance 视频；使用预付印尼盾余额，通过 QRIS 或银行虚拟账户充值（最低 Rp 10.000，无订阅）。公开机器可读价格表和 JSON 模型目录，声明所有模型零数据保留，并提供 MCP 端点。**新增且未验证**（运营方提交）；计费和模型一致性未经独立测试。（来源审阅于 2026-12-18；[文档](https://nodehelix.io/pricing.md)）。
 
 
 </details>
