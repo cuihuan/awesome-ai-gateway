@@ -691,6 +691,7 @@ Anthropic 系： usage.cache_read_input_tokens               第二次 > 0 吗�
 - [BytesBrains Cruise](https://bytesbrains.com/cruise) — 托管的 OpenAI 兼容网关：项目达到支出上限后拒绝调用（返回 `429` 并注明项目），并通过 `x-cruise-*` 响应头返回每次请求的 lane、模型和预算状态。 以上为项目方文档所述，本清单未独立评测。（来源核对于 2026-10-22）。
 - [TapVow](https://github.com/theluckystrike/tapvow) <!--s:theluckystrike/tapvow-->⭐ 0<!--/s--> — 本地 Node.js 网关（MIT），支持 OpenAI Chat Completions 与 Anthropic Messages，提供逐 Agent 虚拟密钥、签名预算、预估费用准入及签名支出账本。早期项目；静态价格与厂商报告用量可能偏离最终账单，不支持 OpenAI Responses/Codex。来源核对于 2026-11-02，未做独立运行验证。
 - [Zooway](https://zooway-dev.github.io/zooway/demo/control/) <!--s:zooway-dev/zooway-->⭐ 13<!--/s--> — 自托管网关（Apache-2.0，Kotlin），其计费账本同时承担可观测：同一 `X-Request-Id` 下，每次上游尝试的成本都与该笔客户计费并列记录，可逐请求核对故障切换与断连，另有模态计费、毛利分析及内置 JVM/PostgreSQL 监控，无需外接监控栈。运营方提交；对账与监控能力依据文档，未经独立测试。（来源核对于 2026-12-26；[容量基准页](https://zooway-dev.github.io/zooway/benchmarks.html)）。
+- [LangWatch AI Gateway](https://github.com/langwatch/langwatch) <!--s:langwatch/langwatch-->⭐ 5.1k<!--/s--> — LLM 可观测平台 LangWatch（核心为 Apache-2.0）内的 OpenAI / Anthropic 兼容端点：按应用、团队或个人发放虚拟密钥，预算可拦截或告警，每次请求都留有追踪记录。以上信息来自运营方文档，未经独立评测。（[文档](https://langwatch.ai/docs/ai-gateway/overview)）
 
 
 ### 🚢 Kubernetes 原生与推理基础设施
