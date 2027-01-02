@@ -247,7 +247,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [FreeAITokens](https://github.com/timchosen/freeaitokens) <!--s:timchosen/freeaitokens-->⭐ 5<!--/s--> — MIT 本地端点（`npx freeaitokens`，绑定 127.0.0.1）与桌面应用，把每个请求路由到各家 AI 厂商的免费额度，厂商需要 Key 时使用你自己的 Key。提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 与 Ollama 格式，按能力选择模型、遇限流自动故障转移，并按厂商追踪额度。其厂商列表也包含第三方转售商，README 主要将其作为兜底；部分注册链接可能是推广链接，CLI 会加以标注。桌面应用的密钥与对话加密同步是可选付费项，路由本身免费。⚠️ 聚合厂商免费额度可能触碰厂商 ToS、也可能耗尽额度；项目自身规则要求不得转售访问或在免费额度上运行生产服务。项目较新（仓库创建于 2026-11），依据其 README 与仓库内容描述，未做运行测试。（来源核对于 2026-11-30）。
 
 <details>
-<summary><b>新且未经核实的中转（99 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
+<summary><b>新且未经核实的中转（100 家）</b>——等待独立保真度验证的透明转售；先读<a href="#社区中转避雷观察名单">中转避雷观察名单</a></summary>
 
 - [Appmo](https://appmo.com/llm-api) — 托管的 OpenAI 兼容 API，一个密钥访问多个模型；`model: appmo/auto` 会把每个请求路由到达到质量门槛的最便宜模型。预付额度，按 token 计费。**新且未经核实**（运营方提交）；模型保真度与计费未经独立测试。（来源核对于 2026-12-29；[文档](https://appmo.com/llm-api)）。
 - [Loop Gateway](https://api.loopxxi.com) — OpenAI 兼容代理，每个请求以比特币 sats（而非美元）计费。经 OpenRouter 接入 311 个模型、加价 15%。无需账号/邮箱/银行卡；用闪电网络充值即得 bearer token。三种鉴权（预付 bearer、L402、Cashu）。线上托管于 [api.loopxxi.com](https://api.loopxxi.com)。 **新且未经核实**（匿名；其公开 GitHub 仓库现已删除，按闭源托管中转看待）——它*通过运营者自己的 OpenRouter 账号*转售前沿模型并加价 15%，无账号+加密货币预付意味着一旦偷换模型或跑路都无从追索；投产前请用 [canary_check.py](scripts/canary_check.py) 验证保真度，且只充值你能承受损失的金额。
@@ -289,6 +289,7 @@ _星数是累计的:项目停更了它也不会往下掉。下面这些被跟踪
 - [AICraft](https://aicraftapi.net) — 托管 OpenAI 兼容聚合网关，以预付美元余额按量计费，可选自动模型路由，也可直接指定模型名。**新且未经核实**（运营方提交），路由、节省费用与模型保真度尚未独立测试。（[来源](https://aicraftapi.net/docs)，核对于 2026-10-22）。
 - [onomeo](https://onomeo.com) — 单人运营的托管 OpenAI 兼容网关，结合有调用限额的厂商免费层与付费模型。最低充值 $5，余额不过期、不自动续费，较长的免费模型请求消耗更多调用次数。公开测试中，需注意上游服务条款、数据使用政策及共享额度耗尽。**新且未经核实**（运营方提交）。（[来源](https://onomeo.com/integrations#docs)，核对于 2026-10-22）。
 - [Infere](https://infere.com) — 托管 OpenAI 兼容网关，使用预付余额，可明确指定模型，也可按 Token 配置、Prompt 复杂度与路由模式自动选择，支持 Git 原生 Prompt 管理。**新且未经核实**（厂商提交），本清单未独立验证模型保真度、节省费用或预算执行。（[入门文档](https://infere.com/documentation/getting-started/)，核对于 2026-10-22）。
+- [Infron](https://infron.ai) — 托管式模型网关，可为单次请求指定推理端点顺序，并将故障切换限制在所选端点内。**新且未经核实**（运营方提交）。[路由文档](https://infron.ai/docs/routing-and-gateway/inference-provider-routing)，2026 年 12 月 31 日查阅。
 - [System One API](https://system-one.dev/en/api) — 托管结构化决策 API，将分类、评分和提取请求路由至模型目录，使用预付积分计费。**新且未经核实**（社区提交）；属于决策模型网关，非通用聊天 API。公开文档核对于 2026-10-28。
 - [Gisoo](https://gisoo.pro) — 波斯语 AI 服务，提供托管 OpenAI 兼容 API（`https://gisoo.pro/api/v1`），文档另述 Anthropic/Claude Code 接入方式。**新且未经核实**（运营方提交）；模型目录规模、模型保真度和计费未经独立测试。（[文档](https://gisoo.pro/docs)，核对于 2026-10-28）。
 - [Roteo](https://roteo.ai) — 托管 OpenAI 兼容网关，提供文本、图片和视频模型，按请求从钱包以稳定币支付；文档中的 Anthropic Messages 路径目前面向 Claude Code。**新且未经核实**（社区提交），未独立测试上游身份、模型保真度和结算。（[概览](https://www.roteo.ai/docs/overview)，核对于 2026-10-28）。
