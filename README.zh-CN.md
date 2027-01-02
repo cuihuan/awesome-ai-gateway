@@ -603,6 +603,7 @@ _生态里被问得最多的问题之一，而网上的答案大多已过期。�
 - [API.market MCP Gateway](https://api.market/mcp) — 基于 API 市场的托管 MCP 网关：一个 Streamable HTTP 端点（`https://api.market/api/mcp/gateway`，OAuth 或 API key），Agent 可按需发现并调用第三方与自营 API。多数 API 有免费档，付费使用按 API 套餐或按量付费钱包结算。托管服务闭源。**运营方提交，本清单未独立评测**。（[文档](https://api.market/mcp)，核对于 2026-12-25）。
 - [AgentTaint](https://github.com/Marouane2005/AgentTaint) <!--s:Marouane2005/AgentTaint-->⭐ 4<!--/s--> — Apache-2.0 的 Python stdio MCP 代理：追踪每次工具调用中敏感参数（收件人、URL、路径、命令）的来源，由 Cedar 策略返回 ALLOW、CONFIRM 或 BLOCK；CONFIRM 会暂停调用，等待人工审批。仅支持 stdio（暂无 HTTP 传输）；研究版本，基准为合成数据；作者提交，未经独立测试。核心免费，另有面向团队的付费 Pro。（来源核对于 2026-12-28）。
 - [MartLLM](https://martllm.com/docs/mcp) — 托管 Streamable HTTP MCP 网关（`https://api.martllm.com/mcp`，支持 OAuth 或 API Key；只读报价服务位于 `/mcp/public`），代理 MartLLM 多卖家文本与媒体生成市场：`quote` 在不实际生成的前提下返回报价与 `max_cost_usd`，调用消费工具时传入 `max_cost` 会拒绝可能超出上限的请求。闭源托管。**厂商提交，未经评估**；卖家容量、报价与预算拦截均为运营方说明，未经独立测试。（来源核对于 2026-12-28）。
+- [agent-cost-audit](https://github.com/norynta/agent-cost-audit) <!--s:norynta/agent-cost-audit-->⭐ 0<!--/s--> — 采用 MIT 许可证的 Python 代理，适用于 OpenAI、Anthropic 和 MCP 流量：按名称模式拦截工具调用，记录的支出达到设定上限后拒绝新请求（进行中的调用可能超出上限），统计每个成功任务的成本；可选用托管服务 [Norynta Runtime](https://runtime.norynta.com/) 共享支出上限。
 
 
 ## 🔧 更多按能力分（横切关注点）
